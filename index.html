@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VGioM — Développeur web et mobile</title>
+  <meta name="description" content="Portfolio de VGioM : applications Android, macOS, Linux, Windows et web, open source et sans pistage.">
+  <meta name="theme-color" content="#1e1b4b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 11l-4 5 4 5M22 11l4 5-4 5M18 9l-4 14' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="#/" data-lien="accueil">
+        <span class="logo-marque" aria-hidden="true">&lt;/&gt;</span>
+        <span>VGioM</span>
+      </a>
+      <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu">
+        <a href="#/projets" data-lien="projets">Mes projets</a>
+        <a href="#/projet-phare" data-lien="projet-phare">Mon projet phare</a>
+        <a class="bouton bouton-petit" href="https://github.com/VGioM" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ============ ACCUEIL ============ -->
+    <section class="vue" data-vue="accueil" data-titre="Développeur web et mobile">
+      <div class="hero">
+        <div class="hero-fond" aria-hidden="true"></div>
+        <div class="conteneur hero-interne">
+          <div>
+            <p class="pilule">Développeur web et mobile</p>
+            <h1>Des applications <span class="degrade">utiles, soignées</span> et sans pistage.</h1>
+            <p class="chapo">Je conçois des applications pour Android, macOS, Linux, Windows et le web.
+              Ce sont des outils que j'utilise au quotidien, tous publiés en open source.</p>
+            <div class="actions">
+              <a class="bouton bouton-lumineux" href="#/projets">Voir mes projets</a>
+              <a class="bouton bouton-verre" href="#/projet-phare">Mon projet phare</a>
+            </div>
+            <ul class="stats-hero" id="stats-hero"></ul>
+          </div>
+          <div class="hero-visuel" aria-hidden="true">
+            <div class="navigateur">
+              <div class="navigateur-barre"><i></i><i></i><i></i><span>MinimalSteam</span></div>
+              <img class="navigateur-capture" src="images/projets/MinimalSteam/1.webp" alt="">
+            </div>
+            <div class="telephone"><img src="images/projets/Nuage/1.webp" alt=""></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="conteneur">
+          <p class="surtitre centre">Compétences</p>
+          <h2 class="centre">Ce que je sais faire</h2>
+          <div class="grille-services">
+            <div class="service" style="--c1:#22c55e;--c2:#14b8a6">
+              <span class="service-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
+              </span>
+              <h3>Applications mobiles</h3>
+              <p>Applications Android natives en Kotlin et Jetpack Compose, pensées pour la vie privée et compatibles GrapheneOS.</p>
+              <ul class="puces-mini"><li>Kotlin</li><li>Jetpack Compose</li><li>Android</li></ul>
+            </div>
+            <div class="service" style="--c1:#6366f1;--c2:#8b5cf6">
+              <span class="service-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
+              </span>
+              <h3>Applications de bureau</h3>
+              <p>Outils pour macOS, Linux et Windows : bibliothèques de jeux et de films, lanceurs, gestion de l'énergie, automatisation.</p>
+              <ul class="puces-mini"><li>Swift / SwiftUI</li><li>Rust</li><li>Python</li><li>AppImage</li></ul>
+            </div>
+            <div class="service" style="--c1:#f43f5e;--c2:#f97316">
+              <span class="service-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+              </span>
+              <h3>Web et serveurs</h3>
+              <p>Sites et applications web, serveurs, bases de données et outils d'administration, de l'interface jusqu'au déploiement sous Linux.</p>
+              <ul class="puces-mini"><li>HTML / CSS / JS</li><li>Flask</li><li>C++</li><li>MySQL</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section-teinte">
+        <div class="conteneur">
+          <div class="titre-ligne">
+            <div>
+              <p class="surtitre">Réalisations</p>
+              <h2>Quelques-uns de mes projets</h2>
+            </div>
+            <a class="lien-fleche" href="#/projets">Tous mes projets</a>
+          </div>
+          <div class="grille-projets" id="apercu-projets"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="conteneur">
+          <a class="bandeau-phare" href="#/projet-phare">
+            <div>
+              <p class="surtitre clair">Mon projet phare</p>
+              <h2>Un serveur de jeu en ligne entièrement personnalisé</h2>
+              <p>Serveur en C++, site web, panneau d'administration et outils maison : un projet complet, de la base de données à l'interface.</p>
+            </div>
+            <span class="bouton bouton-blanc">Découvrir le projet</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MES PROJETS ============ -->
+    <section class="vue" data-vue="projets" data-titre="Mes projets" hidden>
+      <header class="entete-page">
+        <div class="conteneur">
+          <p class="surtitre clair">Mes projets</p>
+          <h1>Des applications que j'ai conçues et publiées.</h1>
+          <p class="chapo">Android, macOS, Linux, Windows et web : des outils utilisés au quotidien, en open source sur GitHub.</p>
+        </div>
+      </header>
+      <div class="section">
+        <div class="conteneur">
+          <div class="filtres" id="filtres" role="group" aria-label="Filtrer par plateforme"></div>
+          <div class="grille-projets" id="liste-projets"></div>
+          <noscript><p>Mes projets sont visibles sur <a href="https://github.com/VGioM">github.com/VGioM</a>.</p></noscript>
+          <p class="note centre"><a class="lien-fleche" href="https://github.com/VGioM" rel="noopener">Tous mes dépôts sur GitHub</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FICHE PROJET (remplie par app.js) ============ -->
+    <section class="vue" data-vue="projet" hidden>
+      <div class="section">
+        <div class="conteneur" id="fiche-projet"></div>
+      </div>
+    </section>
+
+    <!-- ============ MON PROJET PHARE ============ -->
+    <section class="vue" data-vue="projet-phare" data-titre="Mon projet phare" hidden>
+      <header class="entete-page entete-phare">
+        <div class="conteneur">
+          <p class="surtitre clair">Mon projet phare · personnel et non commercial</p>
+          <h1>Un serveur de jeu en ligne entièrement personnalisé.</h1>
+          <p class="chapo">Partir d'un émulateur open source de jeu en ligne massivement multijoueur
+            (<a href="https://www.azerothcore.org/" rel="noopener">AzerothCore</a>, en C++) et en faire une version profondément modifiée,
+            avec ses propres outils, son site web et son panneau d'administration.</p>
+          <div class="chiffres">
+            <div><strong>~22 000</strong><span>lignes de C++ ajoutées</span></div>
+            <div><strong>80+</strong><span>scripts de modification rejouables</span></div>
+            <div><strong>60+</strong><span>changements documentés</span></div>
+            <div><strong>5</strong><span>langues, du jeu au site</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="section">
+        <div class="conteneur">
+          <p class="surtitre centre">Architecture</p>
+          <h2 class="centre">Comment les pièces s'assemblent</h2>
+          <div class="schema" role="img" aria-label="Schéma : les joueurs se connectent au serveur de jeu, le site et le panneau d'administration passent par la base de données MySQL et la console d'administration du serveur.">
+            <div class="schema-colonne">
+              <div class="schema-boite" style="--c:#6366f1"><b>Client de jeu</b><span>+ extensions Lua/XML</span></div>
+              <div class="schema-boite" style="--c:#ec4899"><b>Site web</b><span>Python · Flask</span></div>
+              <div class="schema-boite" style="--c:#f97316"><b>Panneau d'admin</b><span>interface web locale</span></div>
+            </div>
+            <div class="schema-liens" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="schema-colonne">
+              <div class="schema-boite grande" style="--c:#0ea5e9"><b>Serveur de jeu</b><span>authentification + monde · C++</span><span class="tag">console SOAP</span></div>
+            </div>
+            <div class="schema-liens" aria-hidden="true"><i></i></div>
+            <div class="schema-colonne">
+              <div class="schema-boite" style="--c:#14b8a6"><b>MySQL 8</b><span>comptes · personnages · monde</span></div>
+              <div class="schema-boite" style="--c:#8b5cf6"><b>Outils Python</b><span>données du jeu, traductions</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section-teinte">
+        <div class="conteneur">
+          <div class="blocs">
+            <article class="bloc" style="--c1:#0ea5e9;--c2:#6366f1">
+              <span class="bloc-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>
+              <h3>Le serveur (C++)</h3>
+              <ul>
+                <li>Moteur modifié en profondeur : nouvelles races jouables, choix de faction, adaptation du niveau à chaque joueur, nouvelles mécaniques de combat, multi-spécialisation, transmogrification.</li>
+                <li>Joueurs simulés : jusqu'à 100 « bots » qui animent le monde.</li>
+                <li>Mises à jour suivies avec Git : le code officiel est fusionné régulièrement avec mes modifications, documentées pour être reportées sans régression.</li>
+              </ul>
+            </article>
+            <article class="bloc" style="--c1:#8b5cf6;--c2:#ec4899">
+              <span class="bloc-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span>
+              <h3>Les données et le client</h3>
+              <ul>
+                <li>Outils Python qui modifient les fichiers de données du jeu (sorts, talents, races) par scripts rejouables plutôt qu'à la main.</li>
+                <li>Extensions d'interface en Lua/XML : collections, grimoire, progression du personnage.</li>
+                <li>Chaîne de traduction en 5 langues, du jeu jusqu'au site.</li>
+              </ul>
+            </article>
+            <article class="bloc" style="--c1:#ec4899;--c2:#f97316">
+              <span class="bloc-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></span>
+              <h3>Le site web (Python / Flask)</h3>
+              <ul>
+                <li>Comptes partagés avec le jeu : un compte créé sur le site sert en jeu, et les mots de passe ne sont jamais stockés (protocole SRP6).</li>
+                <li>Actualités, pages de changements générées depuis la documentation, téléchargement.</li>
+                <li>Sécurité : protection anti-CSRF, cookies sécurisés, limitation des tentatives de connexion.</li>
+              </ul>
+            </article>
+            <article class="bloc" style="--c1:#f97316;--c2:#14b8a6">
+              <span class="bloc-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <h3>Le panneau d'administration</h3>
+              <ul>
+                <li>Interface web pour démarrer et arrêter le serveur, gérer les comptes et les personnages, régler les paramètres.</li>
+                <li>Console d'administration à distance (SOAP) et suivi en direct des compilations.</li>
+                <li>Scripts Linux pour installer, compiler, sauvegarder et lancer le tout (MySQL 8, conteneur Ubuntu).</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="conteneur etroit centre">
+          <h2>Ce que ce projet m'a appris</h2>
+          <p class="intro centre-bloc">Faire tenir ensemble un gros code existant, une base de données, un site public et des outils internes,
+            le tout documenté et mis à jour sans casser l'existant.</p>
+          <ul class="puces-tech">
+            <li>C++</li><li>CMake</li><li>Python</li><li>Flask</li><li>MySQL</li><li>Lua</li>
+            <li>JavaScript</li><li>Bash</li><li>Git</li><li>Linux</li><li>Conteneurs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENTIONS LÉGALES ============ -->
+    <section class="vue" data-vue="mentions-legales" data-titre="Mentions légales" hidden>
+      <div class="section">
+        <div class="conteneur etroit texte-legal">
+          <h1>Mentions légales</h1>
+          <h2>Éditeur</h2>
+          <p>Site personnel et non commercial de VGioM (<a href="https://github.com/VGioM" rel="noopener">github.com/VGioM</a>).</p>
+          <h2>Hébergement</h2>
+          <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+          <h2>Propriété intellectuelle</h2>
+          <p>Les textes, la mise en page et le code de ce site sont protégés : tous droits réservés (voir le fichier LICENSE du dépôt).
+            Les projets présentés sont publiés sous leurs propres licences, indiquées dans chaque dépôt. Les noms de produits et de
+            marques cités appartiennent à leurs propriétaires.</p>
+          <h2>Données personnelles</h2>
+          <p>Ce site ne collecte aucune donnée : pas de formulaire, pas de cookie, pas d'outil de mesure d'audience. L'hébergeur peut
+            enregistrer des journaux techniques (comme l'adresse IP) pour assurer le service et sa sécurité.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-interne">
+      <div>
+        <a class="logo" href="#/"><span class="logo-marque" aria-hidden="true">&lt;/&gt;</span><span>VGioM</span></a>
+        <p>Applications Android, macOS, Linux, Windows et web.</p>
+      </div>
+      <nav>
+        <a href="#/projets">Mes projets</a>
+        <a href="#/projet-phare">Mon projet phare</a>
+      </nav>
+      <nav>
+        <a href="https://github.com/VGioM" rel="noopener">GitHub</a>
+        <a href="#/mentions-legales">Mentions légales</a>
+      </nav>
+    </div>
+    <div class="conteneur pied-bas">© <span id="annee"></span> VGioM · Tous droits réservés</div>
+  </footer>
+
+  <dialog class="visionneuse" id="visionneuse" aria-label="Agrandissement">
+    <button class="visionneuse-fermer" type="button" aria-label="Fermer">×</button>
+    <button class="visionneuse-nav prec" type="button" aria-label="Image précédente">‹</button>
+    <img alt="">
+    <button class="visionneuse-nav suiv" type="button" aria-label="Image suivante">›</button>
+  </dialog>
+
+  <script src="projets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
