@@ -14,9 +14,9 @@ import urllib.request
 from pathlib import Path
 
 COMPTE = "VGioM"
-EXCLURE: set[str] = set()
+EXCLURE: set[str] = {"Portfolio"}
 # Plateformes à imposer quand la description ne suffit pas à les deviner.
-PLATEFORMES_FORCEES = {"windows-sync-horloge": ["Windows"]}
+PLATEFORMES_FORCEES = {"windows-sync-horloge": ["Windows"], "Nutrifood": ["Android"]}
 MAX_IMAGES = 6
 ICI = Path(__file__).resolve().parent
 DOSSIER_IMAGES = ICI / "images" / "projets"

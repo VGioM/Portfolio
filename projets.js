@@ -1,21 +1,19 @@
 // Généré par maj-projets.py — ne pas modifier à la main.
 window.PROJETS = [
   {
-    "nom": "Fichiers",
-    "description": "Explorateur de fichiers Android complet et sans pistage : catégories, recherche, nettoyage, archives, corbeille, coffre-fort chiffré. Pensé pour GrapheneOS.",
+    "nom": "Nutrifood",
+    "description": "Manger mieux et savoir cuisiner : 4 600 recettes du monde par ingrédients, scanner Open Food Facts, journal alimentaire, photo des repas, courses. Sans compte ni pistage.",
     "langage": "Kotlin",
     "plateformes": [
       "Android"
     ],
-    "url": "https://github.com/VGioM/Fichiers",
+    "url": "https://github.com/VGioM/Nutrifood",
     "etoiles": 0,
     "images": [
-      "images/projets/Fichiers/1.webp",
-      "images/projets/Fichiers/2.webp",
-      "images/projets/Fichiers/3.webp",
-      "images/projets/Fichiers/4.webp",
-      "images/projets/Fichiers/5.webp",
-      "images/projets/Fichiers/6.webp"
+      "images/projets/Nutrifood/1.webp",
+      "images/projets/Nutrifood/2.webp",
+      "images/projets/Nutrifood/3.webp",
+      "images/projets/Nutrifood/4.webp"
     ],
     "icone": null,
     "portrait": true
@@ -28,7 +26,7 @@ window.PROJETS = [
       "Android"
     ],
     "url": "https://github.com/VGioM/Nuage",
-    "etoiles": 0,
+    "etoiles": 1,
     "images": [
       "images/projets/Nuage/1.webp",
       "images/projets/Nuage/2.webp",
@@ -39,6 +37,93 @@ window.PROJETS = [
     ],
     "icone": null,
     "portrait": true
+  },
+  {
+    "nom": "Monivie",
+    "description": "Moni-vie : centre de santé Android sans Google (Health Connect, Withings, Apple Santé, rapport PDF pour le médecin)",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android"
+    ],
+    "url": "https://github.com/VGioM/Monivie",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Monivie/1.webp",
+      "images/projets/Monivie/2.webp",
+      "images/projets/Monivie/3.webp",
+      "images/projets/Monivie/4.webp",
+      "images/projets/Monivie/5.webp",
+      "images/projets/Monivie/6.webp"
+    ],
+    "icone": null,
+    "portrait": true
+  },
+  {
+    "nom": "Pellicule",
+    "description": "Galerie photo Android : recherche par le contenu, visages et lieux analysés sur le téléphone, sans cloud",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android"
+    ],
+    "url": "https://github.com/VGioM/Pellicule",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Pellicule/1.webp",
+      "images/projets/Pellicule/2.webp",
+      "images/projets/Pellicule/3.webp",
+      "images/projets/Pellicule/4.webp",
+      "images/projets/Pellicule/5.webp",
+      "images/projets/Pellicule/6.webp"
+    ],
+    "icone": null,
+    "portrait": true
+  },
+  {
+    "nom": "Depot",
+    "description": "Installe et tient à jour mes applis Android depuis leurs versions GitHub : progression, mises à jour sans confirmation, vérification en arrière-plan",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android"
+    ],
+    "url": "https://github.com/VGioM/Depot",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Depot/1.webp",
+      "images/projets/Depot/2.webp",
+      "images/projets/Depot/3.webp"
+    ],
+    "icone": null,
+    "portrait": true
+  },
+  {
+    "nom": "BazziteAutoUpdater",
+    "description": "Mises à jour, redémarrage, extinction et démarrage automatiques programmés pour Bazzite",
+    "langage": "Python",
+    "plateformes": [
+      "Linux"
+    ],
+    "url": "https://github.com/VGioM/BazziteAutoUpdater",
+    "etoiles": 0,
+    "images": [
+      "images/projets/BazziteAutoUpdater/1.webp",
+      "images/projets/BazziteAutoUpdater/2.webp",
+      "images/projets/BazziteAutoUpdater/3.webp"
+    ],
+    "icone": null,
+    "portrait": true
+  },
+  {
+    "nom": "TestEcran",
+    "description": "Tester son écran dans le navigateur (fréquence, noirs, gamma, dégradés, pixels morts…) et vérifier ses réglages sous KDE Wayland",
+    "langage": "HTML",
+    "plateformes": [
+      "Web"
+    ],
+    "url": "https://github.com/VGioM/TestEcran",
+    "etoiles": 0,
+    "images": [],
+    "icone": null,
+    "portrait": false
   },
   {
     "nom": "MeloDyx",
@@ -61,31 +146,21 @@ window.PROJETS = [
     "portrait": true
   },
   {
-    "nom": "TestEcran",
-    "description": "Tester son écran dans le navigateur (fréquence, noirs, gamma, dégradés, pixels morts…) et vérifier ses réglages sous KDE Wayland",
-    "langage": "HTML",
+    "nom": "Fichiers",
+    "description": "Explorateur de fichiers Android complet et sans pistage : catégories, recherche, nettoyage, archives, corbeille, coffre-fort chiffré. Pensé pour GrapheneOS.",
+    "langage": "Kotlin",
     "plateformes": [
-      "Web"
+      "Android"
     ],
-    "url": "https://github.com/VGioM/TestEcran",
-    "etoiles": 0,
-    "images": [],
-    "icone": null,
-    "portrait": false
-  },
-  {
-    "nom": "BazziteAutoUpdater",
-    "description": "Mises à jour, redémarrage, extinction et démarrage automatiques programmés pour Bazzite",
-    "langage": "Python",
-    "plateformes": [
-      "Linux"
-    ],
-    "url": "https://github.com/VGioM/BazziteAutoUpdater",
+    "url": "https://github.com/VGioM/Fichiers",
     "etoiles": 0,
     "images": [
-      "images/projets/BazziteAutoUpdater/1.webp",
-      "images/projets/BazziteAutoUpdater/2.webp",
-      "images/projets/BazziteAutoUpdater/3.webp"
+      "images/projets/Fichiers/1.webp",
+      "images/projets/Fichiers/2.webp",
+      "images/projets/Fichiers/3.webp",
+      "images/projets/Fichiers/4.webp",
+      "images/projets/Fichiers/5.webp",
+      "images/projets/Fichiers/6.webp"
     ],
     "icone": null,
     "portrait": true
