@@ -1,6 +1,149 @@
 // Généré par maj-projets.py — ne pas modifier à la main.
 window.PROJETS = [
   {
+    "nom": "Recomps",
+    "description": "App macOS et Linux (AppImage) : parcourir, télécharger et tenir à jour les recomps PC de recomplauncher.com (Windows, Mac, Linux)",
+    "langage": "Swift",
+    "plateformes": [
+      "macOS",
+      "Linux"
+    ],
+    "url": "https://github.com/VGioM/Recomps",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Recomps/1.webp"
+    ],
+    "icone": "images/projets/Recomps/icone.webp",
+    "fonctions": [
+      {
+        "titre": "Recherche",
+        "texte": "sur le nom, le jeu d'origine, l'auteur et les tags ; filtres par console, genre et système (Windows, Mac, Linux) ; tri par nom, dernière version, ajout au catalogue ou popularité. Grille de jaquettes ou liste."
+      },
+      {
+        "titre": "Téléchargement rapide",
+        "texte": "depuis la grille ou la liste (bouton sous chaque jeu, menu ⌄ pour les autres systèmes), ou depuis la fiche du jeu. Fichiers pris dans les releases GitHub ou GitLab de chaque projet, avec vérification SHA-256 quand le catalogue la donne, et confirmation si…"
+      },
+      {
+        "titre": "Un dossier par système",
+        "texte": "(par exemple Mac → ROM/MacOS, Windows → ROM/PC). Pour Mac, l'app est sortie de son archive (.zip, .dmg, .tar.gz) et posée directement dans le dossier."
+      },
+      {
+        "titre": "État de chaque jeu",
+        "texte": "à jour, mise à jour disponible, ou présent. L'app reconnaît ce qu'elle a téléchargé, les archives dont le nom suit le modèle du catalogue, et les .app déjà installées (nom, bundle ID, version de l'app)."
+      },
+      {
+        "titre": "Tout mettre à jour",
+        "texte": "en un clic : les jeux marqués « Mise à jour » sont téléchargés l'un après l'autre ; l'ancienne version va à la corbeille."
+      },
+      {
+        "titre": "Notes de version",
+        "texte": "de chaque jeu (releases GitHub ou GitLab), avec les versions sorties depuis la tienne marquées « nouveau ». Projets arrêtés, en pause ou archivés signalés sur leur fiche, avec un lien pour signaler un problème."
+      },
+      {
+        "titre": "Bibliothèque",
+        "texte": "Tous les jeux, Mes jeux, Mises à jour, Nouvelles versions (14 derniers jours), Bientôt."
+      }
+    ],
+    "release": true,
+    "portrait": false
+  },
+  {
+    "nom": "EntrepotMacDroid",
+    "description": "Envoie par le Wi-Fi les sauvegardes de Moni-vie, MeloDyx et NutriFood vers l'ordinateur (Mac, Linux, Windows), avec statistiques",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android",
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "url": "https://github.com/VGioM/EntrepotMacDroid",
+    "etoiles": 0,
+    "images": [
+      "images/projets/EntrepotMacDroid/1.webp",
+      "images/projets/EntrepotMacDroid/2.webp",
+      "images/projets/EntrepotMacDroid/3.webp",
+      "images/projets/EntrepotMacDroid/4.webp",
+      "images/projets/EntrepotMacDroid/5.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "📲 Téléphone",
+        "texte": "Surveille les dossiers de sauvegarde des trois applis et envoie ce qui est nouveau. Quand ? Au choix dans Réglages : dès qu'une sauvegarde est prête (les applis préviennent Entrepôt, sinon au plus tard dans l'heure), toutes les 1, 3, 6 ou 12 heures, une fois…"
+      },
+      {
+        "titre": "🖥️ Plusieurs ordinateurs",
+        "texte": "Deux Mac, un PC sous Windows et Linux… : chaque ordinateur se jumelle avec son QR code (un PC en double démarrage compte pour deux). Chacun peut recevoir les envois automatiques ou seulement ceux faits à la main, et « Envoyer maintenant » demande à qui…"
+      },
+      {
+        "titre": "💻 Ordinateur",
+        "texte": "Reçoit, range par appli et par date dans ~/Entrepôt MacDroid/ (emplacement réglable, par exemple sur un autre disque), garde tout. Icône dans la barre de menus (Mac, Windows), démarrage avec la session."
+      },
+      {
+        "titre": "📊 Statistiques",
+        "texte": "Sur l'ordinateur et sur le téléphone (onglet « Statistiques », calculées à partir des sauvegardes du téléphone lui-même, même sans ordinateur ni jumelage), par jour, semaine, mois ou année, avec récapitulatif, chiffres clés et comparaison avec la période…"
+      },
+      {
+        "titre": "🗂️ Rangement",
+        "texte": "Sur l'ordinateur, chaque sauvegarde est rangée par année, mois et semaine : NutriFood/2026/12 - Décembre/Semaine 49 (30 nov. - 6 déc.)/. Moni-vie, MeloDyx (1.4.2) et NutriFood (1.1.4) rangent aussi leurs sauvegardes ainsi sur le téléphone ; Entrepôt les…"
+      },
+      {
+        "titre": "🔒 Moni-vie chiffré",
+        "texte": "Les sauvegardes Moni-vie restent chiffrées sur l'ordinateur ; le mot de passe de sauvegarde est demandé une fois pour afficher les statistiques (et peut être retenu : dans le trousseau de l'ordinateur, et chiffré par le Keystore d'Android sur le téléphone)."
+      },
+      {
+        "titre": "📂 Dossier « À ranger »",
+        "texte": "Une sauvegarde déposée à la main (clé USB, cloud…) est reconnue et rangée toute seule, même sans téléphone."
+      },
+      {
+        "titre": "🌙 Quand l'ordinateur dort",
+        "texte": "Un ordinateur en veille ne reçoit rien. Sur Mac, l'Entrepôt peut le réveiller chaque nuit à 3 h pour 20 minutes : le téléphone le sait et envoie juste après."
+      }
+    ],
+    "release": true,
+    "portrait": false
+  },
+  {
+    "nom": "HyperOuieCloudIIIBazzite",
+    "description": "Réglages simples du casque HyperX Cloud III sous Bazzite/Linux : égaliseur, son 3D 7.1, micro, retour micro (remplace NGENUITY)",
+    "langage": "Rust",
+    "plateformes": [
+      "Linux"
+    ],
+    "url": "https://github.com/VGioM/HyperOuieCloudIIIBazzite",
+    "etoiles": 0,
+    "images": [
+      "images/projets/HyperOuieCloudIIIBazzite/1.webp",
+      "images/projets/HyperOuieCloudIIIBazzite/2.webp"
+    ],
+    "icone": "images/projets/HyperOuieCloudIIIBazzite/icone.webp",
+    "fonctions": [
+      {
+        "titre": "Égaliseur",
+        "texte": "10 bandes avec préréglages (Jeux, Basses, Films, Musique, Voix), réglé en direct sans coupure du son."
+      },
+      {
+        "titre": "Son surround 7.1 virtuel",
+        "texte": "les jeux voient un casque 7.1 et chaque son est placé autour de toi (HRTF MIT KEMAR)."
+      },
+      {
+        "titre": "Micro",
+        "texte": "réduction du bruit et volume de voix automatique (WebRTC), bouton « Tester le micro »."
+      },
+      {
+        "titre": "Retour micro",
+        "texte": "(t'entendre dans le casque quand tu parles)."
+      },
+      {
+        "titre": "",
+        "texte": "Les réglages restent actifs après un redémarrage ; mise à jour automatique depuis les releases."
+      }
+    ],
+    "release": true,
+    "portrait": true
+  },
+  {
     "nom": "Nutrifood",
     "description": "Manger mieux et savoir cuisiner : 4 600 recettes du monde par ingrédients, scanner Open Food Facts, journal alimentaire, photo des repas, courses. Sans compte ni pistage.",
     "langage": "Kotlin",
@@ -16,6 +159,41 @@ window.PROJETS = [
       "images/projets/Nutrifood/4.webp"
     ],
     "icone": null,
+    "fonctions": [
+      {
+        "titre": "🍲 Recettes",
+        "texte": "Près de 7 000 recettes de 103 cuisines du monde (Wikilivres en français, et les livres de cuisine Wikibooks anglais, espagnol, italien et allemand traduits), dont 2 500 avec photo, hors connexion. Recherche par nom ou avec tes ingrédients : celles qui les ont…"
+      },
+      {
+        "titre": "👩‍🍳 Cuisiner",
+        "texte": "Quantités recalculées selon le nombre de personnes, ingrédients à cocher, mode cuisine pas à pas en grand (écran toujours allumé) avec minuteurs détectés dans le texte (« cuire 10 minutes »)."
+      },
+      {
+        "titre": "🎯 Profil et objectifs",
+        "texte": "Objectif (perdre du poids, garder son poids, prendre du muscle), sexe, âge, taille, poids, activité : calories et protéines/glucides/lipides du jour calculés automatiquement (formule de Mifflin-St Jeor), modifiables. Poids et taille importables depuis Santé…"
+      },
+      {
+        "titre": "⚠️ Allergies et régime",
+        "texte": "Les 14 allergènes européens, végétarien, végétalien : alerte sur les produits scannés (allergènes et traces), recettes concernées cachées ou signalées."
+      },
+      {
+        "titre": "💡 Conseils",
+        "texte": "Ce qu'il reste à manger aujourd'hui, bilan des 7 derniers jours, idées de recettes qui comblent ce qui manque, aliments à privilégier pour ton objectif, conseils sur chaque produit scanné."
+      },
+      {
+        "titre": "📷 Scanner",
+        "texte": "Code-barres lu sur le téléphone (sans Google) ; fiche Open Food Facts : Nutri-Score, NOVA, Green-Score, huile de palme, végétarien/végétalien, repères pour 100 g, allergènes et traces, additifs, ingrédients, et produits similaires mieux notés. Lampe pour les…"
+      },
+      {
+        "titre": "📒 Journal",
+        "texte": "Repas du jour et calories, protéines, glucides, lipides par rapport à tes objectifs, les 7 derniers jours. Ajout depuis plus de 2 000 aliments (table Ciqual de l'ANSES), un produit scanné, une recette (« J'en ai mangé ») ou une photo du repas : Nutrifood…"
+      },
+      {
+        "titre": "📊 Statistiques",
+        "texte": "Par jour, semaine, mois ou année, avec un récapitulatif en quelques phrases : calories (jour par jour, ou mois par mois), protéines/glucides/lipides, fibres, sucres, sel, fruits et légumes par rapport aux repères, régularité, repas, aliments les plus…"
+      }
+    ],
+    "release": true,
     "portrait": true
   },
   {
@@ -36,6 +214,41 @@ window.PROJETS = [
       "images/projets/Nuage/6.webp"
     ],
     "icone": null,
+    "fonctions": [
+      {
+        "titre": "🎨 Ciel animé",
+        "texte": "Le fond suit le temps qu'il fait : soleil, nuages qui dérivent, pluie, neige, brume, orage, étoiles la nuit, lumière dorée au lever et au coucher du soleil."
+      },
+      {
+        "titre": "📍 Ma position",
+        "texte": "La météo de l'endroit où tu es, affichée tout de suite (dernière position connue) puis affinée par le GPS. Une position approximative suffit."
+      },
+      {
+        "titre": "🚗 En déplacement",
+        "texte": "En option, les widgets et les alertes suivent ta position même appli fermée : dès que le téléphone a bougé d'environ 1,5 km (sans réveiller le GPS), et au plus tard toutes les 15, 30 ou 60 min."
+      },
+      {
+        "titre": "🏙️ Villes",
+        "texte": "Autant de villes que tu veux, dans l'ordre de ton choix, avec leur heure locale ; glisse d'une page à l'autre."
+      },
+      {
+        "titre": "🌡️ Maintenant",
+        "texte": "Température, ressenti, temps, min et max du jour, résumé des prochaines heures."
+      },
+      {
+        "titre": "☔ Pluie dans les 2 heures",
+        "texte": "Au quart d'heure près : « Pluie vers 15:30 », avec un graphique."
+      },
+      {
+        "titre": "🗺️ Radar de pluie",
+        "texte": "La pluie des 2 dernières heures sur la carte, animée ; zoom, déplacement, légende."
+      },
+      {
+        "titre": "📅 10 jours",
+        "texte": "Temps, risque de pluie, écart min–max. Touche un jour : son détail heure par heure (graphiques température et ressenti, pluie, vent et rafales, UV, humidité), soleil et lune."
+      }
+    ],
+    "release": true,
     "portrait": true
   },
   {
@@ -56,6 +269,41 @@ window.PROJETS = [
       "images/projets/Monivie/6.webp"
     ],
     "icone": null,
+    "fonctions": [
+      {
+        "titre": "L'essentiel",
+        "texte": "en haut de l'écran, les mesures que vous choisissez (poids, pas, sommeil…) avec leur dernière valeur et la courbe des 30 derniers jours ; un appui ouvre le détail."
+      },
+      {
+        "titre": "Aujourd'hui",
+        "texte": "trois scores sur 100 (récupération, sommeil, effort) expliqués, la nuit en détail (profond, paradoxal, léger, éveils), puis chaque mesure comparée à votre moyenne des 30 derniers jours."
+      },
+      {
+        "titre": "Plus de 60 mesures",
+        "texte": "sommeil, fréquence cardiaque, VFC, tension, SpO₂, température, respiration, poids, masse grasse/musculaire/osseuse, hydratation, VO₂ max, pas, distance, calories, étages, exercice, apport calorique et macronutriments, glycémie…"
+      },
+      {
+        "titre": "Tendances et comparaisons",
+        "texte": "jour, semaine, mois, année ; période précédente, même période l'an dernier, 30 derniers jours, 12 derniers mois. Sur le long terme : tout l'historique mois par mois, comparaison avec il y a 1, 2, 3 ans et plus, avec vos débuts et la moyenne depuis le début…"
+      },
+      {
+        "titre": "Rapport pour le médecin",
+        "texte": "(PDF) : synthèse par catégorie avec évolution, tension classée selon les seuils de la Société européenne d'hypertension (mesure à domicile 135/85), tableau des mesures, sommeil et index d'apnées, courbes, vos notes. Export CSV de toutes les données."
+      },
+      {
+        "titre": "Sport",
+        "texte": "vos séances (course, vélo, natation, musculation…) venues de Health Connect, de Withings ou de l'export Apple Santé, sans doublon, avec bilan par semaine, mois ou année. Les calories brûlées sont celles de l'appareil quand il les mesure ; sinon Moni-vie les…"
+      },
+      {
+        "titre": "Saisie manuelle",
+        "texte": "tension, poids, glycémie, température, SpO₂… avec contrôle des valeurs."
+      },
+      {
+        "titre": "Sauvegarde chiffrée",
+        "texte": "tout Moni-vie (données, historique Health Connect, réglages, accès Withings) dans un seul fichier protégé par votre mot de passe. À envoyer vers Proton Drive ou ailleurs en un geste, ou automatique chaque jour vers un dossier et/ou un NAS (WebDAV).…"
+      }
+    ],
+    "release": true,
     "portrait": true
   },
   {
@@ -76,6 +324,41 @@ window.PROJETS = [
       "images/projets/Pellicule/6.webp"
     ],
     "icone": null,
+    "fonctions": [
+      {
+        "titre": "🗓️ Chronologie",
+        "texte": "Toutes les photos et vidéos par jour (« Aujourd'hui », « Hier », « Lundi »…) ou par mois ; pincer pour changer la taille des vignettes ; ascenseur rapide avec la date."
+      },
+      {
+        "titre": "✨ Souvenirs",
+        "texte": "« Il y a 1 an », « Il y a 2 ans »… en haut de la chronologie."
+      },
+      {
+        "titre": "🖼️ Visionneuse",
+        "texte": "Balayer, zoomer (pincer, double toucher), glisser vers le bas pour fermer, diaporama, infos (date, appareil, objectif, réglages, taille, lieu)."
+      },
+      {
+        "titre": "🎬 Vidéos et photos animées",
+        "texte": "Lecteur intégré (avance/retour rapide) ; les photos animées des Pixel (« Motion Photos ») se lisent d'un toucher. Couper une vidéo : deux poignées sur une bande d'images, la copie garde la date de l'original."
+      },
+      {
+        "titre": "📚 Albums",
+        "texte": "Tes albums : rassemble des photos sans les déplacer ni les copier (une photo peut être dans plusieurs albums). Et aussi : favoris, vidéos, captures d'écran, et chaque dossier de photos (appareil photo, téléchargements…) ; un dossier peut être masqué de la…"
+      },
+      {
+        "titre": "🔎 Recherche par le contenu",
+        "texte": "Écris ce que tu cherches, en français : « plage », « chat », « coucher de soleil », « homme en costume », « parapluie »…"
+      },
+      {
+        "titre": "🙂 Personnes",
+        "texte": "Les visages sont regroupés automatiquement ; donne-leur un nom, puis cherche-les par ce nom. Même nom sur deux groupes : ils sont réunis."
+      },
+      {
+        "titre": "📍 Lieux et carte",
+        "texte": "Les photos rangées par ville, et sur une carte du monde (zoom, photos regroupées par endroit). Base de 65 000 villes et fond de carte inclus dans l'appli : aucune requête en ligne."
+      }
+    ],
+    "release": true,
     "portrait": true
   },
   {
@@ -93,6 +376,41 @@ window.PROJETS = [
       "images/projets/Depot/3.webp"
     ],
     "icone": null,
+    "fonctions": [
+      {
+        "titre": "📦 Toutes les applis",
+        "texte": "Dépôt lit les dépôts Kotlin, Java ou Flutter des comptes GitHub suivis (à ajouter ou retirer dans les réglages) qui publient un APK : Fichiers, MéloDyx, Nuage, Pellicule… et toutes celles qui seront publiées plus tard, sans rien changer."
+      },
+      {
+        "titre": "🔄 Mises à jour",
+        "texte": "Version installée et dernière version côte à côte, « Mettre à jour » ou « Tout mettre à jour », nouveautés de chaque version."
+      },
+      {
+        "titre": "📊 Progression",
+        "texte": "Pourcentage et barre pendant le téléchargement, puis « Installation… » jusqu'à la confirmation d'Android. Annulable à tout moment."
+      },
+      {
+        "titre": "⚡ En parallèle",
+        "texte": "Jusqu'à 6 applis téléchargées en même temps (réglable de 1 à 6) ; chacune s'installe dès qu'elle est prête, Android les installant une par une."
+      },
+      {
+        "titre": "🤫 Sans confirmation",
+        "texte": "Une fois une appli installée par Dépôt, Android accepte ses mises à jour suivantes sans demander (Android 12 et plus)."
+      },
+      {
+        "titre": "🌙 En arrière-plan",
+        "texte": "Vérification environ deux fois par jour ; en Wi-Fi, les mises à jour s'installent seules, les autres sont signalées par une notification."
+      },
+      {
+        "titre": "🧰 Pratique",
+        "texte": "Ouvrir, désinstaller, voir la version sur GitHub ; liste gardée hors connexion ; Dépôt se met lui-même à jour depuis sa propre liste."
+      },
+      {
+        "titre": "⏱️ Vérifications espacées",
+        "texte": "Délai réglable entre deux vérifications à la main (aucun, 5, 10 ou 15 s), pour ne pas atteindre la limite de GitHub."
+      }
+    ],
+    "release": true,
     "portrait": true
   },
   {
@@ -110,6 +428,41 @@ window.PROJETS = [
       "images/projets/BazziteAutoUpdater/3.webp"
     ],
     "icone": null,
+    "fonctions": [
+      {
+        "titre": "",
+        "texte": "Interface GTK4 / libadwaita, thème Système / Clair / Sombre."
+      },
+      {
+        "titre": "",
+        "texte": "Heures réglables pour la mise à jour et pour l'extinction, chacune activable séparément."
+      },
+      {
+        "titre": "Notification 5 minutes avant",
+        "texte": "chaque redémarrage ou extinction, avec les boutons « Annuler » et « Maintenant »."
+      },
+      {
+        "titre": "",
+        "texte": "Si l'heure d'extinction arrive pendant une mise à jour, le PC s'éteint à la fin de celle-ci au lieu de redémarrer."
+      },
+      {
+        "titre": "Démarrage automatique",
+        "texte": "à chaque extinction depuis Linux, BazziteAutoUpdater programme l'horloge de la carte mère (réveil RTC, via rtcwake) pour rallumer le PC à l'heure choisie. Un bouton Tester éteint le PC et le rallume 3 minutes plus tard."
+      },
+      {
+        "titre": "",
+        "texte": "Le PC est sorti de veille pour la mise à jour si besoin (WakeSystem)."
+      },
+      {
+        "titre": "Firmware (BIOS, SSD…)",
+        "texte": "BazziteAutoUpdater vérifie chaque nuit s'il existe des mises à jour (via fwupd)."
+      },
+      {
+        "titre": "Aucun mot de passe nécessaire à l'usage",
+        "texte": "les tâches tournent comme services systemd, et l'interface règle les minuteurs via une règle polkit limitée à un script qui valide ses arguments."
+      }
+    ],
+    "release": true,
     "portrait": true
   },
   {
@@ -123,6 +476,17 @@ window.PROJETS = [
     "etoiles": 0,
     "images": [],
     "icone": null,
+    "fonctions": [
+      {
+        "titre": "test-ecran.html",
+        "texte": "à ouvrir dans un navigateur. Fréquence réelle et images perdues, netteté en mouvement, noirs, blancs, gamma, dégradés, pixels morts et uniformité, couleurs. Rien à installer, aucune connexion."
+      },
+      {
+        "titre": "verifier-ecran.sh",
+        "texte": "sous Linux (KDE Plasma, Wayland). Vérifie la fréquence, le VRR, le HDR et le profil couleur. Avec --corriger, passe à la fréquence maximale et met le VRR en automatique. Demande kscreen-doctor, edid-decode et python3."
+      }
+    ],
+    "release": false,
     "portrait": false
   },
   {
@@ -143,6 +507,41 @@ window.PROJETS = [
       "images/projets/MeloDyx/6.webp"
     ],
     "icone": null,
+    "fonctions": [
+      {
+        "titre": "🏠 Accueil",
+        "texte": "Écoutés récemment, mix d'après tes artistes préférés, tes titres les plus écoutés, derniers ajouts, éléments épinglés."
+      },
+      {
+        "titre": "🔎 Recherche",
+        "texte": "Musique (YouTube Music) ou vidéos YouTube, suggestions, liens collés ou partagés depuis une autre appli."
+      },
+      {
+        "titre": "▶️ Écoute sans pub",
+        "texte": "Avant de télécharger, en arrière-plan, sur l'écran verrouillé."
+      },
+      {
+        "titre": "⬇️ Téléchargement",
+        "texte": "Opus (par défaut), M4A ou MP3, avec titre, artiste, album et pochette carrée intégrés. Jusqu'à 6 titres à la fois, seulement en Wi-Fi si tu veux, pause et reprise de toute la file."
+      },
+      {
+        "titre": "📴 Hors ligne",
+        "texte": "Bibliothèque dans Musique/MéloDyx, visible des autres lecteurs et conservée si l'appli est désinstallée."
+      },
+      {
+        "titre": "📚 Bibliothèque",
+        "texte": "Morceaux, Albums (année, disques, durée), Artistes, Playlists ; tris, filtre, éléments épinglés ; onglet d'ouverture au choix."
+      },
+      {
+        "titre": "🧭 Parcourir",
+        "texte": "Genres, décennies, humeurs, classements et tendances (playlists YouTube Music à écouter, enregistrer ou télécharger)."
+      },
+      {
+        "titre": "🎶 Playlists",
+        "texte": "Crée-les, renomme-les, réordonne par glisser-déposer, ajoute ou retire des titres. Une playlist importée (YouTube, Apple Music, lien, liste) reste modifiable."
+      }
+    ],
+    "release": true,
     "portrait": true
   },
   {
@@ -163,6 +562,41 @@ window.PROJETS = [
       "images/projets/Fichiers/6.webp"
     ],
     "icone": null,
+    "fonctions": [
+      {
+        "titre": "🏠 Accueil",
+        "texte": "Catégories (images, vidéos, audio, documents, téléchargés, archives, applications) avec leur taille, stockages (interne, carte SD, clé USB), favoris, fichiers récents, corbeille."
+      },
+      {
+        "titre": "📂 Dossiers",
+        "texte": "Liste ou grille avec vignettes (photos, vidéos, PDF, pochettes, icônes d'applis), tri par nom (naturel : « 2 » avant « 10 »), date, taille ou type, fil d'Ariane cliquable, fichiers cachés à la demande, mise à jour en direct."
+      },
+      {
+        "titre": "🔎 Recherche",
+        "texte": "Dans tout le téléphone, instantanée grâce à l'index d'Android, complétée par un parcours du stockage (dossiers, fichiers cachés). Filtres par type."
+      },
+      {
+        "titre": "✋ Sélection",
+        "texte": "Appui long, puis partager, copier, déplacer, supprimer, renommer (un ou plusieurs d'un coup, avec aperçu), compresser, extraire, ouvrir avec…, favoris, raccourci sur l'écran d'accueil, propriétés (taille, contenu, empreinte SHA-256)."
+      },
+      {
+        "titre": "📋 Copier, déplacer",
+        "texte": "En arrière-plan avec progression et annulation (notification), conflits gérés (remplacer, garder les deux, ignorer, fusionner les dossiers, « pour tous »). Un déplacement sur le même stockage est instantané."
+      },
+      {
+        "titre": "🗑️ Corbeille",
+        "texte": "Ce que tu supprimes y reste 30 jours ; « Annuler » juste après, restauration à l'emplacement d'origine."
+      },
+      {
+        "titre": "🗜️ Archives",
+        "texte": "Contenu des zip, 7z (même protégés par mot de passe), rar, tar, tar.gz/xz/bz2, gz… ; tout extraire ou seulement une partie ; création de zip. Protégé contre les archives piégées."
+      },
+      {
+        "titre": "📝 Visionneuses",
+        "texte": "Éditeur de texte (enregistrement sûr), visionneuse de photos (balayer, zoomer), installation d'APK avec la version installée."
+      }
+    ],
+    "release": true,
     "portrait": true
   },
   {
@@ -178,6 +612,41 @@ window.PROJETS = [
       "images/projets/PowerCap/1.webp"
     ],
     "icone": "images/projets/PowerCap/icone.webp",
+    "fonctions": [
+      {
+        "titre": "Carte graphique",
+        "texte": "consommation mesurée par le pilote NVIDIA."
+      },
+      {
+        "titre": "Processeur (estimé)",
+        "texte": "calculé d'après sa charge et sa fréquence, et plafonné par ses limites PL1/PL2. Le compteur d'énergie exact du processeur n'est lisible qu'en administrateur, d'où l'estimation."
+      },
+      {
+        "titre": "PC complet (estimé)",
+        "texte": "carte + processeur + mémoire + environ 30 W pour le reste (carte mère, SSD, ventilateurs), avec une alimentation à environ 90 % de rendement. C'est ce que le PC tire à la prise, écran non compris."
+      },
+      {
+        "titre": "PC seul, écran, PC + écran",
+        "texte": "les trois chiffres côte à côte quand un écran est détecté."
+      },
+      {
+        "titre": "Mémoire vive (estimée)",
+        "texte": "les barrettes n'ont pas de capteur de watts. L'estimation part de leur nombre, de leur type, de leur tension (1,35 V avec XMP) et de l'activité du PC : en général 3 à 12 W pour deux barrettes DDR5."
+      },
+      {
+        "titre": "Températures",
+        "texte": "carte graphique, processeur, mémoire vive (barrettes DDR5 et certaines DDR4), SSD NVMe, carte mère (chipset), et vitesse des ventilateurs. Seuls les capteurs présents sont affichés ; orange = chaud, rouge = très chaud. Les disques durs SATA ne sont pas lus…"
+      },
+      {
+        "titre": "Fréquences et charge",
+        "texte": "processeur, carte graphique, et mémoire vidéo occupée."
+      },
+      {
+        "titre": "Pour chaque mesure, le maximum vu depuis l'ouverture de l'app",
+        "texte": "laisse PowerCap ouvert pendant une partie pour voir les pics."
+      }
+    ],
+    "release": true,
     "portrait": true
   },
   {
@@ -198,6 +667,41 @@ window.PROJETS = [
       "images/projets/MinimalSteam/6.webp"
     ],
     "icone": "images/projets/MinimalSteam/icone.webp",
+    "fonctions": [
+      {
+        "titre": "Tes jeux installés et non-Steam",
+        "texte": "réunis dans une seule grille, sans Proton ni les autres outils de Steam."
+      },
+      {
+        "titre": "Recherche, favoris et tri",
+        "texte": "par date, nom ou temps de jeu."
+      },
+      {
+        "titre": "Grille ou liste",
+        "texte": "jaquettes de toutes tailles jusqu'aux simples icônes, ou une ligne par jeu avec temps de jeu, dernière partie et emplacement."
+      },
+      {
+        "titre": "Onglets et barre à ta main",
+        "texte": "dans Réglages > Affichage, choisis les onglets à montrer et glisse-les pour changer leur ordre ; les options de tri, taille et vue peuvent rester dans la barre, tenir dans un bouton « Affichage » ou disparaître. La fenêtre s'adapte quand elle est étroite…"
+      },
+      {
+        "titre": "Fiche de jeu",
+        "texte": "temps de jeu, dernière partie, taille, disque, version de Proton et description en français (celle de Steam, ou la fiche du magasin Steam trouvée par le nom pour un jeu non-Steam ; si Steam n'a que de l'anglais, le résumé de l'article Wikipédia en français)…"
+      },
+      {
+        "titre": "Carte graphique selon le jeu",
+        "texte": "(NVIDIA, option à activer) : une limite de watts et un palier d'overclocking (d'origine, prudent, courant, élevé) par jeu, appliqués au lancement et remplacés par le réglage par défaut à la fermeture. Mêmes conseils que PowerCap : perte d'images/s estimée…"
+      },
+      {
+        "titre": "Onglet Statistiques",
+        "texte": "pour chaque jeu, le temps total, le temps joué chaque jour de la semaine en cours, de la semaine dernière et du mois, les dernières parties, la plus longue, la série de jours joués, et les succès Steam débloqués (avec leur date) ou à débloquer (avec la part…"
+      },
+      {
+        "titre": "Entrées regroupées",
+        "texte": "plusieurs entrées non-Steam pour le même jeu (par exemple Prototype, Prototype 2 et Prototype Biohazard Bundle) peuvent compter leurs stats dans une seule, même après la suppression des autres."
+      }
+    ],
+    "release": true,
     "portrait": false
   },
   {
@@ -213,6 +717,8 @@ window.PROJETS = [
       "images/projets/Biblijeu/1.webp"
     ],
     "icone": null,
+    "fonctions": [],
+    "release": true,
     "portrait": false
   },
   {
@@ -230,6 +736,41 @@ window.PROJETS = [
       "images/projets/SteamJaquettes/3.webp"
     ],
     "icone": "images/projets/SteamJaquettes/icone.webp",
+    "fonctions": [
+      {
+        "titre": "Liste de tes jeux non-Steam",
+        "texte": "lue directement dans Steam. Pour chaque jeu, 5 pastilles montrent ce qui est déjà en place : C couverture, GC grande couverture, AP arrière-plan, L logo, I icône. Un jeu ajouté dans Steam apparaît tout seul."
+      },
+      {
+        "titre": "Aperçu façon bibliothèque Steam",
+        "texte": "couverture, arrière-plan avec le logo par-dessus, grande couverture et icône."
+      },
+      {
+        "titre": "Recherche automatique",
+        "texte": "du jeu sur SteamGridDB à partir de son nom dans Steam. Les préfixes de tri comme « z » ou « zz » sont ignorés. Si le jeu trouvé n'est pas le bon, tape un autre nom et choisis dans la liste."
+      },
+      {
+        "titre": "5 onglets",
+        "texte": "un par type d'image, avec toutes les images proposées sur SteamGridDB. Un clic sur une image l'applique."
+      },
+      {
+        "titre": "« Remplir ce qui manque »",
+        "texte": "pour un jeu, ou « Remplir tout ce qui manque » pour toute la bibliothèque : l'app prend l'image la mieux notée de chaque type. Elle ne remplace jamais une image déjà en place."
+      },
+      {
+        "titre": "Images fixes seulement",
+        "texte": "sans contenu adulte ni humoristique."
+      },
+      {
+        "titre": "Plusieurs comptes Steam",
+        "texte": "sur le PC : un menu permet de choisir le compte."
+      },
+      {
+        "titre": "Mises à jour intégrées",
+        "texte": "(voir plus bas)."
+      }
+    ],
+    "release": true,
     "portrait": false
   },
   {
@@ -244,6 +785,33 @@ window.PROJETS = [
     "etoiles": 0,
     "images": [],
     "icone": "images/projets/SaveSteam/icone.webp",
+    "fonctions": [
+      {
+        "titre": "",
+        "texte": "Scans every Steam library / drive for Proton prefixes and non-Steam game"
+      },
+      {
+        "titre": "",
+        "texte": "Manual and automatic backups (SaveSteam///), with a"
+      },
+      {
+        "titre": "",
+        "texte": "Restore a snapshot back into the live prefix."
+      },
+      {
+        "titre": "",
+        "texte": "Custom sources, for games whose saves live outside compatdata (Battle.net,"
+      },
+      {
+        "titre": "",
+        "texte": "Desktop notification when the backup drive is running low on space."
+      },
+      {
+        "titre": "",
+        "texte": "Native app window (GTK4/WebKitGTK 6, falling back to GTK3/WebKit2GTK 4.1,"
+      }
+    ],
+    "release": false,
     "portrait": false
   },
   {
@@ -257,23 +825,8 @@ window.PROJETS = [
     "etoiles": 0,
     "images": [],
     "icone": null,
-    "portrait": false
-  },
-  {
-    "nom": "Recomps",
-    "description": "App macOS, Linux (AppImage) et Windows : parcourir, télécharger et tenir à jour les recomps PC de recomplauncher.com (Windows, Mac, Linux)",
-    "langage": "Swift",
-    "plateformes": [
-      "macOS",
-      "Linux",
-      "Windows"
-    ],
-    "url": "https://github.com/VGioM/Recomps",
-    "etoiles": 0,
-    "images": [
-      "images/projets/Recomps/1.webp"
-    ],
-    "icone": "images/projets/Recomps/icone.webp",
+    "fonctions": [],
+    "release": false,
     "portrait": false
   },
   {
@@ -289,6 +842,41 @@ window.PROJETS = [
       "images/projets/AtelierNX/1.webp"
     ],
     "icone": "images/projets/AtelierNX/icone.webp",
+    "fonctions": [
+      {
+        "titre": "",
+        "texte": "Liste les jeux Switch de tout le dossier, sous-dossiers compris, avec leurs mises à jour et DLC où qu'ils soient rangés. L'identifiant est lu dans le fichier (ticket du NSP, en-têtes NCA d'un XCI ou d'un NSP sans ticket, déchiffrés avec prod.keys), sinon dans…"
+      },
+      {
+        "titre": "Jaquettes lues dans le jeu lui-même, sans site tiers",
+        "texte": "l'icône du NCA Control du fichier de base (NSP ou XCI, déchiffré avec prod.keys), dans la langue des Réglages (sinon en anglais), extraite en arrière-plan pour chaque jeu qui n'a pas encore d'icône. Après un build Mac, l'icône de l'app la remplace. Rien pour…"
+      },
+      {
+        "titre": "",
+        "texte": "Construit une app Mac ou une IPA avec scripts/buildipafromnsp.py, en choisissant la langue, la mise à jour et les DLC, avec la progression en direct (--progress json)."
+      },
+      {
+        "titre": "File de construction",
+        "texte": "« Construire » ajoute le jeu à la file avec ses options (langue, mise à jour, DLC, options avancées) ; les builds s'enchaînent, un échec n'arrête pas la file. Ordre modifiable, pause, historique. La file est gardée sur disque (queue.json) : quitter pendant un…"
+      },
+      {
+        "titre": "« Construire plusieurs jeux »",
+        "texte": "une ligne par jeu (Mac, iPhone ou les deux, mise à jour, DLC), filtres (avec profil, jamais construits, changements pour le jeu, anciens builds) et recherche ; un clic ajoute tout à la file. Chaque jeu déjà construit indique s'il est à jour, combien de…"
+      },
+      {
+        "titre": "Options avancées",
+        "texte": "build Mac rapide (seulement les shaders vus pendant les tests de nxnative, --seen-shaders), shaders en fichiers séparés pour AltServer (--shader-files), sans détection de mouvement, fichiers du jeu à part sur iPhone, compteur d'images coupé au démarrage sur…"
+      },
+      {
+        "titre": "Place disque des builds",
+        "texte": "sur la fiche d'un jeu, la taille de ses fichiers de build et de ce que nxnative n'utilise plus (dossier obsolete), avec « Supprimer les fichiers inutilisés » ou « Tout supprimer » (le prochain build réextrait le jeu ; l'app et la sauvegarde ne sont pas…"
+      },
+      {
+        "titre": "Conteneurs .nup (jeu, mises à jour et DLC en un seul fichier)",
+        "texte": "lus avec scripts/packnup.py de nxnative, construits sans prod.keys."
+      }
+    ],
+    "release": true,
     "portrait": false
   },
   {
@@ -304,6 +892,8 @@ window.PROJETS = [
       "images/projets/ClairObscur/1.webp"
     ],
     "icone": null,
+    "fonctions": [],
+    "release": true,
     "portrait": false
   },
   {
@@ -319,6 +909,8 @@ window.PROJETS = [
       "images/projets/MacSleep/1.webp"
     ],
     "icone": null,
+    "fonctions": [],
+    "release": true,
     "portrait": true
   },
   {
@@ -336,6 +928,8 @@ window.PROJETS = [
       "images/projets/Biblifilm/1.webp"
     ],
     "icone": null,
+    "fonctions": [],
+    "release": true,
     "portrait": false
   },
   {
@@ -353,6 +947,33 @@ window.PROJETS = [
       "images/projets/DoomLauncher/3.webp"
     ],
     "icone": null,
+    "fonctions": [
+      {
+        "titre": "Télécharge / met à jour UZDoom",
+        "texte": "depuis les releases GitHub officielles"
+      },
+      {
+        "titre": "Trois onglets",
+        "texte": "Jeu, Mods et Options ; le bouton JOUER reste toujours visible"
+      },
+      {
+        "titre": "Choix de l'épisode",
+        "texte": "Ultimate DOOM, DOOM II, TNT, Plutonia, Freedoom, Heretic, Hexen…"
+      },
+      {
+        "titre": "Mods optionnels",
+        "texte": "(.pk3, .wad, .zip, .deh…) : interrupteur par mod, ordre de chargement réglable, bouton « Aucun mod », nombre de mods actifs affiché sur l'onglet"
+      },
+      {
+        "titre": "",
+        "texte": "Difficulté, arguments supplémentaires, mémorisation des choix, journal en cas de plantage"
+      },
+      {
+        "titre": "Se met à jour tout seul",
+        "texte": "un bandeau prévient quand une nouvelle version de DOOM Launcher est publiée"
+      }
+    ],
+    "release": true,
     "portrait": true
   }
 ];

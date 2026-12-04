@@ -16,7 +16,9 @@ from pathlib import Path
 COMPTE = "VGioM"
 EXCLURE: set[str] = {"Portfolio"}
 # Plateformes à imposer quand la description ne suffit pas à les deviner.
-PLATEFORMES_FORCEES = {"windows-sync-horloge": ["Windows"], "Nutrifood": ["Android"]}
+PLATEFORMES_FORCEES = {"windows-sync-horloge": ["Windows"], "Nutrifood": ["Android"],
+                       "Recomps": ["macOS", "Linux"],
+                       "EntrepotMacDroid": ["Android", "macOS", "Linux", "Windows"]}
 MAX_IMAGES = 6
 ICI = Path(__file__).resolve().parent
 DOSSIER_IMAGES = ICI / "images" / "projets"
@@ -45,8 +47,49 @@ def plateformes(description: str, langage: str) -> list[str]:
     return res
 
 
-def images_du_depot(nom: str, branche: str) -> tuple[list[str], str | None]:
-    """Renvoie (captures dans l'ordre, icône éventuelle), en chemins du dépôt."""
+def nettoyer(md: str) -> str:
+    md = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", md)
+    md = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", md)
+    md = re.sub(r"<[^>]+>", "", md)
+    md = re.sub(r"[*_`]", "", md)
+    return re.sub(r"\s+", " ", md).strip()
+
+
+def couper(texte: str, n: int = 260) -> str:
+    return texte if len(texte) <= n else texte[:n].rsplit(" ", 1)[0].rstrip(" ,;:(") + "…"
+
+
+def points(bloc: str) -> list[dict]:
+    res = []
+    for ligne in bloc.split("\n"):
+        m = re.match(r"\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", ligne)
+        if m and not re.fullmatch(r"[-:\s|]*", ligne):
+            titre, texte = nettoyer(m.group(1)), nettoyer(m.group(2))
+        elif (m := re.match(r"\s{0,1}[-*]\s+\*\*(.+?)\*\*\s*[:—–-]?\s*(.*)$", ligne)):
+            titre, texte = nettoyer(m.group(1)).rstrip(" :."), nettoyer(m.group(2))
+        elif (m := re.match(r"\s{0,1}[-*]\s+(.+)$", ligne)):
+            t = nettoyer(m.group(1))
+            titre, _, texte = t.partition(" : ") if " : " in t else ("", "", t)
+        else:
+            continue
+        texte = texte.lstrip(" ,;:—–-")
+        if texte and len(texte) > 8:
+            res.append({"titre": titre, "texte": couper(texte)})
+    return res
+
+
+def fonctions_du_readme(readme: str) -> list[dict]:
+    """Points forts : section « Fonctions / Ce que ça fait / Features » du README, sinon la liste d'introduction."""
+    sections = re.split(r"^##\s+", readme, flags=re.M)
+    for sec in sections[1:]:
+        titre = sec.split("\n", 1)[0]
+        if re.search(r"fonction|ce qu|features", titre, re.I) and not re.search(r"fonctionnement", titre, re.I) and (res := points(sec.split("\n", 1)[1] if "\n" in sec else "")):
+            return res[:8]
+    return points(sections[0])[:8]
+
+
+def images_du_depot(nom: str, branche: str) -> tuple[list[str], str | None, list[dict]]:
+    """Renvoie (captures dans l'ordre, icône éventuelle, points forts), en chemins du dépôt."""
     arbre = json.loads(gh("api", f"repos/{COMPTE}/{nom}/git/trees/{branche}?recursive=1"))
     fichiers = [e["path"] for e in arbre.get("tree", []) if e["type"] == "blob"]
     images = [f for f in fichiers if f.lower().endswith(EXT)]
@@ -67,7 +110,7 @@ def images_du_depot(nom: str, branche: str) -> tuple[list[str], str | None]:
     for f in sorted(images, key=ordre_naturel):
         if f.startswith("docs/") and f != icone and f not in captures and not re.search(r"icon|logo", f, re.I):
             captures.append(f)
-    return captures[:MAX_IMAGES], icone
+    return captures[:MAX_IMAGES], icone, fonctions_du_readme(readme)
 
 
 def telecharger(nom: str, branche: str, chemin: str, sortie: Path, largeur: int) -> bool:
@@ -103,7 +146,9 @@ def main():
     for r in repos:
         nom, branche = r["name"], r["defaultBranchRef"]["name"]
         print(f"{nom}…")
-        captures, icone = images_du_depot(nom, branche)
+        captures, icone, fonctions = images_du_depot(nom, branche)
+        # Le site lit la dernière release en direct : ici on note seulement s'il y en a une.
+        a_release = gh("api", f"repos/{COMPTE}/{nom}/releases?per_page=1", "--jq", "length").strip() != "0"
         dossier = DOSSIER_IMAGES / nom
         dossier.mkdir(parents=True, exist_ok=True)
         imgs = []
@@ -120,7 +165,7 @@ def main():
             "nom": nom, "description": description, "langage": langage,
             "plateformes": PLATEFORMES_FORCEES.get(nom) or plateformes(description, langage),
             "url": r["url"], "etoiles": r["stargazerCount"],
-            "images": imgs, "icone": ico,
+            "images": imgs, "icone": ico, "fonctions": fonctions, "release": a_release,
             "portrait": bool(imgs) and est_portrait(ICI / imgs[0]),
         })
 
