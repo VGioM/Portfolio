@@ -17,7 +17,7 @@ COMPTE = "VGioM"
 EXCLURE: set[str] = {"Portfolio"}
 # Plateformes à imposer quand la description ne suffit pas à les deviner.
 PLATEFORMES_FORCEES = {"windows-sync-horloge": ["Windows"], "Nutrifood": ["Android"],
-                       "Recomps": ["macOS", "Linux"],
+                       "Recomps": ["macOS"],
                        "EntrepotMacDroid": ["Android", "macOS", "Linux", "Windows"]}
 MAX_IMAGES = 6
 ICI = Path(__file__).resolve().parent

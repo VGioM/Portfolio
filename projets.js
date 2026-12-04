@@ -2,11 +2,10 @@
 window.PROJETS = [
   {
     "nom": "Recomps",
-    "description": "App macOS et Linux (AppImage) : parcourir, télécharger et tenir à jour les recomps PC de recomplauncher.com (Windows, Mac, Linux)",
+    "description": "App macOS : parcourir, télécharger et tenir à jour les recomps PC de recomplauncher.com (Windows, Mac, Linux)",
     "langage": "Swift",
     "plateformes": [
-      "macOS",
-      "Linux"
+      "macOS"
     ],
     "url": "https://github.com/VGioM/Recomps",
     "etoiles": 0,
