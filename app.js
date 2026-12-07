@@ -42,14 +42,18 @@
         bouton.setAttribute("aria-expanded", String(ouvert));
       },
     }, "Lire la suite");
-    return el("div", { class: "bloc-repliable" }, p, bouton);
+    const bloc = el("div", { class: "bloc-repliable" }, p, bouton);
+    observateur?.observe(p); // mesuré quand il devient visible (les pages cachées font 0 px)
+    return bloc;
   };
+  const majRepliable = p => {
+    const bouton = p.nextElementSibling;
+    if (!bouton || p.classList.contains("ouvert") || p.clientHeight === 0) return;
+    bouton.hidden = p.scrollHeight <= p.clientHeight + 2;
+  };
+  const observateur = "ResizeObserver" in window ? new ResizeObserver(es => es.forEach(e => majRepliable(e.target))) : null;
   function verifierRepliables(racine = document) {
-    requestAnimationFrame(() => racine.querySelectorAll(".bloc-repliable").forEach(b => {
-      const p = b.firstElementChild, bouton = b.lastElementChild;
-      if (p.classList.contains("ouvert")) return;
-      bouton.hidden = p.scrollHeight <= p.clientHeight + 2;
-    }));
+    requestAnimationFrame(() => racine.querySelectorAll(".bloc-repliable > .repliable").forEach(majRepliable));
   }
   let attente;
   window.addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(() => verifierRepliables(), 150); });
