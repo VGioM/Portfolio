@@ -29,6 +29,31 @@
   const degrade = nom => DEGRADES[[...nom].reduce((s, c) => s + c.charCodeAt(0), 0) % DEGRADES.length];
   const lienProjet = p => "#/projets/" + encodeURIComponent(p.nom);
 
+  // ---------- Textes repliables : coupés sur quelques lignes, « Lire la suite » pour tout voir ----------
+  // Le bouton n'apparaît que si le texte dépasse vraiment (vérifié après affichage et quand la fenêtre change).
+  const repliable = (texte, classe = "") => {
+    const p = el("p", { class: ("repliable " + classe).trim() }, texte);
+    const bouton = el("button", {
+      type: "button", class: "lire-suite", hidden: true, "aria-expanded": "false",
+      onclick: e => {
+        e.preventDefault(); e.stopPropagation(); // dans une carte (lien) : ne pas ouvrir le projet
+        const ouvert = p.classList.toggle("ouvert");
+        bouton.textContent = ouvert ? "Réduire" : "Lire la suite";
+        bouton.setAttribute("aria-expanded", String(ouvert));
+      },
+    }, "Lire la suite");
+    return el("div", { class: "bloc-repliable" }, p, bouton);
+  };
+  function verifierRepliables(racine = document) {
+    requestAnimationFrame(() => racine.querySelectorAll(".bloc-repliable").forEach(b => {
+      const p = b.firstElementChild, bouton = b.lastElementChild;
+      if (p.classList.contains("ouvert")) return;
+      bouton.hidden = p.scrollHeight <= p.clientHeight + 2;
+    }));
+  }
+  let attente;
+  window.addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(() => verifierRepliables(), 150); });
+
   // ---------- Éléments communs ----------
   function pastilles(p) {
     return el("div", { class: "pastilles" },
@@ -62,7 +87,7 @@
           p.icone && el("img", { class: "projet-icone", src: p.icone, alt: "", loading: "lazy" }),
           el("h3", {}, p.nom),
           p.etoiles > 0 && el("span", { class: "etoiles" }, "★ " + p.etoiles)),
-        el("p", {}, p.description),
+        repliable(p.description),
         pastilles(p)),
     );
   }
@@ -72,6 +97,7 @@
     const choix = [...PROJETS.filter(p => p.images.length && p.portrait && p.images.length >= 3).slice(0, 1),
                    ...PROJETS.filter(p => p.images.length && !p.portrait)].slice(0, 3);
     $("#apercu-projets").replaceChildren(...choix.map(carteProjet));
+    verifierRepliables($("#apercu-projets"));
   }
 
   // ---------- Mes projets : filtre par plateforme ----------
@@ -88,6 +114,7 @@
     }));
     $("#liste-projets").replaceChildren(
       ...PROJETS.filter(p => filtre === "Tous" || p.plateformes.includes(filtre)).map(carteProjet));
+    verifierRepliables($("#liste-projets"));
   }
 
   // ---------- Fiche d'un projet ----------
@@ -116,7 +143,7 @@
     const fonctions = (p.fonctions || []).length
       ? el("div", { class: "fiche-fonctions" },
           el("h2", {}, "Ce que ça fait"),
-          el("ul", { class: "fonctions" }, p.fonctions.map(f => el("li", {}, f.titre && el("strong", {}, f.titre), el("p", {}, f.texte)))))
+          el("ul", { class: "fonctions" }, p.fonctions.map(f => el("li", {}, f.titre && el("strong", {}, f.titre), repliable(f.texte)))))
       : null;
 
     fiche.replaceChildren(
@@ -137,6 +164,7 @@
         el("div", { class: "grille-projets" }, autres.map(carteProjet))),
     );
     if (telecharger) blocTelechargement(p, telecharger);
+    verifierRepliables(fiche);
     return p.nom;
   }
 

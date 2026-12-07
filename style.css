@@ -281,7 +281,8 @@ p { text-wrap: pretty; }
 .projet-titre h3 { margin: 0; }
 .projet-icone { width: 26px; height: 26px; border-radius: 7px; }
 .etoiles { margin-left: auto; font-size: .82rem; color: #d97706; font-weight: 650; }
-.projet-corps p { margin: 0; color: var(--doux); font-size: .93rem; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.projet-corps .bloc-repliable { flex: 1; }
+.projet-corps p { margin: 0; color: var(--doux); font-size: .93rem; }
 .pastilles { display: flex; flex-wrap: wrap; gap: .4rem; }
 .pastille {
   font-size: .76rem; font-weight: 650; padding: .2em .7em; border-radius: 999px;
@@ -420,3 +421,14 @@ p { text-wrap: pretty; }
   .telecharger-fichiers .bouton { justify-content: center; text-align: center; }
   .fonctions { grid-template-columns: 1fr; }
 }
+
+/* ===================== Textes repliables ===================== */
+.repliable { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fonctions .repliable { -webkit-line-clamp: 4; }
+.repliable.ouvert { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.lire-suite {
+  margin-top: .35rem; padding: .15rem 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .85rem; font-weight: 650; color: var(--indigo);
+}
+.lire-suite:hover { text-decoration: underline; }
+.lire-suite:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }

@@ -11,7 +11,7 @@ Site statique d'une seule page (HTML, CSS, JavaScript, sans compilation) : toute
 - `projets.js` et `images/projets/` : générés par `python3 maj-projets.py` (dépôts publics de GitHub, captures
   tirées des README et de `docs/`, points forts tirés de la section « Fonctions » du README).
   Le bouton « Télécharger » de chaque fiche lit les releases GitHub en direct : il propose toujours le fichier le plus
-  récent de chaque plateforme, sans régénérer le site. Pour cacher un dépôt : `EXCLURE` dans le script. Nécessite `gh` et ImageMagick.
+  récent de chaque plateforme, sans régénérer le site. Pour cacher un dépôt : `EXCLURE` dans le script. Nécessite `gh` et Pillow.
 
 ## Licence
 Tous droits réservés : voir [LICENSE](LICENSE).

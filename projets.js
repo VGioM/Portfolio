@@ -1,6 +1,114 @@
 // Généré par maj-projets.py — ne pas modifier à la main.
 window.PROJETS = [
   {
+    "nom": "DomoTech",
+    "description": "DomoTech (anciennement Entrepôt MacDroid et Dépôt) : applis Android, sauvegardes et photos chiffrées vers l'ordinateur, statistiques",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android",
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "url": "https://github.com/TmzVQS/DomoTech",
+    "etoiles": 0,
+    "images": [
+      "images/projets/DomoTech/1.webp",
+      "images/projets/DomoTech/2.webp",
+      "images/projets/DomoTech/3.webp",
+      "images/projets/DomoTech/4.webp",
+      "images/projets/DomoTech/5.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "📲 Téléphone",
+        "texte": "Surveille les dossiers de sauvegarde des trois applis et envoie ce qui est nouveau. Quand ? Au choix dans Réglages : dès qu'une sauvegarde est prête (les applis préviennent Entrepôt, sinon au plus tard dans l'heure), toutes les 1, 3, 6 ou 12 heures, une fois par jour à partir d'une heure choisie, ou seulement à la main. Affiche l'état de chaque ordinateur : en ligne, envoi en cours, injoignable, pas sur le Wi-Fi."
+      },
+      {
+        "titre": "🖥️ Plusieurs ordinateurs",
+        "texte": "Deux Mac, un PC sous Windows et Linux… : chaque ordinateur se jumelle avec son QR code (un PC en double démarrage compte pour deux). Chacun peut recevoir les envois automatiques ou seulement ceux faits à la main, et « Envoyer maintenant » demande à qui envoyer."
+      },
+      {
+        "titre": "💻 Ordinateur",
+        "texte": "Reçoit, range par appli et par date dans ~/Entrepôt MacDroid/ (emplacement réglable, par exemple sur un autre disque), garde tout. Icône dans la barre de menus (Mac, Windows), démarrage avec la session."
+      },
+      {
+        "titre": "📊 Statistiques",
+        "texte": "Sur l'ordinateur et sur le téléphone (onglet « Statistiques », calculées à partir des sauvegardes du téléphone lui-même, même sans ordinateur ni jumelage), par jour, semaine, mois ou année, avec récapitulatif, chiffres clés et comparaison avec la période d'avant. Graphiques en couleur au choix (barres, ligne, courbe, aire, camembert), avec moyenne et objectif ; un clic (ou un toucher) donne la valeur et mène au détail du jour. Le téléphone garde une copie pour les revoir quand l'ordinateur dort. NutriFood : calories, protéines/glucides/lipides, repères, repas, aliments, poids. MeloDyx : temps d'écoute, artistes et titres préférés, heures d'écoute, découvertes, playlists. Moni-vie : toutes les mesures (sommeil, cœur, poids, activité…) et le sport."
+      },
+      {
+        "titre": "🗂️ Rangement",
+        "texte": "Sur l'ordinateur, chaque sauvegarde est rangée par année, mois et semaine : NutriFood/2026/12 - Décembre/Semaine 49 (30 nov. - 6 déc.)/. Moni-vie, MeloDyx (1.4.2) et NutriFood (1.1.4) rangent aussi leurs sauvegardes ainsi sur le téléphone ; Entrepôt les retrouve dans les sous-dossiers, même déplacés, et remet à sa place une sauvegarde égarée (par exemple une sauvegarde Moni-vie posée dans le dossier MeloDyx), sur l'ordinateur comme sur le téléphone."
+      },
+      {
+        "titre": "🔒 Moni-vie chiffré",
+        "texte": "Les sauvegardes Moni-vie restent chiffrées sur l'ordinateur ; le mot de passe de sauvegarde est demandé une fois pour afficher les statistiques (et peut être retenu : dans le trousseau de l'ordinateur, et chiffré par le Keystore d'Android sur le téléphone)."
+      },
+      {
+        "titre": "📂 Dossier « À ranger »",
+        "texte": "Une sauvegarde déposée à la main (clé USB, cloud…) est reconnue et rangée toute seule, même sans téléphone."
+      },
+      {
+        "titre": "🌙 Quand l'ordinateur dort",
+        "texte": "Un ordinateur en veille ne reçoit rien. Sur Mac, l'Entrepôt peut le réveiller chaque nuit à 3 h pour 20 minutes : le téléphone le sait et envoie juste après."
+      }
+    ],
+    "release": true,
+    "portrait": false
+  },
+  {
+    "nom": "Calendrimoi",
+    "description": "Calendrier Android hors ligne : saisie en langage naturel, widgets, Google/Proton/Apple, sauvegarde chiffrée automatique",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android"
+    ],
+    "url": "https://github.com/TmzVQS/Calendrimoi",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Calendrimoi/1.webp",
+      "images/projets/Calendrimoi/2.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "Mois, Agenda, Jour",
+        "texte": "grille du mois avec les évènements, liste des jours à venir, journée heure par heure (touchez un créneau vide pour y ajouter un rendez-vous)."
+      },
+      {
+        "titre": "Évènements complets",
+        "texte": "journée entière ou heures, plusieurs jours, répétitions (tous les jours, en semaine, toutes les semaines ou toutes les deux semaines avec choix des jours, tous les mois le 15 ou le 3e mardi, tous les ans, jusqu'à une date), rappels multiples, lieu (ouvre le plan), notes, couleur."
+      },
+      {
+        "titre": "",
+        "texte": "Modifier ou supprimer seulement une date d'une série, celle-ci et les suivantes, ou toute la série."
+      },
+      {
+        "titre": "Rappels",
+        "texte": "à l'heure exacte, avec « Rappeler plus tard » dans la notification."
+      },
+      {
+        "titre": "Jours fériés",
+        "texte": "français, calculés sans Internet."
+      },
+      {
+        "titre": "Recherche",
+        "texte": "dans les titres, lieux et notes."
+      },
+      {
+        "titre": "4 widgets",
+        "texte": "prochain rendez-vous (petit, il en montre plus si on l'agrandit), aujourd'hui (une bande), agenda (défile), mois. Ajout en un geste depuis Réglages › Widgets."
+      },
+      {
+        "titre": "",
+        "texte": "Thème clair ou sombre, numéros de semaine, durée par défaut."
+      }
+    ],
+    "release": true,
+    "portrait": false
+  },
+  {
     "nom": "Recomps",
     "description": "App macOS : parcourir, télécharger et tenir à jour les recomps PC de recomplauncher.com (Windows, Mac, Linux)",
     "langage": "Swift",
@@ -8,7 +116,7 @@ window.PROJETS = [
       "macOS"
     ],
     "url": "https://github.com/TmzVQS/Recomps",
-    "etoiles": 0,
+    "etoiles": 1,
     "images": [
       "images/projets/Recomps/1.webp"
     ],
@@ -20,7 +128,7 @@ window.PROJETS = [
       },
       {
         "titre": "Téléchargement rapide",
-        "texte": "depuis la grille ou la liste (bouton sous chaque jeu, menu ⌄ pour les autres systèmes), ou depuis la fiche du jeu. Fichiers pris dans les releases GitHub ou GitLab de chaque projet, avec vérification SHA-256 quand le catalogue la donne, et confirmation si…"
+        "texte": "depuis la grille ou la liste (bouton sous chaque jeu, menu ⌄ pour les autres systèmes), ou depuis la fiche du jeu. Fichiers pris dans les releases GitHub ou GitLab de chaque projet, avec vérification SHA-256 quand le catalogue la donne, et confirmation si l'analyse antivirus du site a signalé le fichier."
       },
       {
         "titre": "Un dossier par système",
@@ -47,57 +155,51 @@ window.PROJETS = [
     "portrait": false
   },
   {
-    "nom": "EntrepotMacDroid",
-    "description": "Envoie par le Wi-Fi les sauvegardes de Moni-vie, MeloDyx et NutriFood vers l'ordinateur (Mac, Linux, Windows), avec statistiques",
+    "nom": "Medifiche",
+    "description": "Pilulier, journal de santé et fiche pour le médecin (Android, 100 % local)",
     "langage": "Kotlin",
     "plateformes": [
-      "Android",
-      "macOS",
-      "Linux",
-      "Windows"
+      "Android"
     ],
-    "url": "https://github.com/TmzVQS/EntrepotMacDroid",
+    "url": "https://github.com/TmzVQS/Medifiche",
     "etoiles": 0,
     "images": [
-      "images/projets/EntrepotMacDroid/1.webp",
-      "images/projets/EntrepotMacDroid/2.webp",
-      "images/projets/EntrepotMacDroid/3.webp",
-      "images/projets/EntrepotMacDroid/4.webp",
-      "images/projets/EntrepotMacDroid/5.webp"
+      "images/projets/Medifiche/1.webp",
+      "images/projets/Medifiche/2.webp"
     ],
     "icone": null,
     "fonctions": [
       {
-        "titre": "📲 Téléphone",
-        "texte": "Surveille les dossiers de sauvegarde des trois applis et envoie ce qui est nouveau. Quand ? Au choix dans Réglages : dès qu'une sauvegarde est prête (les applis préviennent Entrepôt, sinon au plus tard dans l'heure), toutes les 1, 3, 6 ou 12 heures, une fois…"
+        "titre": "",
+        "texte": "Rappels à heure fixe, avec les boutons Pris, Plus tard et Sauter directement dans la notification. Le rappel revient tant que la prise n'est pas notée."
       },
       {
-        "titre": "🖥️ Plusieurs ordinateurs",
-        "texte": "Deux Mac, un PC sous Windows et Linux… : chaque ordinateur se jumelle avec son QR code (un PC en double démarrage compte pour deux). Chacun peut recevoir les envois automatiques ou seulement ceux faits à la main, et « Envoyer maintenant » demande à qui…"
+        "titre": "",
+        "texte": "Traitements « si besoin » avec un maximum par jour."
       },
       {
-        "titre": "💻 Ordinateur",
-        "texte": "Reçoit, range par appli et par date dans ~/Entrepôt MacDroid/ (emplacement réglable, par exemple sur un autre disque), garde tout. Icône dans la barre de menus (Mac, Windows), démarrage avec la session."
+        "titre": "Suivi du stock",
+        "texte": "vous êtes prévenu avant la fin de la boîte et avant la fin de l'ordonnance."
       },
       {
-        "titre": "📊 Statistiques",
-        "texte": "Sur l'ordinateur et sur le téléphone (onglet « Statistiques », calculées à partir des sauvegardes du téléphone lui-même, même sans ordinateur ni jumelage), par jour, semaine, mois ou année, avec récapitulatif, chiffres clés et comparaison avec la période…"
+        "titre": "Scan de la boîte",
+        "texte": "le petit code Datamatrix donne le médicament exact, le lot et la date de péremption. La recherche par nom marche aussi."
       },
       {
-        "titre": "🗂️ Rangement",
-        "texte": "Sur l'ordinateur, chaque sauvegarde est rangée par année, mois et semaine : NutriFood/2026/12 - Décembre/Semaine 49 (30 nov. - 6 déc.)/. Moni-vie, MeloDyx (1.4.2) et NutriFood (1.1.4) rangent aussi leurs sauvegardes ainsi sur le téléphone ; Entrepôt les…"
+        "titre": "",
+        "texte": "La base publique des médicaments (ANSM, environ 16 000 médicaments) se télécharge une seule fois. Ensuite la recherche et le scan fonctionnent sans Internet."
       },
       {
-        "titre": "🔒 Moni-vie chiffré",
-        "texte": "Les sauvegardes Moni-vie restent chiffrées sur l'ordinateur ; le mot de passe de sauvegarde est demandé une fois pour afficher les statistiques (et peut être retenu : dans le trousseau de l'ordinateur, et chiffré par le Keystore d'Android sur le téléphone)."
+        "titre": "",
+        "texte": "Lien direct vers la notice officielle."
       },
       {
-        "titre": "📂 Dossier « À ranger »",
-        "texte": "Une sauvegarde déposée à la main (clé USB, cloud…) est reconnue et rangée toute seule, même sans téléphone."
+        "titre": "Noter un symptôme en quelques touches",
+        "texte": "intensité de 0 à 10, durée, zone, circonstances."
       },
       {
-        "titre": "🌙 Quand l'ordinateur dort",
-        "texte": "Un ordinateur en veille ne reçoit rien. Sur Mac, l'Entrepôt peut le réveiller chaque nuit à 3 h pour 20 minutes : le téléphone le sait et envoie juste après."
+        "titre": "Mesures",
+        "texte": "température, tension, pouls, saturation, glycémie, poids, débit expiratoire."
       }
     ],
     "release": true,
@@ -161,7 +263,7 @@ window.PROJETS = [
     "fonctions": [
       {
         "titre": "🍲 Recettes",
-        "texte": "Près de 7 000 recettes de 103 cuisines du monde (Wikilivres en français, et les livres de cuisine Wikibooks anglais, espagnol, italien et allemand traduits), dont 2 500 avec photo, hors connexion. Recherche par nom ou avec tes ingrédients : celles qui les ont…"
+        "texte": "Près de 7 000 recettes de 103 cuisines du monde (Wikilivres en français, et les livres de cuisine Wikibooks anglais, espagnol, italien et allemand traduits), dont 2 500 avec photo, hors connexion. Recherche par nom ou avec tes ingrédients : celles qui les ont tous d'abord, puis celles qui en ont une partie (« avec banane · sans chantilly »). L'accueil propose d'abord ton objectif et des idées pour aujourd'hui, puis les catégories à parcourir : type de plat, cuisines du monde, végétarien, favoris."
       },
       {
         "titre": "👩‍🍳 Cuisiner",
@@ -169,7 +271,7 @@ window.PROJETS = [
       },
       {
         "titre": "🎯 Profil et objectifs",
-        "texte": "Objectif (perdre du poids, garder son poids, prendre du muscle), sexe, âge, taille, poids, activité : calories et protéines/glucides/lipides du jour calculés automatiquement (formule de Mifflin-St Jeor), modifiables. Poids et taille importables depuis Santé…"
+        "texte": "Objectif (perdre du poids, garder son poids, prendre du muscle), sexe, âge, taille, poids, activité : calories et protéines/glucides/lipides du jour calculés automatiquement (formule de Mifflin-St Jeor), modifiables. Poids et taille importables depuis Santé Connect."
       },
       {
         "titre": "⚠️ Allergies et régime",
@@ -181,15 +283,15 @@ window.PROJETS = [
       },
       {
         "titre": "📷 Scanner",
-        "texte": "Code-barres lu sur le téléphone (sans Google) ; fiche Open Food Facts : Nutri-Score, NOVA, Green-Score, huile de palme, végétarien/végétalien, repères pour 100 g, allergènes et traces, additifs, ingrédients, et produits similaires mieux notés. Lampe pour les…"
+        "texte": "Code-barres lu sur le téléphone (sans Google) ; fiche Open Food Facts : Nutri-Score, NOVA, Green-Score, huile de palme, végétarien/végétalien, repères pour 100 g, allergènes et traces, additifs, ingrédients, et produits similaires mieux notés. Lampe pour les rayons sombres."
       },
       {
         "titre": "📒 Journal",
-        "texte": "Repas du jour et calories, protéines, glucides, lipides par rapport à tes objectifs, les 7 derniers jours. Ajout depuis plus de 2 000 aliments (table Ciqual de l'ANSES), un produit scanné, une recette (« J'en ai mangé ») ou une photo du repas : Nutrifood…"
+        "texte": "Repas du jour et calories, protéines, glucides, lipides par rapport à tes objectifs, les 7 derniers jours. Ajout depuis plus de 2 000 aliments (table Ciqual de l'ANSES), un produit scanné, une recette (« J'en ai mangé ») ou une photo du repas : Nutrifood propose les plats qui ressemblent le plus (analyse sur le téléphone), tu choisis et ajustes la portion. Touche une ligne pour la modifier (nom, quantité, repas)."
       },
       {
         "titre": "📊 Statistiques",
-        "texte": "Par jour, semaine, mois ou année, avec un récapitulatif en quelques phrases : calories (jour par jour, ou mois par mois), protéines/glucides/lipides, fibres, sucres, sel, fruits et légumes par rapport aux repères, régularité, repas, aliments les plus…"
+        "texte": "Par jour, semaine, mois ou année, avec un récapitulatif en quelques phrases : calories (jour par jour, ou mois par mois), protéines/glucides/lipides, fibres, sucres, sel, fruits et légumes par rapport aux repères, régularité, repas, aliments les plus fréquents et les plus caloriques, nouveaux aliments, recettes et cuisines découvertes, Nutri-Score des produits mangés, évolution du poids, et comparatif avec la période d'avant. Un calendrier pour aller directement à n'importe quelle date (statistiques et journal)."
       }
     ],
     "release": true,
@@ -283,7 +385,7 @@ window.PROJETS = [
       },
       {
         "titre": "Tendances et comparaisons",
-        "texte": "jour, semaine, mois, année ; période précédente, même période l'an dernier, 30 derniers jours, 12 derniers mois. Sur le long terme : tout l'historique mois par mois, comparaison avec il y a 1, 2, 3 ans et plus, avec vos débuts et la moyenne depuis le début…"
+        "texte": "jour, semaine, mois, année ; période précédente, même période l'an dernier, 30 derniers jours, 12 derniers mois. Sur le long terme : tout l'historique mois par mois, comparaison avec il y a 1, 2, 3 ans et plus, avec vos débuts et la moyenne depuis le début, records haut et bas datés."
       },
       {
         "titre": "Rapport pour le médecin",
@@ -291,7 +393,7 @@ window.PROJETS = [
       },
       {
         "titre": "Sport",
-        "texte": "vos séances (course, vélo, natation, musculation…) venues de Health Connect, de Withings ou de l'export Apple Santé, sans doublon, avec bilan par semaine, mois ou année. Les calories brûlées sont celles de l'appareil quand il les mesure ; sinon Moni-vie les…"
+        "texte": "vos séances (course, vélo, natation, musculation…) venues de Health Connect, de Withings ou de l'export Apple Santé, sans doublon, avec bilan par semaine, mois ou année. Les calories brûlées sont celles de l'appareil quand il les mesure ; sinon Moni-vie les calcule d'après votre fréquence cardiaque (équation de Keytel), votre vitesse (équations de l'ACSM) ou le type d'activité (tables MET), et dit toujours comment. Une séance peut être ajoutée à la main et enregistrée aussi dans Health Connect."
       },
       {
         "titre": "Saisie manuelle",
@@ -299,7 +401,7 @@ window.PROJETS = [
       },
       {
         "titre": "Sauvegarde chiffrée",
-        "texte": "tout Moni-vie (données, historique Health Connect, réglages, accès Withings) dans un seul fichier protégé par votre mot de passe. À envoyer vers Proton Drive ou ailleurs en un geste, ou automatique chaque jour vers un dossier et/ou un NAS (WebDAV).…"
+        "texte": "tout Moni-vie (données, historique Health Connect, réglages, accès Withings) dans un seul fichier protégé par votre mot de passe. À envoyer vers Proton Drive ou ailleurs en un geste, ou automatique chaque jour vers un dossier et/ou un NAS (WebDAV). Restauration sur un nouveau téléphone."
       }
     ],
     "release": true,
@@ -342,7 +444,7 @@ window.PROJETS = [
       },
       {
         "titre": "📚 Albums",
-        "texte": "Tes albums : rassemble des photos sans les déplacer ni les copier (une photo peut être dans plusieurs albums). Et aussi : favoris, vidéos, captures d'écran, et chaque dossier de photos (appareil photo, téléchargements…) ; un dossier peut être masqué de la…"
+        "texte": "Tes albums : rassemble des photos sans les déplacer ni les copier (une photo peut être dans plusieurs albums). Et aussi : favoris, vidéos, captures d'écran, et chaque dossier de photos (appareil photo, téléchargements…) ; un dossier peut être masqué de la chronologie (autocollants d'une messagerie…)."
       },
       {
         "titre": "🔎 Recherche par le contenu",
@@ -355,58 +457,6 @@ window.PROJETS = [
       {
         "titre": "📍 Lieux et carte",
         "texte": "Les photos rangées par ville, et sur une carte du monde (zoom, photos regroupées par endroit). Base de 65 000 villes et fond de carte inclus dans l'appli : aucune requête en ligne."
-      }
-    ],
-    "release": true,
-    "portrait": true
-  },
-  {
-    "nom": "Depot",
-    "description": "Installe et tient à jour mes applis Android depuis leurs versions GitHub : progression, mises à jour sans confirmation, vérification en arrière-plan",
-    "langage": "Kotlin",
-    "plateformes": [
-      "Android"
-    ],
-    "url": "https://github.com/TmzVQS/Depot",
-    "etoiles": 0,
-    "images": [
-      "images/projets/Depot/1.webp",
-      "images/projets/Depot/2.webp",
-      "images/projets/Depot/3.webp"
-    ],
-    "icone": null,
-    "fonctions": [
-      {
-        "titre": "📦 Toutes les applis",
-        "texte": "Dépôt lit les dépôts Kotlin, Java ou Flutter des comptes GitHub suivis (à ajouter ou retirer dans les réglages) qui publient un APK : Fichiers, MéloDyx, Nuage, Pellicule… et toutes celles qui seront publiées plus tard, sans rien changer."
-      },
-      {
-        "titre": "🔄 Mises à jour",
-        "texte": "Version installée et dernière version côte à côte, « Mettre à jour » ou « Tout mettre à jour », nouveautés de chaque version."
-      },
-      {
-        "titre": "📊 Progression",
-        "texte": "Pourcentage et barre pendant le téléchargement, puis « Installation… » jusqu'à la confirmation d'Android. Annulable à tout moment."
-      },
-      {
-        "titre": "⚡ En parallèle",
-        "texte": "Jusqu'à 6 applis téléchargées en même temps (réglable de 1 à 6) ; chacune s'installe dès qu'elle est prête, Android les installant une par une."
-      },
-      {
-        "titre": "🤫 Sans confirmation",
-        "texte": "Une fois une appli installée par Dépôt, Android accepte ses mises à jour suivantes sans demander (Android 12 et plus)."
-      },
-      {
-        "titre": "🌙 En arrière-plan",
-        "texte": "Vérification environ deux fois par jour ; en Wi-Fi, les mises à jour s'installent seules, les autres sont signalées par une notification."
-      },
-      {
-        "titre": "🧰 Pratique",
-        "texte": "Ouvrir, désinstaller, voir la version sur GitHub ; liste gardée hors connexion ; Dépôt se met lui-même à jour depuis sa propre liste."
-      },
-      {
-        "titre": "⏱️ Vérifications espacées",
-        "texte": "Délai réglable entre deux vérifications à la main (aucun, 5, 10 ou 15 s), pour ne pas atteindre la limite de GitHub."
       }
     ],
     "release": true,
@@ -634,7 +684,7 @@ window.PROJETS = [
       },
       {
         "titre": "Températures",
-        "texte": "carte graphique, processeur, mémoire vive (barrettes DDR5 et certaines DDR4), SSD NVMe, carte mère (chipset), et vitesse des ventilateurs. Seuls les capteurs présents sont affichés ; orange = chaud, rouge = très chaud. Les disques durs SATA ne sont pas lus…"
+        "texte": "carte graphique, processeur, mémoire vive (barrettes DDR5 et certaines DDR4), SSD NVMe, carte mère (chipset), et vitesse des ventilateurs. Seuls les capteurs présents sont affichés ; orange = chaud, rouge = très chaud. Les disques durs SATA ne sont pas lus, pour ne pas les réveiller."
       },
       {
         "titre": "Fréquences et charge",
@@ -681,19 +731,19 @@ window.PROJETS = [
       },
       {
         "titre": "Onglets et barre à ta main",
-        "texte": "dans Réglages > Affichage, choisis les onglets à montrer et glisse-les pour changer leur ordre ; les options de tri, taille et vue peuvent rester dans la barre, tenir dans un bouton « Affichage » ou disparaître. La fenêtre s'adapte quand elle est étroite…"
+        "texte": "dans Réglages > Affichage, choisis les onglets à montrer et glisse-les pour changer leur ordre ; les options de tri, taille et vue peuvent rester dans la barre, tenir dans un bouton « Affichage » ou disparaître. La fenêtre s'adapte quand elle est étroite : les onglets en trop passent dans un menu « Plus »."
       },
       {
         "titre": "Fiche de jeu",
-        "texte": "temps de jeu, dernière partie, taille, disque, version de Proton et description en français (celle de Steam, ou la fiche du magasin Steam trouvée par le nom pour un jeu non-Steam ; si Steam n'a que de l'anglais, le résumé de l'article Wikipédia en français)…"
+        "texte": "temps de jeu, dernière partie, taille, disque, version de Proton et description en français (celle de Steam, ou la fiche du magasin Steam trouvée par le nom pour un jeu non-Steam ; si Steam n'a que de l'anglais, le résumé de l'article Wikipédia en français), modifiable si ce n'est pas la bonne."
       },
       {
         "titre": "Carte graphique selon le jeu",
-        "texte": "(NVIDIA, option à activer) : une limite de watts et un palier d'overclocking (d'origine, prudent, courant, élevé) par jeu, appliqués au lancement et remplacés par le réglage par défaut à la fermeture. Mêmes conseils que PowerCap : perte d'images/s estimée…"
+        "texte": "(NVIDIA, option à activer) : une limite de watts et un palier d'overclocking (d'origine, prudent, courant, élevé) par jeu, appliqués au lancement et remplacés par le réglage par défaut à la fermeture. Mêmes conseils que PowerCap : perte d'images/s estimée, MHz adaptés aux watts, bilan par rapport à la carte d'origine. Tout se gère aussi dans Réglages > Carte graphique (réglage par défaut et liste des jeux réglés). Une autorisation installée une fois (mot de passe demandé) permet ensuite de changer sans mot de passe. AMD et Intel ne sont pas encore pris en charge : avec une de ces cartes, laisse l'option décochée."
       },
       {
         "titre": "Onglet Statistiques",
-        "texte": "pour chaque jeu, le temps total, le temps joué chaque jour de la semaine en cours, de la semaine dernière et du mois, les dernières parties, la plus longue, la série de jours joués, et les succès Steam débloqués (avec leur date) ou à débloquer (avec la part…"
+        "texte": "pour chaque jeu, le temps total, le temps joué chaque jour de la semaine en cours, de la semaine dernière et du mois, les dernières parties, la plus longue, la série de jours joués, et les succès Steam débloqués (avec leur date) ou à débloquer (avec la part des joueurs qui les ont). Un clic sur un jour ouvre son détail : une frise heure par heure avec chaque partie à sa place, et le temps passé sur chaque jeu. Le graphique du mois remonte aux mois précédents, et celui des 12 mois d'année en année : rien n'est effacé tout seul. Tu peux effacer l'historique de mois précis (cochés un par un, dans Données) sans toucher au temps total de Steam. Un rapport sur la période de ton choix (7 jours, 30 jours, un mois, 12 mois ou depuis le début) montre la répartition du temps par jeu, les heures de la journée et les jours de la semaine où tu joues, l'évolution sur 12 mois et un calendrier d'activité sur 6 mois. Sur la vue d'ensemble, chaque barre est découpée par jeu, avec le détail au survol. Les heures de la journée se voient en total, en moyenne par jour ou pour aujourd'hui ; un clic sur une heure ou un jour de la semaine montre les jeux joués à ce moment-là et les dernières parties. Le rapport s'affiche en chiffres, en camembert ou en classement, se compare à la période d'avant, et une carte Records garde la plus longue partie, le meilleur jour, la plus longue série, le meilleur mois et la fin la plus tardive. La liste des succès se replie, se limite aux premiers et se fouille avec une recherche. Une vue d'ensemble montre les mêmes chiffres pour tous tes jeux. Le bouton Statistiques sous Jouer ouvre directement celles du jeu."
       },
       {
         "titre": "Entrées regroupées",
@@ -844,11 +894,11 @@ window.PROJETS = [
     "fonctions": [
       {
         "titre": "",
-        "texte": "Liste les jeux Switch de tout le dossier, sous-dossiers compris, avec leurs mises à jour et DLC où qu'ils soient rangés. L'identifiant est lu dans le fichier (ticket du NSP, en-têtes NCA d'un XCI ou d'un NSP sans ticket, déchiffrés avec prod.keys), sinon dans…"
+        "texte": "Liste les jeux Switch de tout le dossier, sous-dossiers compris, avec leurs mises à jour et DLC où qu'ils soient rangés. L'identifiant est lu dans le fichier (ticket du NSP, en-têtes NCA d'un XCI ou d'un NSP sans ticket, déchiffrés avec prod.keys), sinon dans le nom ([title ID]). Un fichier non reconnu faute de prod.keys (ou de sa headerkey) le dit, et un jeu dont le fichier de base est dans ce cas le signale dans sa fiche. Jeux groupés « avec profil » / « sans profil », archives .zip décompressables."
       },
       {
         "titre": "Jaquettes lues dans le jeu lui-même, sans site tiers",
-        "texte": "l'icône du NCA Control du fichier de base (NSP ou XCI, déchiffré avec prod.keys), dans la langue des Réglages (sinon en anglais), extraite en arrière-plan pour chaque jeu qui n'a pas encore d'icône. Après un build Mac, l'icône de l'app la remplace. Rien pour…"
+        "texte": "l'icône du NCA Control du fichier de base (NSP ou XCI, déchiffré avec prod.keys), dans la langue des Réglages (sinon en anglais), extraite en arrière-plan pour chaque jeu qui n'a pas encore d'icône. Après un build Mac, l'icône de l'app la remplace. Rien pour les NSZ/XCZ et les NUP."
       },
       {
         "titre": "",
@@ -856,19 +906,19 @@ window.PROJETS = [
       },
       {
         "titre": "File de construction",
-        "texte": "« Construire » ajoute le jeu à la file avec ses options (langue, mise à jour, DLC, options avancées) ; les builds s'enchaînent, un échec n'arrête pas la file. Ordre modifiable, pause, historique. La file est gardée sur disque (queue.json) : quitter pendant un…"
+        "texte": "« Construire » ajoute le jeu à la file avec ses options (langue, mise à jour, DLC, options avancées) ; les builds s'enchaînent, un échec n'arrête pas la file. Ordre modifiable, pause, historique. La file est gardée sur disque (queue.json) : quitter pendant un build le remet en tête, file en pause."
       },
       {
         "titre": "« Construire plusieurs jeux »",
-        "texte": "une ligne par jeu (Mac, iPhone ou les deux, mise à jour, DLC), filtres (avec profil, jamais construits, changements pour le jeu, anciens builds) et recherche ; un clic ajoute tout à la file. Chaque jeu déjà construit indique s'il est à jour, combien de…"
+        "texte": "une ligne par jeu (Mac, iPhone ou les deux, mise à jour, DLC), filtres (avec profil, jamais construits, changements pour le jeu, anciens builds) et recherche ; un clic ajoute tout à la file. Chaque jeu déjà construit indique s'il est à jour, combien de changements de nxnative le citent depuis son build (liste au survol), ou s'il n'y a eu que des changements généraux ; « Cocher ceux qui ont des changements » les sélectionne d'un coup."
       },
       {
         "titre": "Options avancées",
-        "texte": "build Mac rapide (seulement les shaders vus pendant les tests de nxnative, --seen-shaders), shaders en fichiers séparés pour AltServer (--shader-files), sans détection de mouvement, fichiers du jeu à part sur iPhone, compteur d'images coupé au démarrage sur…"
+        "texte": "build Mac rapide (seulement les shaders vus pendant les tests de nxnative, --seen-shaders), shaders en fichiers séparés pour AltServer (--shader-files), sans détection de mouvement, fichiers du jeu à part sur iPhone, compteur d'images coupé au démarrage sur iPhone (--no-show-fps), fichiers endommagés acceptés."
       },
       {
         "titre": "Place disque des builds",
-        "texte": "sur la fiche d'un jeu, la taille de ses fichiers de build et de ce que nxnative n'utilise plus (dossier obsolete), avec « Supprimer les fichiers inutilisés » ou « Tout supprimer » (le prochain build réextrait le jeu ; l'app et la sauvegarde ne sont pas…"
+        "texte": "sur la fiche d'un jeu, la taille de ses fichiers de build et de ce que nxnative n'utilise plus (dossier obsolete), avec « Supprimer les fichiers inutilisés » ou « Tout supprimer » (le prochain build réextrait le jeu ; l'app et la sauvegarde ne sont pas touchées). Dans Réglages : le total par jeu, le dossier obsolete vidé automatiquement après chaque build réussi (désactivable), un bouton pour supprimer les fichiers de build de tous les jeux, et une case pour supprimer ceux d'un jeu dès son build réussi (sauf iPhone avec fichiers du jeu à part, dont l'image RomFS est copiée sur le téléphone depuis le dossier de build)."
       },
       {
         "titre": "Conteneurs .nup (jeu, mises à jour et DLC en un seul fichier)",

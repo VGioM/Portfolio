@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Régénère projets.js et images/projets/ à partir des dépôts GitHub PUBLICS.
 
-Nécessite : gh (connecté) et ImageMagick (magick).
+Nécessite : gh (connecté) et Pillow (pip install pillow).
 Usage : python3 maj-projets.py
 Pour cacher un dépôt, ajoutez son nom dans EXCLURE.
 """
@@ -15,11 +15,12 @@ from pathlib import Path
 
 # Les projets sont sur le compte TmzVQS ; ce portfolio (compte VGioM) les présente
 COMPTE = "TmzVQS"
-EXCLURE: set[str] = {"Portfolio"}
+EXCLURE: set[str] = {"Portfolio", "Depot"}  # Dépôt est remplacé par DomoTech
 # Plateformes à imposer quand la description ne suffit pas à les deviner.
 PLATEFORMES_FORCEES = {"windows-sync-horloge": ["Windows"], "Nutrifood": ["Android"],
                        "Recomps": ["macOS"],
-                       "EntrepotMacDroid": ["Android", "macOS", "Linux", "Windows"]}
+                       "DomoTech": ["Android", "macOS", "Linux", "Windows"],
+                       "Calendrimoi": ["Android"], "Medifiche": ["Android"]}
 MAX_IMAGES = 6
 ICI = Path(__file__).resolve().parent
 DOSSIER_IMAGES = ICI / "images" / "projets"
@@ -56,10 +57,6 @@ def nettoyer(md: str) -> str:
     return re.sub(r"\s+", " ", md).strip()
 
 
-def couper(texte: str, n: int = 260) -> str:
-    return texte if len(texte) <= n else texte[:n].rsplit(" ", 1)[0].rstrip(" ,;:(") + "…"
-
-
 def points(bloc: str) -> list[dict]:
     res = []
     for ligne in bloc.split("\n"):
@@ -75,7 +72,7 @@ def points(bloc: str) -> list[dict]:
             continue
         texte = texte.lstrip(" ,;:—–-")
         if texte and len(texte) > 8:
-            res.append({"titre": titre, "texte": couper(texte)})
+            res.append({"titre": titre, "texte": texte})  # texte entier : le site le replie
     return res
 
 
@@ -121,8 +118,12 @@ def telecharger(nom: str, branche: str, chemin: str, sortie: Path, largeur: int)
             with urllib.request.urlopen(url, timeout=60) as r:
                 tmp.write(r.read())
             tmp.flush()
-            subprocess.run(["magick", tmp.name + "[0]", "-resize", f"{largeur}x{largeur}>",
-                            "-quality", "82", str(sortie)], check=True, capture_output=True)
+            from PIL import Image
+            with Image.open(tmp.name) as im:
+                im.seek(0)
+                im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
+                im.thumbnail((largeur, largeur))  # réduit seulement, garde les proportions
+                im.save(sortie, "WEBP", quality=82, method=6)
             return True
         except Exception as e:  # image illisible : on passe
             print(f"  ! {chemin} : {e}")
@@ -130,9 +131,9 @@ def telecharger(nom: str, branche: str, chemin: str, sortie: Path, largeur: int)
 
 
 def est_portrait(image: Path) -> bool:
-    l, h = subprocess.run(["magick", "identify", "-format", "%w %h", str(image)],
-                          check=True, capture_output=True, text=True).stdout.split()
-    return int(h) > int(l)
+    from PIL import Image
+    with Image.open(image) as im:
+        return im.height > im.width
 
 
 def main():
