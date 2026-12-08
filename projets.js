@@ -1,6 +1,57 @@
 // Généré par maj-projets.py — ne pas modifier à la main.
 window.PROJETS = [
   {
+    "nom": "Calendrimoi",
+    "description": "Calendrier Android hors ligne : saisie en langage naturel, widgets, Google/Proton/Apple, sauvegarde chiffrée automatique",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android"
+    ],
+    "url": "https://github.com/TmzVQS/Calendrimoi",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Calendrimoi/1.webp",
+      "images/projets/Calendrimoi/2.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "Mois, Agenda, Jour",
+        "texte": "grille du mois avec les évènements, liste des jours à venir, journée heure par heure (touchez un créneau vide pour y ajouter un rendez-vous)."
+      },
+      {
+        "titre": "Évènements complets",
+        "texte": "journée entière ou heures, plusieurs jours, répétitions (tous les jours, en semaine, toutes les semaines ou toutes les deux semaines avec choix des jours, tous les mois le 15 ou le 3e mardi, tous les ans, jusqu'à une date), rappels multiples, lieu (ouvre le plan), notes, couleur."
+      },
+      {
+        "titre": "",
+        "texte": "Modifier ou supprimer seulement une date d'une série, celle-ci et les suivantes, ou toute la série."
+      },
+      {
+        "titre": "Rappels",
+        "texte": "à l'heure exacte, avec « Rappeler plus tard » dans la notification."
+      },
+      {
+        "titre": "Jours fériés",
+        "texte": "français, calculés sans Internet."
+      },
+      {
+        "titre": "Recherche",
+        "texte": "dans les titres, lieux et notes."
+      },
+      {
+        "titre": "4 widgets",
+        "texte": "prochain rendez-vous (petit, il en montre plus si on l'agrandit), aujourd'hui (une bande), agenda (défile), mois. Ajout en un geste depuis Réglages › Widgets."
+      },
+      {
+        "titre": "",
+        "texte": "Thème clair ou sombre, numéros de semaine, durée par défaut."
+      }
+    ],
+    "release": true,
+    "portrait": false
+  },
+  {
     "nom": "DomoTech",
     "description": "DomoTech (anciennement Entrepôt MacDroid et Dépôt) : applis Android, sauvegardes et photos chiffrées vers l'ordinateur, statistiques",
     "langage": "Kotlin",
@@ -58,100 +109,178 @@ window.PROJETS = [
     "portrait": false
   },
   {
-    "nom": "Calendrimoi",
-    "description": "Calendrier Android hors ligne : saisie en langage naturel, widgets, Google/Proton/Apple, sauvegarde chiffrée automatique",
+    "nom": "Monivie",
+    "description": "Moni-vie : centre de santé Android sans Google (Health Connect, Withings, Apple Santé, rapport PDF pour le médecin)",
     "langage": "Kotlin",
     "plateformes": [
       "Android"
     ],
-    "url": "https://github.com/TmzVQS/Calendrimoi",
+    "url": "https://github.com/TmzVQS/Monivie",
     "etoiles": 0,
     "images": [
-      "images/projets/Calendrimoi/1.webp",
-      "images/projets/Calendrimoi/2.webp"
+      "images/projets/Monivie/1.webp",
+      "images/projets/Monivie/2.webp",
+      "images/projets/Monivie/3.webp",
+      "images/projets/Monivie/4.webp",
+      "images/projets/Monivie/5.webp",
+      "images/projets/Monivie/6.webp"
     ],
     "icone": null,
     "fonctions": [
       {
-        "titre": "Mois, Agenda, Jour",
-        "texte": "grille du mois avec les évènements, liste des jours à venir, journée heure par heure (touchez un créneau vide pour y ajouter un rendez-vous)."
+        "titre": "L'essentiel",
+        "texte": "en haut de l'écran, les mesures que vous choisissez (poids, pas, sommeil…) avec leur dernière valeur et la courbe des 30 derniers jours ; un appui ouvre le détail."
       },
       {
-        "titre": "Évènements complets",
-        "texte": "journée entière ou heures, plusieurs jours, répétitions (tous les jours, en semaine, toutes les semaines ou toutes les deux semaines avec choix des jours, tous les mois le 15 ou le 3e mardi, tous les ans, jusqu'à une date), rappels multiples, lieu (ouvre le plan), notes, couleur."
+        "titre": "Aujourd'hui",
+        "texte": "trois scores sur 100 (récupération, sommeil, effort) expliqués, la nuit en détail (profond, paradoxal, léger, éveils), puis chaque mesure comparée à votre moyenne des 30 derniers jours."
       },
       {
-        "titre": "",
-        "texte": "Modifier ou supprimer seulement une date d'une série, celle-ci et les suivantes, ou toute la série."
+        "titre": "Plus de 60 mesures",
+        "texte": "sommeil, fréquence cardiaque, VFC, tension, SpO₂, température, respiration, poids, masse grasse/musculaire/osseuse, hydratation, VO₂ max, pas, distance, calories, étages, exercice, apport calorique et macronutriments, glycémie…"
       },
       {
-        "titre": "Rappels",
-        "texte": "à l'heure exacte, avec « Rappeler plus tard » dans la notification."
+        "titre": "Tendances et comparaisons",
+        "texte": "jour, semaine, mois, année ; période précédente, même période l'an dernier, 30 derniers jours, 12 derniers mois. Sur le long terme : tout l'historique mois par mois, comparaison avec il y a 1, 2, 3 ans et plus, avec vos débuts et la moyenne depuis le début, records haut et bas datés."
       },
       {
-        "titre": "Jours fériés",
-        "texte": "français, calculés sans Internet."
+        "titre": "Rapport pour le médecin",
+        "texte": "(PDF) : synthèse par catégorie avec évolution, tension classée selon les seuils de la Société européenne d'hypertension (mesure à domicile 135/85), tableau des mesures, sommeil et index d'apnées, courbes, vos notes. Envoi chiffré au soignant : le PDF part chiffré d'un côté, la clé de l'autre (lien ou QR code), ouvert dans le navigateur avec Pli. Ou envoi à Carnet : le téléphone relié une fois (un QR code), « Envoyer à … » range le rapport et les courbes dans votre dossier sur l'ordinateur du soignant ou de la famille. Export CSV de toutes les données."
       },
       {
-        "titre": "Recherche",
-        "texte": "dans les titres, lieux et notes."
+        "titre": "Sport",
+        "texte": "vos séances (course, vélo, natation, musculation…) venues de Health Connect, de Withings ou de l'export Apple Santé, sans doublon, avec bilan par semaine, mois ou année. Les calories brûlées sont celles de l'appareil quand il les mesure ; sinon Moni-vie les calcule d'après votre fréquence cardiaque (équation de Keytel), votre vitesse (équations de l'ACSM) ou le type d'activité (tables MET), et dit toujours comment. Une séance peut être ajoutée à la main et enregistrée aussi dans Health Connect."
       },
       {
-        "titre": "4 widgets",
-        "texte": "prochain rendez-vous (petit, il en montre plus si on l'agrandit), aujourd'hui (une bande), agenda (défile), mois. Ajout en un geste depuis Réglages › Widgets."
+        "titre": "Saisie manuelle",
+        "texte": "tension, poids, glycémie, température, SpO₂… avec contrôle des valeurs."
       },
       {
-        "titre": "",
-        "texte": "Thème clair ou sombre, numéros de semaine, durée par défaut."
+        "titre": "Sauvegarde chiffrée",
+        "texte": "tout Moni-vie (données, historique Health Connect, réglages, accès Withings) dans un seul fichier protégé par votre mot de passe. À envoyer vers Proton Drive ou ailleurs en un geste, ou automatique chaque jour vers un dossier et/ou un NAS (WebDAV). Restauration sur un nouveau téléphone."
+      }
+    ],
+    "release": true,
+    "portrait": true
+  },
+  {
+    "nom": "MacWiFiSigner",
+    "description": "Garde tes propres applis iPhone signées, toutes seules, par le Wi-Fi (compte Apple gratuit, Xcode)",
+    "langage": "Swift",
+    "plateformes": [
+      "macOS"
+    ],
+    "url": "https://github.com/TmzVQS/MacWiFiSigner",
+    "etoiles": 0,
+    "images": [],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "🔨 Projets Xcode",
+        "texte": "Ajoute le .xcodeproj ou .xcworkspace de ton appli, choisis le schéma : c'est Xcode qui compile et renouvelle le profil (-allowProvisioningUpdates)."
+      },
+      {
+        "titre": "📦 Fichiers .ipa",
+        "texte": "Re-signe un .ipa avec ton compte (un petit projet « coquille » fait créer le profil par Xcode). Identifiant de bundle modifiable, extensions retirées."
+      },
+      {
+        "titre": "📶 Par le Wi-Fi",
+        "texte": "Installation avec devicectl, sans câble (après un premier jumelage par câble). Option « seulement par le Wi-Fi »."
+      },
+      {
+        "titre": "🆕 Mises à jour",
+        "texte": "Avec « git pull », chaque nouvelle version du code publiée sur GitHub est installée dans la demi-heure, sans attendre le renouvellement."
+      },
+      {
+        "titre": "⏰ Automatique",
+        "texte": "Un agent launchd vérifie toutes les 30 min et à l'ouverture de session. Réglable : re-signer quand il reste moins de 6 h à 6 jours (24 h par défaut)."
+      },
+      {
+        "titre": "📱 Plusieurs appareils, plusieurs Mac",
+        "texte": "Tous tes iPhone et iPad, ou ceux que tu choisis par appli. Installe-la sur chaque Mac (Mac mini, MacBook…) : celui qui est allumé et sur le Wi-Fi s'en charge."
+      },
+      {
+        "titre": "🔔 Notifications",
+        "texte": "Quand une appli est signée de nouveau, ou en cas de problème (avec l'explication en clair)."
+      },
+      {
+        "titre": "🔒 Rien à donner",
+        "texte": "Aucun identifiant Apple n'est demandé : l'appli utilise le compte déjà connecté dans Xcode."
       }
     ],
     "release": true,
     "portrait": false
   },
   {
-    "nom": "Recomps",
-    "description": "App macOS : parcourir, télécharger et tenir à jour les recomps PC de recomplauncher.com (Windows, Mac, Linux)",
-    "langage": "Swift",
+    "nom": "SansGoogle",
+    "description": "Guide en français pour reprendre la main sur son téléphone Android sans Google : système, applis libres, données, réglages, sauvegardes",
+    "langage": "HTML",
     "plateformes": [
-      "macOS"
+      "Web"
     ],
-    "url": "https://github.com/TmzVQS/Recomps",
-    "etoiles": 1,
+    "url": "https://github.com/TmzVQS/SansGoogle",
+    "etoiles": 0,
     "images": [
-      "images/projets/Recomps/1.webp"
+      "images/projets/SansGoogle/1.webp",
+      "images/projets/SansGoogle/2.webp"
     ],
-    "icone": "images/projets/Recomps/icone.webp",
+    "icone": null,
+    "fonctions": [],
+    "release": false,
+    "portrait": false
+  },
+  {
+    "nom": "MesDroits",
+    "description": "Android : exercer ses droits RGPD (accès, effacement, opposition à la prospection…), lettres prêtes, suivi des délais, relance et plainte CNIL. Sans compte ni serveur.",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android"
+    ],
+    "url": "https://github.com/TmzVQS/MesDroits",
+    "etoiles": 0,
+    "images": [
+      "images/projets/MesDroits/1.webp",
+      "images/projets/MesDroits/2.webp",
+      "images/projets/MesDroits/3.webp"
+    ],
+    "icone": null,
     "fonctions": [
       {
-        "titre": "Recherche",
-        "texte": "sur le nom, le jeu d'origine, l'auteur et les tags ; filtres par console, genre et système (Windows, Mac, Linux) ; tri par nom, dernière version, ajout au catalogue ou popularité. Grille de jaquettes ou liste."
+        "titre": "Cinq demandes",
+        "texte": "savoir ce qu'un organisme a sur toi (accès, article 15), faire supprimer tes données (effacement, article 17), ne plus recevoir de publicité (opposition à la prospection, article 21), corriger des données fausses (rectification, article 16), récupérer tes données dans un fichier (portabilité, article 20)."
       },
       {
-        "titre": "Téléchargement rapide",
-        "texte": "depuis la grille ou la liste (bouton sous chaque jeu, menu ⌄ pour les autres systèmes), ou depuis la fiche du jeu. Fichiers pris dans les releases GitHub ou GitLab de chaque projet, avec vérification SHA-256 quand le catalogue la donne, et confirmation si l'analyse antivirus du site a signalé le fichier."
+        "titre": "La lettre est écrite pour toi",
+        "texte": "avec ton identité, ton identifiant chez l'organisme et tes précisions, d'après le RGPD et les modèles de la CNIL : envoi par mail, copie, ou PDF à imprimer pour un recommandé."
       },
       {
-        "titre": "Un dossier par système",
-        "texte": "(par exemple Mac → ROM/MacOS, Windows → ROM/PC). Pour Mac, l'app est sortie de son archive (.zip, .dmg, .tar.gz) et posée directement dans le dossier."
+        "titre": "Le délai est suivi",
+        "texte": "un mois après l'envoi (trois si l'organisme annonce une prolongation, article 12.3). Une notification prévient quand il est dépassé."
       },
       {
-        "titre": "État de chaque jeu",
-        "texte": "à jour, mise à jour disponible, ou présent. L'app reconnaît ce qu'elle a téléchargé, les archives dont le nom suit le modèle du catalogue, et les .app déjà installées (nom, bundle ID, version de l'app)."
-      },
-      {
-        "titre": "Tout mettre à jour",
-        "texte": "en un clic : les jeux marqués « Mise à jour » sont téléchargés l'un après l'autre ; l'ancienne version va à la corbeille."
-      },
-      {
-        "titre": "Notes de version",
-        "texte": "de chaque jeu (releases GitHub ou GitLab), avec les versions sorties depuis la tienne marquées « nouveau ». Projets arrêtés, en pause ou archivés signalés sur leur fiche, avec un lien pour signaler un problème."
-      },
-      {
-        "titre": "Bibliothèque",
-        "texte": "Tous les jeux, Mes jeux, Mises à jour, Nouvelles versions (14 derniers jours), Bientôt."
+        "titre": "Relance et CNIL",
+        "texte": "lettre de relance qui reprend la demande initiale, puis résumé prêt à copier pour une plainte en ligne sur cnil.fr."
       }
     ],
     "release": true,
+    "portrait": true
+  },
+  {
+    "nom": "Pli",
+    "description": "Ouvrir dans le navigateur un document médical chiffré envoyé par un patient (AES-256-GCM, clé dans le lien, aucun serveur)",
+    "langage": "HTML",
+    "plateformes": [
+      "Web"
+    ],
+    "url": "https://github.com/TmzVQS/Pli",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Pli/1.webp",
+      "images/projets/Pli/2.webp"
+    ],
+    "icone": null,
+    "fonctions": [],
+    "release": false,
     "portrait": false
   },
   {
@@ -200,6 +329,126 @@ window.PROJETS = [
       {
         "titre": "Mesures",
         "texte": "température, tension, pouls, saturation, glycémie, poids, débit expiratoire."
+      }
+    ],
+    "release": true,
+    "portrait": false
+  },
+  {
+    "nom": "Carnet",
+    "description": "Relevés de santé envoyés par Nutrifood, Moni-vie et Médifiche, chiffrés, rangés par personne sur l'ordinateur (Mac, Windows, Linux)",
+    "langage": "Rust",
+    "plateformes": [
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "url": "https://github.com/TmzVQS/Carnet",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Carnet/1.webp",
+      "images/projets/Carnet/2.webp",
+      "images/projets/Carnet/3.webp",
+      "images/projets/Carnet/4.webp"
+    ],
+    "icone": "images/projets/Carnet/icone.webp",
+    "fonctions": [
+      {
+        "titre": "Nutrifood",
+        "texte": "relevé alimentaire PDF ; calories, protéines, glucides, lipides, fibres, sel, poids jour par jour"
+      },
+      {
+        "titre": "Moni-vie",
+        "texte": "rapport de santé PDF ; sommeil, tension, fréquence cardiaque, poids, activité…"
+      },
+      {
+        "titre": "Médifiche",
+        "texte": "fiche de consultation PDF ; mesures (tension, glycémie, température…) et intensité des symptômes"
+      }
+    ],
+    "release": true,
+    "portrait": false
+  },
+  {
+    "nom": "MeloDyx-Desktop",
+    "description": "MéloDyx pour Mac, Windows et Linux : musique YouTube, playlists et synchro Wi-Fi avec Android et iPhone",
+    "langage": "Rust",
+    "plateformes": [
+      "Android",
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "url": "https://github.com/TmzVQS/MeloDyx-Desktop",
+    "etoiles": 0,
+    "images": [],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "🔍 Recherche et téléchargement",
+        "texte": "YouTube Music via yt-dlp, en M4A, Opus ou MP3, avec titre, artiste, année et pochette intégrés."
+      },
+      {
+        "titre": "🔄 Mes appareils",
+        "texte": "Jumelage une fois par QR code, puis tout se synchronise par le Wi-Fi de la maison : playlists, favoris, historique, corrections fusionnés (rien n'est remplacé) et morceaux téléchargés échangés. Détails : SYNCHRO.md."
+      },
+      {
+        "titre": "📶 Internet ou Wi-Fi",
+        "texte": "Télécharger les titres manquants par internet, seulement depuis mes appareils par le Wi-Fi, ou les deux."
+      },
+      {
+        "titre": "🔁 Conversion automatique",
+        "texte": "Un appareil qui ne lit pas l'Opus (iPhone) reçoit les morceaux convertis en M4A (AAC 192 kbit/s, infos et pochette gardées)."
+      },
+      {
+        "titre": "💼 Sauvegardes",
+        "texte": "Une sauvegarde d'un appareil se restaure sur un autre ; « Fusionner » réunit les deux."
+      }
+    ],
+    "release": true,
+    "portrait": false
+  },
+  {
+    "nom": "Recomps",
+    "description": "App macOS : parcourir, télécharger et tenir à jour les recomps PC de recomplauncher.com (Windows, Mac, Linux)",
+    "langage": "Swift",
+    "plateformes": [
+      "macOS"
+    ],
+    "url": "https://github.com/TmzVQS/Recomps",
+    "etoiles": 1,
+    "images": [
+      "images/projets/Recomps/1.webp"
+    ],
+    "icone": "images/projets/Recomps/icone.webp",
+    "fonctions": [
+      {
+        "titre": "Recherche",
+        "texte": "sur le nom, le jeu d'origine, l'auteur et les tags ; filtres par console, genre et système (Windows, Mac, Linux) ; tri par nom, dernière version, ajout au catalogue ou popularité. Grille de jaquettes ou liste."
+      },
+      {
+        "titre": "Téléchargement rapide",
+        "texte": "depuis la grille ou la liste (bouton sous chaque jeu, menu ⌄ pour les autres systèmes), ou depuis la fiche du jeu. Fichiers pris dans les releases GitHub ou GitLab de chaque projet, avec vérification SHA-256 quand le catalogue la donne, et confirmation si l'analyse antivirus du site a signalé le fichier."
+      },
+      {
+        "titre": "Un dossier par système",
+        "texte": "(par exemple Mac → ROM/MacOS, Windows → ROM/PC). Pour Mac, l'app est sortie de son archive (.zip, .dmg, .tar.gz) et posée directement dans le dossier."
+      },
+      {
+        "titre": "État de chaque jeu",
+        "texte": "à jour, mise à jour disponible, ou présent. L'app reconnaît ce qu'elle a téléchargé, les archives dont le nom suit le modèle du catalogue, et les .app déjà installées (nom, bundle ID, version de l'app)."
+      },
+      {
+        "titre": "Tout mettre à jour",
+        "texte": "en un clic : les jeux marqués « Mise à jour » sont téléchargés l'un après l'autre ; l'ancienne version va à la corbeille."
+      },
+      {
+        "titre": "Notes de version",
+        "texte": "de chaque jeu (releases GitHub ou GitLab), avec les versions sorties depuis la tienne marquées « nouveau ». Projets arrêtés, en pause ou archivés signalés sur leur fiche, avec un lien pour signaler un problème."
+      },
+      {
+        "titre": "Bibliothèque",
+        "texte": "Tous les jeux, Mes jeux, Mises à jour, Nouvelles versions (14 derniers jours), Bientôt."
       }
     ],
     "release": true,
@@ -347,61 +596,6 @@ window.PROJETS = [
       {
         "titre": "📅 10 jours",
         "texte": "Temps, risque de pluie, écart min–max. Touche un jour : son détail heure par heure (graphiques température et ressenti, pluie, vent et rafales, UV, humidité), soleil et lune."
-      }
-    ],
-    "release": true,
-    "portrait": true
-  },
-  {
-    "nom": "Monivie",
-    "description": "Moni-vie : centre de santé Android sans Google (Health Connect, Withings, Apple Santé, rapport PDF pour le médecin)",
-    "langage": "Kotlin",
-    "plateformes": [
-      "Android"
-    ],
-    "url": "https://github.com/TmzVQS/Monivie",
-    "etoiles": 0,
-    "images": [
-      "images/projets/Monivie/1.webp",
-      "images/projets/Monivie/2.webp",
-      "images/projets/Monivie/3.webp",
-      "images/projets/Monivie/4.webp",
-      "images/projets/Monivie/5.webp",
-      "images/projets/Monivie/6.webp"
-    ],
-    "icone": null,
-    "fonctions": [
-      {
-        "titre": "L'essentiel",
-        "texte": "en haut de l'écran, les mesures que vous choisissez (poids, pas, sommeil…) avec leur dernière valeur et la courbe des 30 derniers jours ; un appui ouvre le détail."
-      },
-      {
-        "titre": "Aujourd'hui",
-        "texte": "trois scores sur 100 (récupération, sommeil, effort) expliqués, la nuit en détail (profond, paradoxal, léger, éveils), puis chaque mesure comparée à votre moyenne des 30 derniers jours."
-      },
-      {
-        "titre": "Plus de 60 mesures",
-        "texte": "sommeil, fréquence cardiaque, VFC, tension, SpO₂, température, respiration, poids, masse grasse/musculaire/osseuse, hydratation, VO₂ max, pas, distance, calories, étages, exercice, apport calorique et macronutriments, glycémie…"
-      },
-      {
-        "titre": "Tendances et comparaisons",
-        "texte": "jour, semaine, mois, année ; période précédente, même période l'an dernier, 30 derniers jours, 12 derniers mois. Sur le long terme : tout l'historique mois par mois, comparaison avec il y a 1, 2, 3 ans et plus, avec vos débuts et la moyenne depuis le début, records haut et bas datés."
-      },
-      {
-        "titre": "Rapport pour le médecin",
-        "texte": "(PDF) : synthèse par catégorie avec évolution, tension classée selon les seuils de la Société européenne d'hypertension (mesure à domicile 135/85), tableau des mesures, sommeil et index d'apnées, courbes, vos notes. Export CSV de toutes les données."
-      },
-      {
-        "titre": "Sport",
-        "texte": "vos séances (course, vélo, natation, musculation…) venues de Health Connect, de Withings ou de l'export Apple Santé, sans doublon, avec bilan par semaine, mois ou année. Les calories brûlées sont celles de l'appareil quand il les mesure ; sinon Moni-vie les calcule d'après votre fréquence cardiaque (équation de Keytel), votre vitesse (équations de l'ACSM) ou le type d'activité (tables MET), et dit toujours comment. Une séance peut être ajoutée à la main et enregistrée aussi dans Health Connect."
-      },
-      {
-        "titre": "Saisie manuelle",
-        "texte": "tension, poids, glycémie, température, SpO₂… avec contrôle des valeurs."
-      },
-      {
-        "titre": "Sauvegarde chiffrée",
-        "texte": "tout Moni-vie (données, historique Health Connect, réglages, accès Withings) dans un seul fichier protégé par votre mot de passe. À envoyer vers Proton Drive ou ailleurs en un geste, ou automatique chaque jour vers un dossier et/ou un NAS (WebDAV). Restauration sur un nouveau téléphone."
       }
     ],
     "release": true,

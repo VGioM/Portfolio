@@ -20,7 +20,9 @@ EXCLURE: set[str] = {"Portfolio", "Depot"}  # Dépôt est remplacé par DomoTech
 PLATEFORMES_FORCEES = {"windows-sync-horloge": ["Windows"], "Nutrifood": ["Android"],
                        "Recomps": ["macOS"],
                        "DomoTech": ["Android", "macOS", "Linux", "Windows"],
-                       "Calendrimoi": ["Android"], "Medifiche": ["Android"]}
+                       "Calendrimoi": ["Android"], "Medifiche": ["Android"],
+                       "Carnet": ["macOS", "Linux", "Windows"], "MesDroits": ["Android"],
+                       "Pli": ["Web"], "SansGoogle": ["Web"], "MacWiFiSigner": ["macOS"]}
 MAX_IMAGES = 6
 ICI = Path(__file__).resolve().parent
 DOSSIER_IMAGES = ICI / "images" / "projets"
@@ -59,8 +61,13 @@ def nettoyer(md: str) -> str:
 
 def points(bloc: str) -> list[dict]:
     res = []
-    for ligne in bloc.split("\n"):
+    lignes = bloc.split("\n")
+    for i, ligne in enumerate(lignes):
         m = re.match(r"\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", ligne)
+        # en-tête de tableau (suivi de la ligne |---|---|) : ce n'est pas une fonction
+        entete = i + 1 < len(lignes) and re.fullmatch(r"\s*\|[-:\s|]+\|\s*", lignes[i + 1]) is not None
+        if m and entete:
+            continue
         if m and not re.fullmatch(r"[-:\s|]*", ligne):
             titre, texte = nettoyer(m.group(1)), nettoyer(m.group(2))
         elif (m := re.match(r"\s{0,1}[-*]\s+\*\*(.+?)\*\*\s*[:—–-]?\s*(.*)$", ligne)):
