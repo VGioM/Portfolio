@@ -1,6 +1,82 @@
 // Généré par maj-projets.py — ne pas modifier à la main.
 window.PROJETS = [
   {
+    "nom": "NASBox",
+    "description": "Fait d'un Mac un NAS multimédia et le gère depuis un autre Mac",
+    "langage": "Swift",
+    "plateformes": [
+      "macOS"
+    ],
+    "url": "https://github.com/TmzVQS/NASBox",
+    "etoiles": 0,
+    "images": [
+      "images/projets/NASBox/1.webp",
+      "images/projets/NASBox/2.webp",
+      "images/projets/NASBox/3.webp",
+      "images/projets/NASBox/4.webp",
+      "images/projets/NASBox/5.webp"
+    ],
+    "icone": null,
+    "fonctions": [],
+    "release": true,
+    "portrait": false
+  },
+  {
+    "nom": "Nuage",
+    "description": "La météo sans pistage, qui suit l'endroit où tu es (Android, sans Google, compatible GrapheneOS)",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android"
+    ],
+    "url": "https://github.com/TmzVQS/Nuage",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Nuage/1.webp",
+      "images/projets/Nuage/2.webp",
+      "images/projets/Nuage/3.webp",
+      "images/projets/Nuage/4.webp",
+      "images/projets/Nuage/5.webp",
+      "images/projets/Nuage/6.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "🎨 Ciel animé",
+        "texte": "Le fond suit le temps qu'il fait : soleil, nuages qui dérivent, pluie, neige, brume, orage, étoiles la nuit, lumière dorée au lever et au coucher du soleil."
+      },
+      {
+        "titre": "📍 Ma position",
+        "texte": "La météo de l'endroit où tu es, affichée tout de suite (dernière position connue) puis affinée par le GPS. Une position approximative suffit."
+      },
+      {
+        "titre": "🚗 En déplacement",
+        "texte": "En option, les widgets et les alertes suivent ta position même appli fermée : dès que le téléphone a bougé d'environ 1,5 km (sans réveiller le GPS), et au plus tard toutes les 15, 30 ou 60 min."
+      },
+      {
+        "titre": "🏙️ Villes",
+        "texte": "Autant de villes que tu veux, dans l'ordre de ton choix, avec leur heure locale ; glisse d'une page à l'autre."
+      },
+      {
+        "titre": "🌡️ Maintenant",
+        "texte": "Température, ressenti, temps, min et max du jour, résumé des prochaines heures."
+      },
+      {
+        "titre": "☔ Pluie dans les 2 heures",
+        "texte": "Au quart d'heure près : « Pluie vers 15:30 », avec un graphique."
+      },
+      {
+        "titre": "🗺️ Radar de pluie",
+        "texte": "La pluie des 2 dernières heures sur la carte, animée ; zoom, déplacement, légende."
+      },
+      {
+        "titre": "📅 10 jours",
+        "texte": "Temps, risque de pluie, écart min–max. Touche un jour : son détail heure par heure (graphiques température et ressenti, pluie, vent et rafales, UV, humidité), soleil et lune."
+      }
+    ],
+    "release": true,
+    "portrait": true
+  },
+  {
     "nom": "Calendrimoi",
     "description": "Calendrier Android hors ligne : saisie en langage naturel, widgets, Google/Proton/Apple, sauvegarde chiffrée automatique",
     "langage": "Kotlin",
@@ -86,7 +162,7 @@ window.PROJETS = [
       },
       {
         "titre": "📊 Statistiques",
-        "texte": "Sur l'ordinateur et sur le téléphone (onglet « Statistiques », calculées à partir des sauvegardes du téléphone lui-même, même sans ordinateur ni jumelage), par jour, semaine, mois ou année, avec récapitulatif, chiffres clés et comparaison avec la période d'avant. Graphiques en couleur au choix (barres, ligne, courbe, aire, camembert), avec moyenne et objectif ; un clic (ou un toucher) donne la valeur et mène au détail du jour. Le téléphone garde une copie pour les revoir quand l'ordinateur dort. NutriFood : calories, protéines/glucides/lipides, repères, repas, aliments, poids. MeloDyx : temps d'écoute, artistes et titres préférés, heures d'écoute, découvertes, playlists. Moni-vie : toutes les mesures (sommeil, cœur, poids, activité…) et le sport."
+        "texte": "Sur l'ordinateur et sur le téléphone (onglet « Statistiques », calculées à partir des sauvegardes du téléphone lui-même, même sans ordinateur ni jumelage), par jour, semaine, mois ou année, avec récapitulatif, chiffres clés et comparaison avec la période d'avant. Graphiques en couleur au choix (barres, ligne, courbe, aire, camembert), avec moyenne et objectif ; un clic (ou un toucher) donne la valeur et mène au détail du jour. Le téléphone garde une copie pour les revoir quand l'ordinateur dort. NutriFood : calories, protéines/glucides/lipides, repères, repas, aliments, poids. MeloDyx : temps d'écoute, artistes et titres préférés, heures d'écoute, découvertes, playlists. Moni-vie : toutes les mesures (sommeil, cœur, poids, activité…) et le sport (distance et dénivelé des sorties GPS, une seule fois même si Health Connect les recopie)."
       },
       {
         "titre": "🗂️ Rangement",
@@ -148,16 +224,16 @@ window.PROJETS = [
         "texte": "(PDF) : synthèse par catégorie avec évolution, tension classée selon les seuils de la Société européenne d'hypertension (mesure à domicile 135/85), tableau des mesures, sommeil et index d'apnées, courbes, vos notes. Envoi chiffré au soignant : le PDF part chiffré d'un côté, la clé de l'autre (lien ou QR code), ouvert dans le navigateur avec Pli. Ou envoi à Carnet : le téléphone relié une fois (un QR code), « Envoyer à … » range le rapport et les courbes dans votre dossier sur l'ordinateur du soignant ou de la famille. Export CSV de toutes les données."
       },
       {
-        "titre": "Sport",
-        "texte": "vos séances (course, vélo, natation, musculation…) venues de Health Connect, de Withings ou de l'export Apple Santé, sans doublon, avec bilan par semaine, mois ou année. Les calories brûlées sont celles de l'appareil quand il les mesure ; sinon Moni-vie les calcule d'après votre fréquence cardiaque (équation de Keytel), votre vitesse (équations de l'ACSM) ou le type d'activité (tables MET), et dit toujours comment. Une séance peut être ajoutée à la main et enregistrée aussi dans Health Connect."
+        "titre": "Enregistrer une activité au GPS",
+        "texte": "comme Strava mais sans compte : course, trail, marche, rando, vélo, VTT, roller, skate, ski, kayak… Carte en direct, gros chrono, distance, allure ou vitesse, dénivelé (baromètre du téléphone s'il en a un), pause automatique quand vous vous arrêtez, et l'enregistrement continue écran éteint. Ensuite : la carte de la sortie, le profil d'altitude, chaque kilomètre (allure, D+, pouls), vos meilleurs efforts (1 km, 5 km, 10 km, semi…) et vos records."
       },
       {
-        "titre": "Saisie manuelle",
-        "texte": "tension, poids, glycémie, température, SpO₂… avec contrôle des valeurs."
+        "titre": "Explorer autour de soi",
+        "texte": "sur la carte, les itinéraires balisés (GR, PR, circuits VTT, véloroutes, parcours santé) et les lieux de sport : salles, street workout, skateparks, piscines, escalade, terrains, pistes d'athlétisme, parcs, points d'eau, avec adresse, horaires, revêtement, éclairage… (données OpenStreetMap). Un itinéraire se garde en un geste, avec son dénivelé."
       },
       {
-        "titre": "Sauvegarde chiffrée",
-        "texte": "tout Moni-vie (données, historique Health Connect, réglages, accès Withings) dans un seul fichier protégé par votre mot de passe. À envoyer vers Proton Drive ou ailleurs en un geste, ou automatique chaque jour vers un dossier et/ou un NAS (WebDAV). Restauration sur un nouveau téléphone."
+        "titre": "Parcours",
+        "texte": "gardez ceux d'OpenStreetMap, de vos sorties, ou importez ceux de Visorando, AllTrails, Komoot, Wikiloc, UtagawaVTT, Strava, Garmin… (fichiers GPX, KML, KMZ, TCX, FIT, GeoJSON : « Ouvrir avec » ou « Partager » → Moni-vie). Puis suivez-les pendant l'enregistrement (distance restante, alerte hors parcours), exportez-les en GPX ou ouvrez-les dans Organic Maps."
       }
     ],
     "release": true,
@@ -541,61 +617,6 @@ window.PROJETS = [
       {
         "titre": "📊 Statistiques",
         "texte": "Par jour, semaine, mois ou année, avec un récapitulatif en quelques phrases : calories (jour par jour, ou mois par mois), protéines/glucides/lipides, fibres, sucres, sel, fruits et légumes par rapport aux repères, régularité, repas, aliments les plus fréquents et les plus caloriques, nouveaux aliments, recettes et cuisines découvertes, Nutri-Score des produits mangés, évolution du poids, et comparatif avec la période d'avant. Un calendrier pour aller directement à n'importe quelle date (statistiques et journal)."
-      }
-    ],
-    "release": true,
-    "portrait": true
-  },
-  {
-    "nom": "Nuage",
-    "description": "La météo sans pistage, qui suit l'endroit où tu es (Android, sans Google, compatible GrapheneOS)",
-    "langage": "Kotlin",
-    "plateformes": [
-      "Android"
-    ],
-    "url": "https://github.com/TmzVQS/Nuage",
-    "etoiles": 1,
-    "images": [
-      "images/projets/Nuage/1.webp",
-      "images/projets/Nuage/2.webp",
-      "images/projets/Nuage/3.webp",
-      "images/projets/Nuage/4.webp",
-      "images/projets/Nuage/5.webp",
-      "images/projets/Nuage/6.webp"
-    ],
-    "icone": null,
-    "fonctions": [
-      {
-        "titre": "🎨 Ciel animé",
-        "texte": "Le fond suit le temps qu'il fait : soleil, nuages qui dérivent, pluie, neige, brume, orage, étoiles la nuit, lumière dorée au lever et au coucher du soleil."
-      },
-      {
-        "titre": "📍 Ma position",
-        "texte": "La météo de l'endroit où tu es, affichée tout de suite (dernière position connue) puis affinée par le GPS. Une position approximative suffit."
-      },
-      {
-        "titre": "🚗 En déplacement",
-        "texte": "En option, les widgets et les alertes suivent ta position même appli fermée : dès que le téléphone a bougé d'environ 1,5 km (sans réveiller le GPS), et au plus tard toutes les 15, 30 ou 60 min."
-      },
-      {
-        "titre": "🏙️ Villes",
-        "texte": "Autant de villes que tu veux, dans l'ordre de ton choix, avec leur heure locale ; glisse d'une page à l'autre."
-      },
-      {
-        "titre": "🌡️ Maintenant",
-        "texte": "Température, ressenti, temps, min et max du jour, résumé des prochaines heures."
-      },
-      {
-        "titre": "☔ Pluie dans les 2 heures",
-        "texte": "Au quart d'heure près : « Pluie vers 15:30 », avec un graphique."
-      },
-      {
-        "titre": "🗺️ Radar de pluie",
-        "texte": "La pluie des 2 dernières heures sur la carte, animée ; zoom, déplacement, légende."
-      },
-      {
-        "titre": "📅 10 jours",
-        "texte": "Temps, risque de pluie, écart min–max. Touche un jour : son détail heure par heure (graphiques température et ressenti, pluie, vent et rafales, UV, humidité), soleil et lune."
       }
     ],
     "release": true,

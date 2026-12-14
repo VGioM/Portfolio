@@ -284,3 +284,81 @@
   window.addEventListener("hashchange", router);
   router();
 })();
+
+// ---------- Accueil : fond animé (vagues et lueur qui suivent la souris) ----------
+(() => {
+  const hero = document.querySelector(".hero");
+  const toile = hero && hero.querySelector(".hero-vagues");
+  if (!toile) return;
+  const ctx = toile.getContext("2d");
+  const calme = matchMedia("(prefers-reduced-motion: reduce)");
+  const NB = 14;                          // nombre de lignes de vague
+  let l = 0, h = 0, t = 0, enCours = false, visible = true;
+  const souris = { x: -1e4, y: -1e4, cx: -1e4, cy: -1e4, force: 0, cible: 0 };
+
+  function taille() {
+    const r = toile.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    l = r.width; h = r.height;
+    toile.width = Math.round(l * dpr); toile.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function dessiner() {
+    ctx.clearRect(0, 0, l, h);
+    // la position suivie rattrape la souris en douceur
+    souris.cx += (souris.x - souris.cx) * .08;
+    souris.cy += (souris.y - souris.cy) * .08;
+    souris.force += (souris.cible - souris.force) * .05;
+    const teinte = 250 + (souris.cx > 0 ? (souris.cx / l) * 80 : 0);   // indigo → rose selon x
+    const pas = Math.max(12, l / 90);
+    for (let i = 0; i < NB; i++) {
+      const base = h * (0.18 + 0.7 * i / (NB - 1));
+      const amp = 10 + 6 * Math.sin(i * 1.7);
+      const grad = ctx.createLinearGradient(0, 0, l, 0);
+      grad.addColorStop(0, `hsl(${teinte - 40} 90% 70% / 0)`);
+      grad.addColorStop(.5, `hsl(${teinte + i * 4} 90% 72% / ${.17 + .08 * Math.sin(t * .8 + i)})`);
+      grad.addColorStop(1, `hsl(${teinte + 40} 90% 70% / 0)`);
+      ctx.strokeStyle = grad; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let x = -pas; x <= l + pas; x += pas) {
+        let y = base + amp * Math.sin(x * .006 + t * .9 + i * .55) + amp * .5 * Math.sin(x * .013 - t * .6 + i);
+        // bosse de vague autour du curseur
+        const dx = x - souris.cx, dy = base - souris.cy;
+        const d2 = dx * dx + dy * dy * 2.2;
+        y += souris.force * 46 * Math.exp(-d2 / 26000) * Math.sin(dx * .03 - t * 4);
+        x === -pas ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    hero.style.setProperty("--teinte-souris", `${(teinte - 250) * .8}deg`);
+  }
+
+  function boucle() {
+    if (!enCours) return;
+    t += 1 / 60;
+    dessiner();
+    requestAnimationFrame(boucle);
+  }
+  function relancer() {
+    const doitTourner = visible && !document.hidden && !calme.matches;
+    if (doitTourner && !enCours) { enCours = true; requestAnimationFrame(boucle); }
+    else if (!doitTourner) { enCours = false; dessiner(); }
+  }
+
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    souris.x = e.clientX - r.left; souris.y = e.clientY - r.top; souris.cible = 1;
+    if (souris.cx < -1e3) { souris.cx = souris.x; souris.cy = souris.y; }
+    hero.style.setProperty("--mx", `${souris.x}px`);
+    hero.style.setProperty("--my", `${souris.y}px`);
+    hero.classList.add("survol");
+  });
+  hero.addEventListener("pointerleave", () => { souris.cible = 0; hero.classList.remove("survol"); });
+
+  new ResizeObserver(() => { taille(); if (!enCours) dessiner(); }).observe(toile);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; relancer(); }).observe(hero);
+  document.addEventListener("visibilitychange", relancer);
+  calme.addEventListener("change", relancer);
+  taille();
+  relancer();
+})();

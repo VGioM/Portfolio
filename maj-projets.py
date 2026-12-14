@@ -15,14 +15,14 @@ from pathlib import Path
 
 # Les projets sont sur le compte TmzVQS ; ce portfolio (compte VGioM) les présente
 COMPTE = "TmzVQS"
-EXCLURE: set[str] = {"Portfolio", "Depot"}  # Dépôt est remplacé par DomoTech
+EXCLURE: set[str] = {"Portfolio", "Depot", "TmzVQS.github.io"}  # Dépôt est remplacé par DomoTech
 # Plateformes à imposer quand la description ne suffit pas à les deviner.
 PLATEFORMES_FORCEES = {"windows-sync-horloge": ["Windows"], "Nutrifood": ["Android"],
                        "Recomps": ["macOS"],
                        "DomoTech": ["Android", "macOS", "Linux", "Windows"],
                        "Calendrimoi": ["Android"], "Medifiche": ["Android"],
                        "Carnet": ["macOS", "Linux", "Windows"], "MesDroits": ["Android"],
-                       "Pli": ["Web"], "SansGoogle": ["Web"], "MacWiFiSigner": ["macOS"]}
+                       "Pli": ["Web"], "SansGoogle": ["Web"], "MacWiFiSigner": ["macOS"], "NASBox": ["macOS"]}
 MAX_IMAGES = 6
 ICI = Path(__file__).resolve().parent
 DOSSIER_IMAGES = ICI / "images" / "projets"
