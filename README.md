@@ -1,6 +1,6 @@
 # Portfolio
 
-Portfolio personnel de VGioM : projets GitHub (publiés sur le compte [TmzVQS](https://github.com/TmzVQS)) et projet phare.
+Portfolio de VGioM (data, produit, développement) : projets GitHub (publiés sur le compte [TmzVQS](https://github.com/TmzVQS)) et projet phare.
 
 Site statique d'une seule page (HTML, CSS, JavaScript, sans compilation) : toutes les pages sont dans
 `index.html` et `app.js` affiche celle qui correspond à l'adresse (`#/projets`, `#/projets/Nom`,

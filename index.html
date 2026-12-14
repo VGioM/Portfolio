@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VGioM — Développeur web et mobile</title>
-  <meta name="description" content="Portfolio de VGioM : applications Android, macOS, Linux, Windows et web, open source et sans pistage.">
+  <title>VGioM — Data, produit et développement</title>
+  <meta name="description" content="Portfolio de VGioM : data analyst, business analyst, product owner et développeur. Analyse de données, tableaux de bord, gestion de produit et applications open source sans pistage.">
   <meta name="theme-color" content="#1e1b4b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 11l-4 5 4 5M22 11l4 5-4 5M18 9l-4 14' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -32,15 +32,16 @@
   <main id="contenu">
 
     <!-- ============ ACCUEIL ============ -->
-    <section class="vue" data-vue="accueil" data-titre="Développeur web et mobile">
+    <section class="vue" data-vue="accueil" data-titre="Data, produit et développement">
       <div class="hero">
         <div class="hero-fond" aria-hidden="true"><div class="hero-lueur"></div><canvas class="hero-vagues"></canvas></div>
         <div class="conteneur hero-interne">
           <div>
-            <p class="pilule">Développeur web et mobile</p>
-            <h1>Des applications <span class="degrade">utiles, soignées</span> et sans pistage.</h1>
-            <p class="chapo">Je conçois des applications pour Android, macOS, Linux, Windows et le web.
-              Ce sont des outils que j'utilise au quotidien, tous publiés en open source.</p>
+            <p class="pilule">Data analyst · Business analyst · Product owner · Développeur</p>
+            <h1>Comprendre le besoin, <span class="degrade">faire parler les données</span>, livrer des outils utiles.</h1>
+            <p class="chapo">Je recueille les besoins des équipes, j'analyse les données (SQL, Python, Power BI) et je pilote
+              les produits du backlog jusqu'à la recette. Je sais aussi développer : plus de 30 applications publiées en open source,
+              pour Android, macOS, Linux, Windows et le web.</p>
             <div class="actions">
               <a class="bouton bouton-lumineux" href="#/projets">Voir mes projets</a>
               <a class="bouton bouton-verre" href="#/projet-phare">Mon projet phare</a>
@@ -62,29 +63,37 @@
           <p class="surtitre centre">Compétences</p>
           <h2 class="centre">Ce que je sais faire</h2>
           <div class="grille-services">
-            <div class="service" style="--c1:#22c55e;--c2:#14b8a6">
+            <div class="service" style="--c1:#0ea5e9;--c2:#6366f1">
               <span class="service-icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
               </span>
-              <h3>Applications mobiles</h3>
-              <p>Applications Android natives en Kotlin et Jetpack Compose, pensées pour la vie privée et compatibles GrapheneOS.</p>
-              <ul class="puces-mini"><li>Kotlin</li><li>Jetpack Compose</li><li>Android</li></ul>
+              <h3>Data et BI</h3>
+              <p>Requêtes SQL, analyses en Python, tableaux de bord Power BI et reporting automatisé : des chiffres fiables, présentés clairement aux équipes et aux directions.</p>
+              <ul class="puces-mini"><li>SQL</li><li>Python · pandas</li><li>Power BI</li><li>Excel</li></ul>
             </div>
-            <div class="service" style="--c1:#6366f1;--c2:#8b5cf6">
+            <div class="service" style="--c1:#8b5cf6;--c2:#ec4899">
               <span class="service-icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 4.5a3 3 0 010 6M18 14.8c2 .7 3 2.5 3 5.2"/></svg>
               </span>
-              <h3>Applications de bureau</h3>
-              <p>Outils pour macOS, Linux et Windows : bibliothèques de jeux et de films, lanceurs, gestion de l'énergie, automatisation.</p>
-              <ul class="puces-mini"><li>Swift / SwiftUI</li><li>Rust</li><li>Python</li><li>AppImage</li></ul>
+              <h3>Analyse métier</h3>
+              <p>Recueillir les besoins, les formaliser, faire le lien entre les équipes métier et la technique, analyser la concurrence et les retours clients.</p>
+              <ul class="puces-mini"><li>Recueil des besoins</li><li>Spécifications</li><li>Veille concurrentielle</li></ul>
             </div>
             <div class="service" style="--c1:#f43f5e;--c2:#f97316">
               <span class="service-icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+                <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
               </span>
-              <h3>Web et serveurs</h3>
-              <p>Sites et applications web, serveurs, bases de données et outils d'administration, de l'interface jusqu'au déploiement sous Linux.</p>
-              <ul class="puces-mini"><li>HTML / CSS / JS</li><li>Flask</li><li>C++</li><li>MySQL</li></ul>
+              <h3>Product owner et projet</h3>
+              <p>User stories, backlog priorisé, roadmap, suivi des développements et recette des nouvelles fonctionnalités, en Scrum ou en Kanban.</p>
+              <ul class="puces-mini"><li>Scrum · SAFe</li><li>Jira</li><li>Confluence</li><li>Figma</li></ul>
+            </div>
+            <div class="service" style="--c1:#22c55e;--c2:#14b8a6">
+              <span class="service-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>
+              </span>
+              <h3>Développement</h3>
+              <p>Applications Android, macOS, Linux, Windows et web, pensées pour la vie privée. Un vrai atout pour échanger avec les développeurs sur le fond.</p>
+              <ul class="puces-mini"><li>Kotlin</li><li>Swift</li><li>Rust</li><li>JavaScript</li></ul>
             </div>
           </div>
         </div>
@@ -266,7 +275,7 @@
     <div class="conteneur pied-interne">
       <div>
         <a class="logo" href="#/"><span class="logo-marque" aria-hidden="true">&lt;/&gt;</span><span>VGioM</span></a>
-        <p>Applications Android, macOS, Linux, Windows et web.</p>
+        <p>Data, analyse métier, gestion de produit et développement.</p>
       </div>
       <nav>
         <a href="#/projets">Mes projets</a>
@@ -287,7 +296,7 @@
     <button class="visionneuse-nav suiv" type="button" aria-label="Image suivante">›</button>
   </dialog>
 
-  <script src="projets.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="projets.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

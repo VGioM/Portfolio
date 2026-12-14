@@ -224,7 +224,7 @@ p { text-wrap: pretty; }
 .entete-page a { color: #c7d2fe; }
 
 /* ===================== Cartes de services ===================== */
-.grille-services { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.3rem; }
+.grille-services { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.3rem; }
 .service {
   position: relative; display: flex; flex-direction: column; padding: 2rem 1.8rem; border-radius: var(--rayon);
   background: var(--surface); border: 1px solid var(--bord); box-shadow: var(--ombre);
