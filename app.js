@@ -316,7 +316,7 @@
       const amp = 10 + 6 * Math.sin(i * 1.7);
       const grad = ctx.createLinearGradient(0, 0, l, 0);
       grad.addColorStop(0, `hsl(${teinte - 40} 90% 70% / 0)`);
-      grad.addColorStop(.5, `hsl(${teinte + i * 4} 90% 72% / ${.17 + .08 * Math.sin(t * .8 + i)})`);
+      grad.addColorStop(.5, `hsl(${teinte + i * 4} 90% 72% / ${.26 + .1 * Math.sin(t * .8 + i)})`);
       grad.addColorStop(1, `hsl(${teinte + 40} 90% 70% / 0)`);
       ctx.strokeStyle = grad; ctx.lineWidth = 1.4;
       ctx.beginPath();
@@ -325,7 +325,7 @@
         // bosse de vague autour du curseur
         const dx = x - souris.cx, dy = base - souris.cy;
         const d2 = dx * dx + dy * dy * 2.2;
-        y += souris.force * 46 * Math.exp(-d2 / 26000) * Math.sin(dx * .03 - t * 4);
+        y += souris.force * 60 * Math.exp(-d2 / 26000) * Math.sin(dx * .03 - t * 4);
         x === -pas ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
       ctx.stroke();
@@ -335,12 +335,12 @@
 
   function boucle() {
     if (!enCours) return;
-    t += 1 / 60;
+    t += calme.matches ? 1 / 240 : 1 / 60;
     dessiner();
     requestAnimationFrame(boucle);
   }
   function relancer() {
-    const doitTourner = visible && !document.hidden && !calme.matches;
+    const doitTourner = visible && !document.hidden;
     if (doitTourner && !enCours) { enCours = true; requestAnimationFrame(boucle); }
     else if (!doitTourner) { enCours = false; dessiner(); }
   }
