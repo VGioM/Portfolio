@@ -351,6 +351,7 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
   const NB = petite ? 10 : 14;            // nombre de lignes de vague
   let l = 0, h = 0, t = 0, enCours = false, visible = true, derMvt = -1e9;
   const souris = { x: -1e4, y: -1e4, cx: -1e4, cy: -1e4, force: 0, cible: 0 };
+  const ondes = [];                       // un clic ou un toucher lance une onde qui s'éloigne
 
   function taille() {
     const r = toile.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
@@ -375,12 +376,16 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
     souris.force += (souris.cible - souris.force) * .05;
     const teinte = 250 + (souris.cx > 0 ? (souris.cx / l) * 80 : 0);   // indigo → rose selon x
     const pas = Math.max(12, l / 90);
+    for (const o of ondes) o.t += calme.matches ? 1 / 240 : 1 / 60;
+    while (ondes.length && ondes[0].t > 2.2) ondes.shift();
+    const vit = Math.max(l, h) * .36;   // vitesse de l'onde : plus lente sur petit écran
+    const eclat = ondes.reduce((m, o) => Math.max(m, .18 * (1 - o.t / 2.2)), 0);
     for (let i = 0; i < NB; i++) {
       const base = h * (0.18 + 0.7 * i / (NB - 1));
       const amp = 10 + 6 * Math.sin(i * 1.7);
       const grad = ctx.createLinearGradient(0, 0, l, 0);
       grad.addColorStop(0, `hsl(${teinte - 40} 90% 70% / 0)`);
-      grad.addColorStop(.5, `hsl(${teinte + i * 4} 90% 72% / ${.26 + .1 * Math.sin(t * .8 + i)})`);
+      grad.addColorStop(.5, `hsl(${teinte + i * 4} 90% 72% / ${.26 + .1 * Math.sin(t * .8 + i) + eclat})`);
       grad.addColorStop(1, `hsl(${teinte + 40} 90% 70% / 0)`);
       ctx.strokeStyle = grad; ctx.lineWidth = 1.4;
       ctx.beginPath();
@@ -390,9 +395,19 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
         const dx = x - souris.cx, dy = base - souris.cy;
         const d2 = dx * dx + dy * dy * 2.2;
         if (d2 < 160000) y += souris.force * 60 * Math.exp(-d2 / 26000) * Math.sin(dx * .03 - t * 4);
+        for (const o of ondes) {
+          const ox = x - o.x, oy = base - o.y, e = Math.sqrt(ox * ox + oy * oy) - o.t * vit;
+          if (e > -90 && e < 90) { const k = 1 - o.t / 2.2; y += k * k * 34 * Math.exp(-e * e / 1800) * Math.sin(e * .07) * (oy < 0 ? -1 : 1); }
+        }
         x === -pas ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
       ctx.stroke();
+    }
+    // anneau lumineux qui accompagne chaque onde
+    for (const o of ondes) {
+      const k = 1 - o.t / 2.2;
+      ctx.lineWidth = 2 + 6 * k; ctx.strokeStyle = `hsl(${teinte + 20} 95% 75% / ${.32 * k * k})`;
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.t * vit, 0, Math.PI * 2); ctx.stroke();
     }
     zone.style.setProperty("--teinte-souris", `${(teinte - 250) * .8}deg`);
   }
@@ -417,6 +432,11 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
     zone.style.setProperty("--my", `${souris.y}px`);
     zone.classList.add("survol");
   });
+  zone.addEventListener("pointerdown", e => {
+    const r = zone.getBoundingClientRect();
+    ondes.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: 0 });
+    if (ondes.length > 4) ondes.shift();
+  }, { passive: true });
   zone.addEventListener("pointerleave", () => { souris.cible = 0; derMvt = -1e9; zone.classList.remove("survol"); });
 
   new ResizeObserver(() => { taille(); relancer(); if (!enCours) dessiner(); }).observe(toile);
