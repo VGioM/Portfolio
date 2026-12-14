@@ -593,3 +593,9 @@ details.fiche-fonctions > .fonctions { padding: 0 1.4rem 1.4rem; }
 .etapes span { color: var(--doux); font-size: .95rem; }
 .galerie.portrait.une { grid-template-columns: minmax(0, 320px); }
 .galerie.une:not(.portrait) { grid-template-columns: minmax(0, 900px); }
+
+.projet-pied { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.projet-lien { font-size: .88rem; font-weight: 700; color: var(--indigo); white-space: nowrap; }
+.projet-lien::after { content: " →"; display: inline-block; transition: transform .2s; }
+.projet:hover .projet-lien::after { transform: translateX(4px); }
+.intro-projets { margin: .3rem 0 0; color: var(--doux); }

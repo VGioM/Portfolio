@@ -101,7 +101,7 @@
           p.etoiles > 0 && el("span", { class: "etoiles" }, "★ " + p.etoiles)),
         info(p).theme && el("p", { class: "projet-theme" }, THEMES[info(p).theme]),
         repliable(info(p).accroche || p.description),
-        pastilles(p)),
+        el("div", { class: "projet-pied" }, pastilles(p), el("span", { class: "projet-lien" }, "Voir le projet"))),
     );
   }
 

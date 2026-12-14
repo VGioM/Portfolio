@@ -322,7 +322,7 @@ window.PROJETS = [
     ],
     "release": true,
     "portrait": false,
-    "vitrine": true
+    "vitrine": false
   },
   {
     "nom": "SansGoogle",
@@ -1200,7 +1200,7 @@ window.PROJETS = [
     ],
     "release": false,
     "portrait": false,
-    "vitrine": true
+    "vitrine": false
   },
   {
     "nom": "windows-sync-horloge",
