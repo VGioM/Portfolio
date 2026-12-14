@@ -30,9 +30,17 @@ window.PRESENTATION = {
     titre: "Moni-vie", theme: "sante",
     accroche: "Toutes ses données de santé au même endroit, expliquées simplement, avec un rapport prêt à montrer au médecin.",
     besoin: "Les mesures de santé (montre, balance, tensiomètre, sommeil) sont éparpillées entre plusieurs applis, souvent liées à Google, et difficiles à présenter à un médecin.",
-    solution: "Moni-vie réunit plus de 60 mesures (sommeil, cœur, tension, poids, activité…), calcule chaque jour trois scores sur 100 expliqués, montre les tendances sur la semaine, le mois ou l'année, et produit un rapport PDF pour le médecin. Elle enregistre aussi les sorties sportives au GPS, sans compte.",
+    solution: "Moni-vie réunit plus de 60 mesures (sommeil, cœur, tension, poids, activité…), calcule chaque jour trois scores sur 100 expliqués, montre les tendances sur la semaine, le mois ou l'année, et produit un rapport PDF pour le médecin. Le sport au GPS a désormais sa propre appli, Moni-sport.",
     realise: "J'ai relié plusieurs sources de données (Health Connect, Withings, Apple Santé), défini les indicateurs et leurs seuils à partir de références médicales publiques, et conçu des graphiques et des comparaisons lisibles par tous.",
     competences: ["Analyse de données", "Indicateurs et tableaux de bord", "Rapports PDF", "Android"],
+  },
+  "Moni-sport": {
+    titre: "Moni-sport", theme: "sante",
+    accroche: "Enregistrer ses sorties sportives au GPS et trouver des itinéraires autour de soi, sans compte et sans Google.",
+    besoin: "Les applis de sport populaires demandent un compte, envoient vos trajets sur leurs serveurs et rendent souvent vos sorties publiques. Et une appli de santé n'a pas besoin de savoir où vous êtes.",
+    solution: "Moni-sport enregistre course, vélo, rando ou ski au GPS, avec la carte, le dénivelé, les records et les capteurs cardio. Elle montre les sentiers balisés et les lieux de sport autour de vous, suit un parcours importé et propose même trois boucles depuis là où vous êtes. Les traces restent sur le téléphone.",
+    realise: "J'ai séparé le sport de Moni-vie pour que l'appli de santé n'ait jamais accès à la position, repris automatiquement les anciennes sorties des utilisateurs, et assemblé des données ouvertes (cartes et sentiers OpenStreetMap, altitude) avec les capteurs Bluetooth et les montres.",
+    competences: ["Conception produit", "Données géographiques", "Migration de données", "Android"],
   },
   Medifiche: {
     titre: "Médifiche", theme: "sante",

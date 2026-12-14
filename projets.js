@@ -1,6 +1,56 @@
 // Généré par maj-projets.py — ne pas modifier à la main.
 window.PROJETS = [
   {
+    "nom": "Moni-sport",
+    "description": "Le sport au GPS pour Android, sans Google et sans compte : l'appli sport de Moni-vie",
+    "langage": "",
+    "plateformes": [
+      "Android"
+    ],
+    "url": "https://github.com/TmzVQS/Moni-sport",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Moni-sport/1.webp",
+      "images/projets/Moni-sport/2.webp",
+      "images/projets/Moni-sport/3.webp",
+      "images/projets/Moni-sport/4.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "Enregistrer une activité au GPS",
+        "texte": "carte en direct, chrono, distance, allure ou vitesse, dénivelé, pause automatique, écran éteint. Ensuite : carte, profil d'altitude, chaque kilomètre, meilleurs efforts et records."
+      },
+      {
+        "titre": "Capteurs Bluetooth",
+        "texte": "cardio, cadence et vitesse vélo, puissance, foulée (Polar, Garmin, Wahoo, Decathlon…). Zones cardio de chaque sortie."
+      },
+      {
+        "titre": "Explorer",
+        "texte": "itinéraires balisés (GR, PR, VTT, véloroutes) et lieux de sport (salles, street workout, skateparks, piscines, escalade…) d'OpenStreetMap."
+      },
+      {
+        "titre": "Parcours",
+        "texte": "importez les fichiers GPX, KML, KMZ, TCX, FIT ou GeoJSON de Visorando, AllTrails, Komoot, Wikiloc, Strava, Garmin…, suivez-les pendant la sortie, ou laissez Moni-sport proposer trois boucles depuis là où vous êtes."
+      },
+      {
+        "titre": "Cartes hors ligne",
+        "texte": "pour les zones sans réseau."
+      },
+      {
+        "titre": "Séances",
+        "texte": "celles de votre montre (par Health Connect) et de l'Apple Watch (par l'appli iPhone, tracé GPS compris), avec les calories mesurées ou estimées."
+      },
+      {
+        "titre": "Classement",
+        "texte": "facultatif (Podium) : des totaux par jour sous un pseudo, jamais de tracé."
+      }
+    ],
+    "release": false,
+    "portrait": true,
+    "vitrine": false
+  },
+  {
     "nom": "NASBox",
     "description": "Fait d'un Mac un NAS multimédia et le gère depuis un autre Mac",
     "langage": "Swift",
@@ -569,7 +619,7 @@ window.PROJETS = [
     ],
     "release": true,
     "portrait": false,
-    "vitrine": true
+    "vitrine": false
   },
   {
     "nom": "Recomps",
