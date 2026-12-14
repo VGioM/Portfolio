@@ -120,20 +120,23 @@
   function rangeeFiltres(libelle, valeurs, actif, nom, compte, couleur, choisir) {
     return el("div", { class: "filtres-rangee", role: "group", "aria-label": libelle },
       el("span", { class: "filtres-libelle" }, libelle),
-      valeurs.map(v => el("button", {
+      el("div", { class: "filtres-choix" }, valeurs.map(v => el("button", {
         type: "button", "aria-pressed": String(v === actif), style: couleur(v),
         onclick: () => { choisir(v); listeProjets(); },
-      }, nom(v), el("span", { class: "compte" }, String(compte(v))))));
+      }, nom(v), el("span", { class: "compte" }, String(compte(v)))))));
   }
   function listeProjets() {
     const themes = ["Tous", ...Object.keys(THEMES).filter(t => PROJETS.some(p => info(p).theme === t))];
     const plateformes = ["Toutes", ...Object.keys(COULEURS_PLATEFORME).filter(pl => PROJETS.some(p => p.plateformes.includes(pl)))];
+    // garder la position des lignes de filtres qui défilent (téléphone) quand on change de choix
+    const decalages = [...document.querySelectorAll("#filtres .filtres-choix")].map(r => r.scrollLeft);
     $("#filtres").replaceChildren(
       rangeeFiltres("Thème", themes, filtreTheme, t => THEMES[t] || "Tous",
         t => PROJETS.filter(p => garde(p, t)).length, () => null, t => { filtreTheme = t; }),
       rangeeFiltres("Plateforme", plateformes, filtrePlateforme, pl => pl,
         pl => PROJETS.filter(p => garde(p, filtreTheme, pl)).length,
         pl => (pl !== "Toutes" ? `--c:${COULEURS_PLATEFORME[pl]}` : null), pl => { filtrePlateforme = pl; }));
+    document.querySelectorAll("#filtres .filtres-choix").forEach((r, i) => { r.scrollLeft = decalages[i] || 0; });
     const liste = PROJETS.filter(p => garde(p));
     $("#liste-projets").replaceChildren(...(liste.length ? liste.map(carteProjet)
       : [el("p", { class: "liste-vide" }, "Aucun projet pour ce choix. ",
@@ -284,6 +287,10 @@
 
   // ---------- Routeur ----------
   const vues = [...document.querySelectorAll(".vue")];
+  // Retour à une page déjà vue (liste des projets après une fiche) : on retrouve l'endroit où on était
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const positions = {};
+  let adresseCourante = location.hash || "#/";
   function router() {
     const h = location.hash;
     if (h && !h.startsWith("#/")) return; // ancre interne (ex. lien d'évitement) : pas un changement de page
@@ -301,7 +308,10 @@
       a.toggleAttribute("aria-current", a.dataset.lien === actif && actif !== "accueil");
     }
     fermerMenu();
-    window.scrollTo({ top: 0, behavior: "instant" });
+    positions[adresseCourante] = window.scrollY;
+    adresseCourante = location.hash || "#/";
+    const y = cle === "projet" ? 0 : (positions[adresseCourante] || 0);
+    window.scrollTo({ top: y, behavior: "instant" });
   }
 
   // ---------- Menu mobile ----------

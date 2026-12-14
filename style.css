@@ -478,7 +478,7 @@ p { text-wrap: pretty; }
 .mots-tournants > span.sortant { transform: translateY(-.3em); }
 
 /* 5. Transitions entre les pages */
-@supports (view-transition-name: a) { .vue { animation: none; } }
+html.vt .vue { animation: none; }
 ::view-transition-old(root) { animation: .25s ease both page-sort; }
 ::view-transition-new(root) { animation: .4s cubic-bezier(.2, .7, .2, 1) both page-entre; }
 ::view-transition-group(capture) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
@@ -546,6 +546,8 @@ p { text-wrap: pretty; }
 .filtres-rangee { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .filtres-libelle { min-width: 6.5rem; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); }
 .filtres-rangee button { --c: var(--indigo); }
+.filtres-choix { display: contents; }
+.filtres, .filtres-rangee { min-width: 0; max-width: 100%; }
 .liste-vide { grid-column: 1 / -1; text-align: center; color: var(--doux); padding: 2rem 0; }
 .lien-bouton { border: 0; background: none; color: var(--indigo); font: inherit; font-weight: 650; cursor: pointer; text-decoration: underline; }
 
@@ -599,3 +601,14 @@ details.fiche-fonctions > .fonctions { padding: 0 1.4rem 1.4rem; }
 .projet-lien::after { content: " →"; display: inline-block; transition: transform .2s; }
 .projet:hover .projet-lien::after { transform: translateX(4px); }
 .intro-projets { margin: .3rem 0 0; color: var(--doux); }
+
+/* Filtres sur téléphone : le libellé au-dessus, les choix sur une ligne qui défile */
+@media (max-width: 700px) {
+  .filtres { gap: 1rem; }
+  .filtres-rangee { display: block; }
+  .filtres-libelle { display: block; margin-bottom: .45rem; }
+  .filtres-choix { display: flex; gap: .45rem; overflow-x: auto; scrollbar-width: none; margin: 0 -1.25rem; padding: .15rem 1.25rem .5rem;
+    scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 2rem), transparent); }
+  .filtres-choix::-webkit-scrollbar { display: none; }
+  .filtres-choix button { flex: none; scroll-snap-align: start; white-space: nowrap; }
+}

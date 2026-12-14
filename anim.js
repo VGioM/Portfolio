@@ -88,8 +88,11 @@
   const visible = s => $(`.vue:not([hidden]) ${s}`);
   const imageCarte = a => a && a.querySelector(".couverture img");
   const imageFiche = () => visible(".galerie-image img");
+  const grandEcran = matchMedia("(min-width: 900px) and (hover: hover)");
+  if (grandEcran.matches && document.startViewTransition) document.documentElement.classList.add("vt");
   window.transitionPage = rafraichir => {
-    if (calme || !document.startViewTransition) { rafraichir(); return; }
+    // Sur téléphone, un simple fondu : le passage d'une image à l'autre pendant le changement de défilement saccadait
+    if (calme || !document.startViewTransition || !grandEcran.matches) { rafraichir(); return; }
     const nommes = [];
     const nommer = img => { if (img) { img.style.viewTransitionName = "capture"; nommes.push(img); } };
     const ficheQuittee = $('.vue[data-vue="projet"]:not([hidden])') ? derniereFiche : null;
