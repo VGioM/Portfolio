@@ -448,3 +448,46 @@ p { text-wrap: pretty; }
 }
 .lire-suite:hover { text-decoration: underline; }
 .lire-suite:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+
+/* ===================== Animations (anim.js) ===================== */
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 1. Apparition au défilement */
+.anim .a-reveler { opacity: 0; }
+.anim .a-reveler.vu { opacity: 1; animation: monter .7s cubic-bezier(.2, .7, .2, 1) calc(var(--rang, 0) * 80ms) backwards; }
+@keyframes monter { from { opacity: 0; transform: translateY(26px) scale(.98); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* 3. Cartes qui s'inclinent sous la souris, avec un reflet */
+.projet { position: relative; }
+.projet::after, .service::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(22rem circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .22), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+.projet.incline::after, .service.incline::after { opacity: 1; }
+.projet.incline, .service.incline {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+  transition: transform .12s linear, box-shadow .2s; box-shadow: var(--ombre-forte);
+}
+
+/* 4. Mots qui changent dans le titre */
+.mots-tournants { display: grid; justify-items: start; font-size: min(1em, 7.4vw); }
+.mots-tournants > span { white-space: nowrap; }
+.mots-tournants > span { grid-area: 1 / 1; opacity: 0; transform: translateY(.3em); filter: blur(6px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1), filter .6s; }
+.mots-tournants > span.actif { opacity: 1; transform: none; filter: none; }
+.mots-tournants > span.sortant { transform: translateY(-.3em); }
+
+/* 5. Transitions entre les pages */
+@supports (view-transition-name: a) { .vue { animation: none; } }
+::view-transition-old(root) { animation: .25s ease both page-sort; }
+::view-transition-new(root) { animation: .4s cubic-bezier(.2, .7, .2, 1) both page-entre; }
+::view-transition-group(capture) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@keyframes page-sort { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes page-entre { from { opacity: 0; transform: translateY(12px); } }
+
+/* 6. Captures du hero qui défilent */
+.navigateur-capture, .telephone img { transition: opacity .45s ease, transform .45s ease; }
+.navigateur-capture.en-fondu, .telephone img.en-fondu { opacity: 0; transform: scale(1.02); }
+
+/* 7. Boutons magnétiques */
+.hero .actions .bouton, .bandeau-phare .bouton { translate: var(--ax, 0) var(--ay, 0); transition: translate .25s cubic-bezier(.2, .7, .2, 1), transform .15s, box-shadow .15s, background-position .3s; }

@@ -281,7 +281,7 @@
   apercu();
   listeProjets();
   $("#annee").textContent = new Date().getFullYear();
-  window.addEventListener("hashchange", router);
+  window.addEventListener("hashchange", () => (window.transitionPage ? window.transitionPage(router) : router()));
   router();
 })();
 

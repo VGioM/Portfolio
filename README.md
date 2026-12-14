@@ -7,7 +7,7 @@ Site statique d'une seule page (HTML, CSS, JavaScript, sans compilation) : toute
 `#/projet-phare`, `#/mentions-legales`), sans rechargement. Prévu pour GitHub Pages (`.nojekyll`).
 
 ## Fichiers
-- `index.html` : toutes les pages · `app.js` : navigation, projets, visionneuse · `style.css` : apparence.
+- `index.html` : toutes les pages · `app.js` : navigation, projets, visionneuse, fond animé · `anim.js` : animations (apparition, chiffres, cartes, mots, transitions, captures, boutons) · `style.css` : apparence.
 - `projets.js` et `images/projets/` : générés par `python3 maj-projets.py` (dépôts publics de GitHub, captures
   tirées des README et de `docs/`, points forts tirés de la section « Fonctions » du README).
   Le bouton « Télécharger » de chaque fiche lit les releases GitHub en direct : il propose toujours le fichier le plus
