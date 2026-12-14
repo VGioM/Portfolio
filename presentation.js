@@ -7,6 +7,7 @@
 //   solution    : ce que fait l'appli, sans jargon
 //   realise     : ce que j'ai fait concrètement
 //   competences : ce que le projet montre
+//   fonctions   : (facultatif) liste écrite à la main quand le README n'en a pas
 window.THEMES = {
   sante: "Santé",
   quotidien: "Au quotidien",
@@ -139,11 +140,18 @@ window.PRESENTATION = {
   },
   Biblifilm: {
     titre: "Biblifilm", theme: "medias",
-    accroche: "Sa collection de films et séries, présentée comme sur une plateforme de streaming.",
+    accroche: "Sa collection de films et séries, présentée comme sur une plateforme de streaming, même sur un NAS.",
     besoin: "Une collection de fichiers vidéo est difficile à parcourir quand ce ne sont que des noms de fichiers.",
     solution: "Biblifilm reconnaît chaque film ou série, récupère titre, résumé et affiche, et lance la lecture. Elle fonctionne sur Mac, Windows et Linux.",
-    realise: "J'ai mis en place la reconnaissance des fichiers et l'enrichissement automatique des fiches à partir d'une base en ligne.",
+    realise: "J'ai mis en place la reconnaissance des fichiers, l'enrichissement automatique des fiches à partir d'une base en ligne et le regroupement des sagas, puis porté l'application sur Windows et Linux.",
     competences: ["Enrichissement de données", "Multiplateforme"],
+    fonctions: [
+      { titre: "Bibliothèque automatique", texte: "Choisir un ou plusieurs dossiers (sur le Mac, un disque externe ou un NAS) : chaque film ou épisode est reconnu, avec son titre complet, son résumé et son affiche." },
+      { titre: "Sagas", texte: "Les films d'une même saga sont réunis dans une seule vignette, dans l'ordre de sortie, comme les saisons d'une série." },
+      { titre: "NAS et autres ordinateurs", texte: "Connexion aux partages du réseau, reconnexion automatique au lancement, et bandeau « Réessayer » si un disque ou un NAS est éteint." },
+      { titre: "Lecture en Wi-Fi", texte: "Avec un serveur Jellyfin, le film est envoyé à un débit adapté au Wi-Fi, en gardant le choix des pistes audio et des sous-titres." },
+      { titre: "Mac, Windows et Linux", texte: "Trois applications avec la même bibliothèque, les mêmes réglages et une mise à jour intégrée." },
+    ],
   },
   Biblijeu: {
     titre: "Biblijeu", theme: "jeux",
@@ -232,6 +240,13 @@ window.PRESENTATION = {
     solution: "On crée des règles (tous les soirs, en semaine…) et le Mac s'endort, s'éteint ou se réveille quand il faut.",
     realise: "J'ai rendu accessible une commande système réservée aux initiés.",
     competences: ["Automatisation", "macOS"],
+    fonctions: [
+      { titre: "Des règles simples", texte: "Mettre en veille, éteindre, ou réveiller et allumer, à une heure et des jours choisis, avec autant de règles que voulu." },
+      { titre: "Rattraper la nuit", texte: "Si le Mac se rallume en pleine nuit, il est remis en veille ou éteint dix minutes plus tard, avec une notification pour annuler." },
+      { titre: "Ce soir seulement", texte: "Sauter ou reporter la prochaine fois d'une règle sans la modifier, ou ajouter un réveil ponctuel." },
+      { titre: "Vérifiable", texte: "La liste des événements réellement programmés dans macOS, et un bouton pour tout désactiver." },
+      { titre: "Mises à jour intégrées", texte: "L'app propose elle-même ses nouvelles versions." },
+    ],
   },
   ClairObscur: {
     titre: "ClairObscur", theme: "ordinateur",
@@ -240,6 +255,12 @@ window.PRESENTATION = {
     solution: "On choisit deux heures, et le Mac change d'apparence tout seul, même s'il était en veille à ce moment-là.",
     realise: "Un petit outil précis, qui fait une seule chose et la fait bien.",
     competences: ["Automatisation", "macOS"],
+    fonctions: [
+      { titre: "Deux heures au choix", texte: "Une heure pour le mode clair, une heure pour le mode sombre, au lieu du lever et du coucher du soleil." },
+      { titre: "Même si le Mac dormait", texte: "Au réveil ou à l'ouverture de session, le bon mode est appliqué tout de suite." },
+      { titre: "Respecte les changements manuels", texte: "Un changement fait à la main est gardé jusqu'à la bascule suivante." },
+      { titre: "Sans fenêtre ouverte", texte: "Une fois activé, tout fonctionne en arrière-plan ; désactiver l'interrupteur retire tout." },
+    ],
   },
   MacWiFiSigner: {
     titre: "Mac Wi-Fi Signer", theme: "ordinateur",

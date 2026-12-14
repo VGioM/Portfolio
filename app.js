@@ -151,7 +151,7 @@
     }
     const [c1, c2] = degrade(p.nom);
     const galerie = p.images.length
-      ? el("div", { class: "galerie" + (p.portrait ? " portrait" : "") },
+      ? el("div", { class: "galerie" + (p.portrait ? " portrait" : "") + (p.images.length === 1 ? " une" : "") },
           p.images.map((src, i) => el("button", {
             type: "button", class: "galerie-image", "aria-label": `Agrandir la capture ${i + 1}`,
             onclick: () => ouvrirVisionneuse(p.images, i),
@@ -173,12 +173,13 @@
       el("ul", { class: "puces-tech" }, I.competences.map(c => el("li", {}, c)))) : null;
 
     const telecharger = p.release ? el("div", { class: "telecharger" }) : null;
-    const listeFonctions = () => el("ul", { class: "fonctions" }, p.fonctions.map(f => el("li", {}, f.titre && el("strong", {}, f.titre), repliable(f.texte))));
+    const listeF = (p.fonctions || []).length ? p.fonctions : (I.fonctions || []);
+    const listeFonctions = () => el("ul", { class: "fonctions" }, listeF.map(f => el("li", {}, f.titre && el("strong", {}, f.titre), repliable(f.texte))));
     // Sans présentation écrite, les fonctions du README restent visibles ; sinon on les replie.
-    const fonctions = (p.fonctions || []).length
+    const fonctions = listeF.length
       ? (I.besoin
         ? el("details", { class: "fiche-fonctions", ontoggle: e => e.target.open && verifierRepliables(e.target) },
-            el("summary", {}, `Toutes les fonctions en détail (${p.fonctions.length})`), listeFonctions())
+            el("summary", {}, `Toutes les fonctions en détail (${listeF.length})`), listeFonctions())
         : el("div", { class: "fiche-fonctions" }, el("h2", {}, "Ce que ça fait"), listeFonctions()))
       : null;
     const technique = el("div", { class: "fiche-technique" },
@@ -189,7 +190,7 @@
         el("dt", {}, "Code source"), el("dd", {}, el("a", { href: p.url, rel: "noopener" }, "Ouvert, consultable sur GitHub")),
         el("dt", {}, "Description d'origine"), el("dd", {}, p.description)));
 
-    fiche.replaceChildren(
+    fiche.replaceChildren(...[
       el("a", { class: "retour", href: "#/projets" }, "← Tous mes projets"),
       el("div", { class: "fiche-entete" },
         el("div", { class: "fiche-icone", style: `--c1:${c1};--c2:${c2}` },
@@ -208,7 +209,7 @@
       autres.length && el("div", { class: "fiche-autres" },
         el("h2", {}, "Dans le même esprit"),
         el("div", { class: "grille-projets" }, autres.map(carteProjet))),
-    );
+    ].filter(Boolean));
     if (telecharger) blocTelechargement(p, telecharger);
     verifierRepliables(fiche);
     return titre(p);

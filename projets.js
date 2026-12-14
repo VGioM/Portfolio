@@ -831,7 +831,10 @@ window.PROJETS = [
     "url": "https://github.com/TmzVQS/TestEcran",
     "etoiles": 0,
     "images": [
-      "images/projets/TestEcran/1.webp"
+      "images/projets/TestEcran/1.webp",
+      "images/projets/TestEcran/2.webp",
+      "images/projets/TestEcran/3.webp",
+      "images/projets/TestEcran/4.webp"
     ],
     "icone": null,
     "fonctions": [
@@ -846,7 +849,7 @@ window.PROJETS = [
     ],
     "release": false,
     "portrait": false,
-    "vitrine": true
+    "vitrine": false
   },
   {
     "nom": "MeloDyx",
@@ -1228,7 +1231,7 @@ window.PROJETS = [
     ],
     "release": false,
     "portrait": false,
-    "vitrine": true
+    "vitrine": false
   },
   {
     "nom": "AtelierNX",
