@@ -135,7 +135,7 @@ p { text-wrap: pretty; }
     linear-gradient(180deg, #0f0c29, #1e1b4b);
 }
 /* Fond animé : couleurs qui dérivent, lueur et vagues qui suivent la souris (app.js) */
-.hero { --mx: 50%; --my: 40%; --teinte-souris: 0deg; }
+.hero, .entete-page { --mx: 50%; --my: 40%; --teinte-souris: 0deg; }
 .hero-fond { animation: hero-teinte 14s ease-in-out infinite alternate; background-size: 140% 140%; }
 @keyframes hero-teinte {
   0%   { background-position: 0% 0%;   filter: hue-rotate(0deg); }
@@ -147,7 +147,7 @@ p { text-wrap: pretty; }
   background: radial-gradient(28rem 22rem at var(--mx) var(--my), rgb(168 85 247 / .55), rgb(236 72 153 / .2) 45%, transparent 70%);
   filter: hue-rotate(var(--teinte-souris)); transition: opacity .6s ease; opacity: 0;
 }
-.hero.survol .hero-lueur { opacity: 1; }
+.hero.survol .hero-lueur, .entete-page.survol .hero-lueur { opacity: 1; }
 .hero-vagues { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .hero-fond { animation-duration: 40s; } }
 .hero-fond::after {
@@ -213,13 +213,6 @@ p { text-wrap: pretty; }
 .titre-ligne h2 { margin: 0; }
 
 .entete-page { position: relative; overflow: hidden; color: #fff; isolation: isolate; padding: clamp(3rem, 7vw, 5rem) 0; background: var(--nuit); }
-.entete-page::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    radial-gradient(32rem 22rem at 90% 0%, rgb(236 72 153 / .4), transparent 60%),
-    radial-gradient(36rem 26rem at 0% 100%, rgb(99 102 241 / .55), transparent 60%),
-    linear-gradient(180deg, #0f0c29, #1e1b4b);
-}
 .entete-page h1 { color: #fff; max-width: 22ch; }
 .entete-page a { color: #c7d2fe; }
 
@@ -506,7 +499,6 @@ html.vt .vue { animation: none; }
 #competences { scroll-margin-top: 70px; }
 
 /* Projet loisir : en-tête qui respire, schéma avec données qui circulent */
-.entete-page::before { animation: hero-teinte 18s ease-in-out infinite alternate; background-size: 140% 140%; }
 .schema-liens i { position: relative; overflow: visible; animation: flux 1s linear infinite; background-size: 14px 2px; }
 .schema-liens i::after {
   content: ""; position: absolute; top: 50%; left: 0; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
@@ -531,7 +523,7 @@ html.vt .vue { animation: none; }
 @keyframes flux-v { to { background-position: 0 14px; } }
 @keyframes paquet-v { 0% { top: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .telephone, .entete-page::before, .schema-liens i, .schema-liens i::after, .schema-boite.grande { animation: none; }
+  .telephone, .schema-liens i, .schema-liens i::after, .schema-boite.grande { animation: none; }
 }
 
 

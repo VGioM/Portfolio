@@ -340,15 +340,16 @@
   router();
 })();
 
-// ---------- Accueil : fond animé (vagues et lueur qui suivent la souris) ----------
-(() => {
-  const hero = document.querySelector(".hero");
-  const toile = hero && hero.querySelector(".hero-vagues");
+// ---------- Fond animé de l'accueil et des en-têtes (Mes projets, Projet loisir) ----------
+// Vagues et lueur qui suivent la souris ; sans souris (téléphone), la bosse des vagues se promène toute seule.
+document.querySelectorAll(".hero, .entete-page").forEach(zone => {
+  const toile = zone.querySelector(".hero-vagues");
   if (!toile) return;
   const ctx = toile.getContext("2d");
   const calme = matchMedia("(prefers-reduced-motion: reduce)");
-  const NB = 14;                          // nombre de lignes de vague
-  let l = 0, h = 0, t = 0, enCours = false, visible = true;
+  const petite = zone.classList.contains("entete-page");
+  const NB = petite ? 10 : 14;            // nombre de lignes de vague
+  let l = 0, h = 0, t = 0, enCours = false, visible = true, derMvt = -1e9;
   const souris = { x: -1e4, y: -1e4, cx: -1e4, cy: -1e4, force: 0, cible: 0 };
 
   function taille() {
@@ -359,8 +360,15 @@
   }
 
   function dessiner() {
-    if (!l || !h) return; // accueil masqué : rien à dessiner
+    if (!l || !h) return; // page masquée : rien à dessiner
     ctx.clearRect(0, 0, l, h);
+    // sans souris depuis 3 s : la bosse se promène doucement
+    if (performance.now() - derMvt > 3000) {
+      souris.x = l * (.5 + .36 * Math.sin(t * .21) + .08 * Math.sin(t * .67));
+      souris.y = h * (.5 + .3 * Math.sin(t * .29 + 1));
+      souris.cible = .6;
+      if (souris.cx < -1e3) { souris.cx = souris.x; souris.cy = souris.y; }
+    }
     // la position suivie rattrape la souris en douceur
     souris.cx += (souris.x - souris.cx) * .08;
     souris.cy += (souris.y - souris.cy) * .08;
@@ -381,12 +389,12 @@
         // bosse de vague autour du curseur
         const dx = x - souris.cx, dy = base - souris.cy;
         const d2 = dx * dx + dy * dy * 2.2;
-        y += souris.force * 60 * Math.exp(-d2 / 26000) * Math.sin(dx * .03 - t * 4);
+        if (d2 < 160000) y += souris.force * 60 * Math.exp(-d2 / 26000) * Math.sin(dx * .03 - t * 4);
         x === -pas ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
       ctx.stroke();
     }
-    hero.style.setProperty("--teinte-souris", `${(teinte - 250) * .8}deg`);
+    zone.style.setProperty("--teinte-souris", `${(teinte - 250) * .8}deg`);
   }
 
   function boucle() {
@@ -396,25 +404,25 @@
     requestAnimationFrame(boucle);
   }
   function relancer() {
-    const doitTourner = visible && !document.hidden;
+    const doitTourner = visible && !document.hidden && l > 0;
     if (doitTourner && !enCours) { enCours = true; requestAnimationFrame(boucle); }
     else if (!doitTourner) { enCours = false; dessiner(); }
   }
 
-  hero.addEventListener("pointermove", e => {
-    const r = hero.getBoundingClientRect();
-    souris.x = e.clientX - r.left; souris.y = e.clientY - r.top; souris.cible = 1;
+  zone.addEventListener("pointermove", e => {
+    const r = zone.getBoundingClientRect();
+    souris.x = e.clientX - r.left; souris.y = e.clientY - r.top; souris.cible = 1; derMvt = performance.now();
     if (souris.cx < -1e3) { souris.cx = souris.x; souris.cy = souris.y; }
-    hero.style.setProperty("--mx", `${souris.x}px`);
-    hero.style.setProperty("--my", `${souris.y}px`);
-    hero.classList.add("survol");
+    zone.style.setProperty("--mx", `${souris.x}px`);
+    zone.style.setProperty("--my", `${souris.y}px`);
+    zone.classList.add("survol");
   });
-  hero.addEventListener("pointerleave", () => { souris.cible = 0; hero.classList.remove("survol"); });
+  zone.addEventListener("pointerleave", () => { souris.cible = 0; derMvt = -1e9; zone.classList.remove("survol"); });
 
-  new ResizeObserver(() => { taille(); if (!enCours) dessiner(); }).observe(toile);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; relancer(); }).observe(hero);
+  new ResizeObserver(() => { taille(); relancer(); if (!enCours) dessiner(); }).observe(toile);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; relancer(); }).observe(zone);
   document.addEventListener("visibilitychange", relancer);
   calme.addEventListener("change", relancer);
   taille();
   relancer();
-})();
+});
