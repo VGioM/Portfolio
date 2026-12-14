@@ -308,7 +308,7 @@ p { text-wrap: pretty; }
 
 /* Fiche projet */
 .retour { display: inline-block; margin-bottom: 1.5rem; font-weight: 600; text-decoration: none; }
-.fiche-entete { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center; margin-bottom: 2.5rem; }
+.fiche-entete { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center; margin-bottom: 2.5rem; }
 .fiche-entete h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 .3rem; }
 .fiche-entete .chapo { margin: 0 0 .8rem; }
 .fiche-icone {
@@ -537,3 +537,57 @@ p { text-wrap: pretty; }
 
 /* 7. Boutons magnétiques */
 .hero .actions .bouton, .bandeau-phare .bouton { translate: var(--ax, 0) var(--ay, 0); transition: translate .25s cubic-bezier(.2, .7, .2, 1), transform .15s, box-shadow .15s, background-position .3s; }
+
+/* ===================== Projets expliqués simplement ===================== */
+.projet-theme { margin: 0; font-size: .72rem !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--violet) !important; }
+.fiche-entete .projet-theme { margin-bottom: .3rem; }
+
+.filtres { flex-direction: column; gap: .8rem; }
+.filtres-rangee { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.filtres-libelle { min-width: 6.5rem; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); }
+.filtres-rangee button { --c: var(--indigo); }
+.liste-vide { grid-column: 1 / -1; text-align: center; color: var(--doux); padding: 2rem 0; }
+.lien-bouton { border: 0; background: none; color: var(--indigo); font: inherit; font-weight: 650; cursor: pointer; text-decoration: underline; }
+
+.fiche-recit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 2.5rem; }
+.recit { position: relative; padding: 1.5rem 1.5rem 1.6rem; border-radius: var(--rayon); background: var(--surface); border: 1px solid var(--bord); box-shadow: var(--ombre); overflow: hidden; }
+.recit::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c); }
+.recit.besoin { --c: linear-gradient(90deg, #f43f5e, #f97316); }
+.recit.solution { --c: linear-gradient(90deg, #6366f1, #8b5cf6); }
+.recit.realise { --c: linear-gradient(90deg, #14b8a6, #22c55e); }
+.recit h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.recit p { margin: 0; color: var(--doux); line-height: 1.6; }
+@media (max-width: 900px) { .fiche-recit { grid-template-columns: 1fr; } }
+
+.fiche-competences { margin: 2.5rem 0 0; }
+.fiche-competences h2, .fiche-technique h2 { font-size: 1.3rem; }
+.fiche-competences .puces-tech { justify-content: flex-start; margin-top: .8rem; }
+.fiche-recit + .galerie, .fiche-entete + .galerie { margin-top: 0; }
+.telecharger { margin: 2.5rem 0 0; }
+
+details.fiche-fonctions { margin-top: 2.5rem; border: 1px solid var(--bord); border-radius: var(--rayon); background: var(--surface); }
+details.fiche-fonctions > summary { cursor: pointer; padding: 1.1rem 1.4rem; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.fiche-fonctions > summary::-webkit-details-marker { display: none; }
+details.fiche-fonctions > summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--indigo); transition: transform .25s; }
+details.fiche-fonctions[open] > summary::after { transform: rotate(45deg); }
+details.fiche-fonctions > .fonctions { padding: 0 1.4rem 1.4rem; }
+
+.fiche-technique { margin-top: 2.5rem; }
+.fiche-technique dl { display: grid; grid-template-columns: max-content 1fr; gap: .55rem 1.5rem; margin: 1rem 0 0; padding: 1.3rem 1.5rem; border-radius: var(--rayon); background: var(--teinte); border: 1px solid var(--bord); }
+.fiche-technique dt { font-weight: 650; color: var(--doux); }
+.fiche-technique dd { margin: 0; }
+@media (max-width: 600px) { .fiche-technique dl { grid-template-columns: 1fr; } .fiche-technique dd { margin-bottom: .5rem; } }
+
+.galerie.portrait { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+@media (max-width: 520px) { .galerie.portrait { grid-template-columns: 1fr 1fr; } }
+
+.couverture.ajustee { display: grid; place-items: center; padding: 18px; }
+.couverture.ajustee img { width: 100%; height: auto; max-height: 100%; object-fit: contain; border-radius: 10px; }
+.service-exemple { font-size: .88rem; margin: -.4rem 0 1rem !important; color: var(--doux); }
+.service-exemple a { font-weight: 650; }
+
+.etapes { list-style: none; counter-reset: etape; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+.etapes li { counter-increment: etape; position: relative; padding: 1.4rem 1.4rem 1.5rem; border-radius: var(--rayon); background: var(--surface); border: 1px solid var(--bord); box-shadow: var(--ombre); }
+.etapes li::before { content: counter(etape); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-bottom: .9rem; border-radius: 50%; background: var(--degrade); color: #fff; font-weight: 800; }
+.etapes b { display: block; margin-bottom: .35rem; }
+.etapes span { color: var(--doux); font-size: .95rem; }

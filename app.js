@@ -4,7 +4,14 @@
   "use strict";
 
   const NOM_SITE = "VGioM";
-  const PROJETS = window.PROJETS || [];
+  const INFOS = window.PRESENTATION || {};
+  const THEMES = window.THEMES || {};
+  const ORDRE = Object.keys(INFOS);
+  const rang = p => (ORDRE.includes(p.nom) ? ORDRE.indexOf(p.nom) : ORDRE.length);
+  // Projets dans l'ordre choisi dans presentation.js (les nouveaux, pas encore présentés, à la fin).
+  const PROJETS = (window.PROJETS || []).slice().sort((a, b) => rang(a) - rang(b));
+  const info = p => INFOS[p.nom] || {};
+  const titre = p => info(p).titre || p.nom;
   const COULEURS_PLATEFORME = {
     Android: "#16a34a", macOS: "#6366f1", Linux: "#d97706", Windows: "#0284c7", Web: "#db2777",
   };
@@ -28,6 +35,7 @@
   };
   const degrade = nom => DEGRADES[[...nom].reduce((s, c) => s + c.charCodeAt(0), 0) % DEGRADES.length];
   const lienProjet = p => "#/projets/" + encodeURIComponent(p.nom);
+  window.titreProjet = nom => (INFOS[nom] && INFOS[nom].titre) || nom;
 
   // ---------- Textes repliables : coupés sur quelques lignes, « Lire la suite » pour tout voir ----------
   // Le bouton n'apparaît que si le texte dépasse vraiment (vérifié après affichage et quand la fenêtre change).
@@ -59,10 +67,10 @@
   window.addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(() => verifierRepliables(), 150); });
 
   // ---------- Éléments communs ----------
-  function pastilles(p) {
+  function pastilles(p, avecLangage = false) {
     return el("div", { class: "pastilles" },
       p.plateformes.map(pl => el("span", { class: "pastille", style: `--c:${COULEURS_PLATEFORME[pl] || "#64748b"}` }, pl)),
-      p.langage && el("span", { class: "pastille neutre" }, p.langage),
+      avecLangage && p.langage && el("span", { class: "pastille neutre" }, p.langage),
     );
   }
 
@@ -71,7 +79,7 @@
     const style = `--c1:${c1};--c2:${c2}`;
     if (!p.images.length) {
       return el("div", { class: "couverture vide", style },
-        p.icone ? el("img", { src: p.icone, alt: "", loading: "lazy" }) : el("span", {}, p.nom[0]));
+        p.icone ? el("img", { src: p.icone, alt: "", loading: "lazy" }) : el("span", {}, titre(p)[0]));
     }
     if (p.portrait && p.images.length >= 3) {
       return el("div", { class: "couverture trio", style },
@@ -80,7 +88,7 @@
     if (p.portrait) {
       return el("div", { class: "couverture seule", style }, el("img", { src: p.images[0], alt: "", loading: "lazy" }));
     }
-    return el("div", { class: "couverture paysage", style }, el("img", { src: p.images[0], alt: "", loading: "lazy" }));
+    return el("div", { class: "couverture paysage" + (p.vitrine ? " ajustee" : ""), style }, el("img", { src: p.images[0], alt: "", loading: "lazy" }));
   }
 
   function carteProjet(p) {
@@ -89,35 +97,47 @@
       el("div", { class: "projet-corps" },
         el("div", { class: "projet-titre" },
           p.icone && el("img", { class: "projet-icone", src: p.icone, alt: "", loading: "lazy" }),
-          el("h3", {}, p.nom),
+          el("h3", {}, titre(p)),
           p.etoiles > 0 && el("span", { class: "etoiles" }, "★ " + p.etoiles)),
-        repliable(p.description),
+        info(p).theme && el("p", { class: "projet-theme" }, THEMES[info(p).theme]),
+        repliable(info(p).accroche || p.description),
         pastilles(p)),
     );
   }
 
   // ---------- Accueil : aperçu (projets avec images, paysage d'abord) ----------
   function apercu() {
-    const choix = [...PROJETS.filter(p => p.images.length && p.portrait && p.images.length >= 3).slice(0, 1),
-                   ...PROJETS.filter(p => p.images.length && !p.portrait)].slice(0, 3);
+    const VEDETTES = ["Monivie", "Nutrifood", "NASBox", "Pellicule", "MesDroits", "MinimalSteam"];
+    const choix = VEDETTES.map(n => PROJETS.find(p => p.nom === n)).filter(p => p && p.images.length);
     $("#apercu-projets").replaceChildren(...choix.map(carteProjet));
     verifierRepliables($("#apercu-projets"));
   }
 
-  // ---------- Mes projets : filtre par plateforme ----------
-  let filtre = "Tous";
+  // ---------- Mes projets : filtres par thème et par plateforme ----------
+  let filtreTheme = "Tous", filtrePlateforme = "Toutes";
+  const garde = (p, th = filtreTheme, pl = filtrePlateforme) =>
+    (th === "Tous" || info(p).theme === th) && (pl === "Toutes" || p.plateformes.includes(pl));
+  function rangeeFiltres(libelle, valeurs, actif, nom, compte, couleur, choisir) {
+    return el("div", { class: "filtres-rangee", role: "group", "aria-label": libelle },
+      el("span", { class: "filtres-libelle" }, libelle),
+      valeurs.map(v => el("button", {
+        type: "button", "aria-pressed": String(v === actif), style: couleur(v),
+        onclick: () => { choisir(v); listeProjets(); },
+      }, nom(v), el("span", { class: "compte" }, String(compte(v))))));
+  }
   function listeProjets() {
-    const plateformes = ["Tous", ...Object.keys(COULEURS_PLATEFORME).filter(pl => PROJETS.some(p => p.plateformes.includes(pl)))];
-    $("#filtres").replaceChildren(...plateformes.map(pl => {
-      const n = PROJETS.filter(p => pl === "Tous" || p.plateformes.includes(pl)).length;
-      return el("button", {
-        type: "button", "aria-pressed": String(pl === filtre),
-        style: pl !== "Tous" ? `--c:${COULEURS_PLATEFORME[pl]}` : null,
-        onclick: () => { filtre = pl; listeProjets(); },
-      }, pl, el("span", { class: "compte" }, String(n)));
-    }));
-    $("#liste-projets").replaceChildren(
-      ...PROJETS.filter(p => filtre === "Tous" || p.plateformes.includes(filtre)).map(carteProjet));
+    const themes = ["Tous", ...Object.keys(THEMES).filter(t => PROJETS.some(p => info(p).theme === t))];
+    const plateformes = ["Toutes", ...Object.keys(COULEURS_PLATEFORME).filter(pl => PROJETS.some(p => p.plateformes.includes(pl)))];
+    $("#filtres").replaceChildren(
+      rangeeFiltres("Thème", themes, filtreTheme, t => THEMES[t] || "Tous",
+        t => PROJETS.filter(p => garde(p, t)).length, () => null, t => { filtreTheme = t; }),
+      rangeeFiltres("Plateforme", plateformes, filtrePlateforme, pl => pl,
+        pl => PROJETS.filter(p => garde(p, filtreTheme, pl)).length,
+        pl => (pl !== "Toutes" ? `--c:${COULEURS_PLATEFORME[pl]}` : null), pl => { filtrePlateforme = pl; }));
+    const liste = PROJETS.filter(p => garde(p));
+    $("#liste-projets").replaceChildren(...(liste.length ? liste.map(carteProjet)
+      : [el("p", { class: "liste-vide" }, "Aucun projet pour ce choix. ",
+          el("button", { type: "button", class: "lien-bouton", onclick: () => { filtreTheme = "Tous"; filtrePlateforme = "Toutes"; listeProjets(); } }, "Tout afficher"))]));
     verifierRepliables($("#liste-projets"));
   }
 
@@ -135,20 +155,39 @@
           p.images.map((src, i) => el("button", {
             type: "button", class: "galerie-image", "aria-label": `Agrandir la capture ${i + 1}`,
             onclick: () => ouvrirVisionneuse(p.images, i),
-          }, el("img", { src, alt: `${p.nom} : capture ${i + 1}`, loading: i < 2 ? "eager" : "lazy" }))))
+          }, el("img", { src, alt: `${titre(p)} : capture ${i + 1}`, loading: i < 2 ? "eager" : "lazy" }))))
       : el("div", { class: "galerie-vide", style: `--c1:${c1};--c2:${c2}` },
-          p.icone ? el("img", { src: p.icone, alt: "" }) : el("span", {}, p.nom[0]),
-          el("p", {}, "Pas encore de capture d'écran pour ce projet : le code est à voir sur GitHub."));
+          p.icone ? el("img", { src: p.icone, alt: "" }) : el("span", {}, titre(p)[0]),
+          el("p", {}, "Pas encore de capture d'écran pour ce projet."));
 
-    const autres = PROJETS.filter(x => x !== p && x.images.length &&
-      x.plateformes.some(pl => p.plateformes.includes(pl))).slice(0, 3);
+    const I = info(p);
+    // « Dans le même esprit » : même thème d'abord, puis même plateforme
+    const proches = x => (info(x).theme === I.theme ? 2 : 0) + (x.plateformes.some(pl => p.plateformes.includes(pl)) ? 1 : 0);
+    const autres = PROJETS.filter(x => x !== p && x.images.length && proches(x) > 0)
+      .sort((a, b) => proches(b) - proches(a)).slice(0, 3);
+    const recit = I.besoin ? el("div", { class: "fiche-recit" },
+      [["Le besoin", I.besoin, "besoin"], ["Ce que fait l'application", I.solution, "solution"], ["Ce que j'ai réalisé", I.realise, "realise"]]
+        .map(([t, texte, c]) => el("section", { class: "recit " + c }, el("h2", {}, t), el("p", {}, texte)))) : null;
+    const competences = (I.competences || []).length ? el("div", { class: "fiche-competences" },
+      el("h2", {}, "Compétences mises en œuvre"),
+      el("ul", { class: "puces-tech" }, I.competences.map(c => el("li", {}, c)))) : null;
 
     const telecharger = p.release ? el("div", { class: "telecharger" }) : null;
+    const listeFonctions = () => el("ul", { class: "fonctions" }, p.fonctions.map(f => el("li", {}, f.titre && el("strong", {}, f.titre), repliable(f.texte))));
+    // Sans présentation écrite, les fonctions du README restent visibles ; sinon on les replie.
     const fonctions = (p.fonctions || []).length
-      ? el("div", { class: "fiche-fonctions" },
-          el("h2", {}, "Ce que ça fait"),
-          el("ul", { class: "fonctions" }, p.fonctions.map(f => el("li", {}, f.titre && el("strong", {}, f.titre), repliable(f.texte)))))
+      ? (I.besoin
+        ? el("details", { class: "fiche-fonctions", ontoggle: e => e.target.open && verifierRepliables(e.target) },
+            el("summary", {}, `Toutes les fonctions en détail (${p.fonctions.length})`), listeFonctions())
+        : el("div", { class: "fiche-fonctions" }, el("h2", {}, "Ce que ça fait"), listeFonctions()))
       : null;
+    const technique = el("div", { class: "fiche-technique" },
+      el("h2", {}, "Fiche technique"),
+      el("dl", {},
+        el("dt", {}, "Plateformes"), el("dd", {}, p.plateformes.join(", ") || "-"),
+        p.langage && el("dt", {}, "Langage principal"), p.langage && el("dd", {}, p.langage),
+        el("dt", {}, "Code source"), el("dd", {}, el("a", { href: p.url, rel: "noopener" }, "Ouvert, consultable sur GitHub")),
+        el("dt", {}, "Description d'origine"), el("dd", {}, p.description)));
 
     fiche.replaceChildren(
       el("a", { class: "retour", href: "#/projets" }, "← Tous mes projets"),
@@ -156,20 +195,23 @@
         el("div", { class: "fiche-icone", style: `--c1:${c1};--c2:${c2}` },
           p.icone ? el("img", { src: p.icone, alt: "" }) : el("span", {}, p.nom[0])),
         el("div", {},
-          el("h1", {}, p.nom),
-          el("p", { class: "chapo" }, p.description),
-          pastilles(p)),
-        el("a", { class: "bouton" + (p.release ? " bouton-contour" : ""), href: p.url, rel: "noopener" }, "Voir sur GitHub")),
-      telecharger,
+          I.theme && el("p", { class: "projet-theme" }, THEMES[I.theme]),
+          el("h1", {}, titre(p)),
+          el("p", { class: "chapo" }, I.accroche || p.description),
+          pastilles(p))),
+      recit,
       galerie,
+      competences,
+      telecharger,
       fonctions,
+      technique,
       autres.length && el("div", { class: "fiche-autres" },
         el("h2", {}, "Dans le même esprit"),
         el("div", { class: "grille-projets" }, autres.map(carteProjet))),
     );
     if (telecharger) blocTelechargement(p, telecharger);
     verifierRepliables(fiche);
-    return p.nom;
+    return titre(p);
   }
 
   // ---------- Dernière release (lue en direct sur GitHub : toujours la plus récente) ----------
@@ -273,7 +315,8 @@
   function stats() {
     const plateformes = new Set(PROJETS.flatMap(p => p.plateformes));
     const langages = new Set(PROJETS.map(p => p.langage).filter(Boolean));
-    const chiffres = [[PROJETS.length, "projets publiés"], [plateformes.size, "plateformes"], [langages.size, "langages"]];
+    const domaines = new Set(PROJETS.map(p => info(p).theme).filter(Boolean));
+    const chiffres = [[PROJETS.length, "projets publiés"], [plateformes.size, "plateformes"], [domaines.size || langages.size, domaines.size ? "domaines" : "langages"]];
     $("#stats-hero").replaceChildren(...chiffres.map(([n, t]) => el("li", {}, el("strong", {}, String(n)), t)));
   }
 

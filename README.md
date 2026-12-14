@@ -13,5 +13,10 @@ Site statique d'une seule page (HTML, CSS, JavaScript, sans compilation) : toute
   Le bouton « Télécharger » de chaque fiche lit les releases GitHub en direct : il propose toujours le fichier le plus
   récent de chaque plateforme, sans régénérer le site. Pour cacher un dépôt : `EXCLURE` dans le script. Nécessite `gh` et Pillow.
 
+## Présenter un projet
+`presentation.js` est écrit à la main (le script n'y touche pas) : pour chaque dépôt, un nom lisible, un thème,
+une accroche, le besoin, la solution, ce qui a été réalisé et les compétences, en langage simple. Son ordre est
+l'ordre d'affichage. Un nouveau dépôt apparaît sans texte (avec sa description GitHub) tant qu'il n'y est pas ajouté.
+
 ## Licence
 Tous droits réservés : voir [LICENSE](LICENSE).

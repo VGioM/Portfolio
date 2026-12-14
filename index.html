@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio de VGioM : data analyst, chargé d’études, business analyst, product owner et développeur. Analyse de données, tableaux de bord, gestion de produit et applications open source sans pistage.">
   <meta name="theme-color" content="#1e1b4b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 11l-4 5 4 5M22 11l4 5-4 5M18 9l-4 14' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -72,6 +72,7 @@
               </span>
               <h3>Data et BI</h3>
               <p>Requêtes SQL, analyses en Python, tableaux de bord Power BI et reporting automatisé : des chiffres fiables, présentés clairement aux équipes et aux directions.</p>
+              <p class="service-exemple">En pratique : <a href="#/projets/Monivie">Moni-vie</a>, <a href="#/projets/Nutrifood">NutriFood</a>, <a href="#/projets/PowerCap">PowerCap</a></p>
               <ul class="puces-mini"><li>SQL</li><li>Python · pandas</li><li>Power BI</li><li>Excel</li></ul>
             </div>
             <div class="service" style="--c1:#8b5cf6;--c2:#ec4899">
@@ -80,6 +81,7 @@
               </span>
               <h3>Analyse métier</h3>
               <p>Recueillir les besoins, les formaliser, faire le lien entre les équipes métier et la technique, analyser la concurrence et les retours clients.</p>
+              <p class="service-exemple">En pratique : <a href="#/projets/MesDroits">Mes droits</a>, <a href="#/projets/Medifiche">Médifiche</a></p>
               <ul class="puces-mini"><li>Recueil des besoins</li><li>Spécifications</li><li>Veille concurrentielle</li></ul>
             </div>
             <div class="service" style="--c1:#f43f5e;--c2:#f97316">
@@ -88,6 +90,7 @@
               </span>
               <h3>Product owner et projet</h3>
               <p>User stories, backlog priorisé, roadmap, suivi des développements et recette des nouvelles fonctionnalités, en Scrum ou en Kanban.</p>
+              <p class="service-exemple">En pratique : <a href="#/projets/DomoTech">DomoTech</a>, <a href="#/projets/Carnet">Carnet</a></p>
               <ul class="puces-mini"><li>Scrum · SAFe</li><li>Jira</li><li>Confluence</li><li>Figma</li></ul>
             </div>
             <div class="service" style="--c1:#22c55e;--c2:#14b8a6">
@@ -96,6 +99,7 @@
               </span>
               <h3>Développement</h3>
               <p>Applications Android, macOS, Linux, Windows et web, pensées pour la vie privée. Un vrai atout pour échanger avec les développeurs sur le fond.</p>
+              <p class="service-exemple">En pratique : <a href="#/projets">31 projets publiés</a></p>
               <ul class="puces-mini"><li>Kotlin</li><li>Swift</li><li>Rust</li><li>JavaScript</li></ul>
             </div>
           </div>
@@ -103,6 +107,19 @@
       </div>
 
       <div class="section section-teinte">
+        <div class="conteneur">
+          <p class="surtitre centre">Méthode</p>
+          <h2 class="centre">Ma façon de travailler</h2>
+          <ol class="etapes">
+            <li><b>Comprendre le besoin</b><span>Qui va s'en servir, pour quoi faire, et ce qui manque aux solutions existantes.</span></li>
+            <li><b>Concevoir</b><span>Les fonctions prioritaires, les écrans et un parcours simple, avant d'écrire la moindre ligne.</span></li>
+            <li><b>Construire et tester</b><span>Des versions courtes, essayées sur de vrais appareils, corrigées au fil des retours.</span></li>
+            <li><b>Mesurer et améliorer</b><span>Des mises à jour régulières, publiées et documentées, à partir de l'usage réel.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section">
         <div class="conteneur">
           <div class="titre-ligne">
             <div>
@@ -115,7 +132,7 @@
         </div>
       </div>
 
-      <div class="section">
+      <div class="section section-teinte">
         <div class="conteneur">
           <a class="bandeau-phare" href="#/loisir">
             <div>
@@ -135,12 +152,13 @@
         <div class="conteneur">
           <p class="surtitre clair">Mes projets</p>
           <h1>Des applications que j'ai conçues et publiées.</h1>
-          <p class="chapo">Android, macOS, Linux, Windows et web : des outils utilisés au quotidien, en open source sur GitHub.</p>
+          <p class="chapo">Chaque projet part d'un besoin concret. Ouvrez une fiche pour voir le problème de départ,
+            ce que fait l'application et ce que j'ai réalisé, expliqués simplement.</p>
         </div>
       </header>
       <div class="section">
         <div class="conteneur">
-          <div class="filtres" id="filtres" role="group" aria-label="Filtrer par plateforme"></div>
+          <div class="filtres" id="filtres"></div>
           <div class="grille-projets" id="liste-projets"></div>
           <noscript><p>Mes projets sont visibles sur <a href="https://github.com/TmzVQS">github.com/TmzVQS</a>.</p></noscript>
           <p class="note centre"><a class="lien-fleche" href="https://github.com/TmzVQS" rel="noopener">Tous mes dépôts sur GitHub</a></p>
@@ -299,8 +317,9 @@
     <button class="visionneuse-nav suiv" type="button" aria-label="Image suivante">›</button>
   </dialog>
 
-  <script src="projets.js?v=6"></script>
-  <script src="app.js?v=6"></script>
-  <script src="anim.js?v=6"></script>
+  <script src="projets.js?v=8"></script>
+  <script src="presentation.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+  <script src="anim.js?v=8"></script>
 </body>
 </html>

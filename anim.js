@@ -8,7 +8,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // ---------- 1. Apparition au défilement ----------
-  const CIBLES = ".service, .projet, .bloc, .schema-boite, .chiffres > div, .bandeau-phare, .titre-ligne, .section h2, .surtitre, .fonctions li, .galerie-image, .filtres, .puces-tech li, .bloc li";
+  const CIBLES = ".service, .projet, .bloc, .schema-boite, .chiffres > div, .bandeau-phare, .titre-ligne, .section h2, .surtitre, .fonctions li, .galerie-image, .filtres, .puces-tech li, .bloc li, .etapes li, .recit, .fiche-technique, .fiche-competences";
   if (!calme) {
     document.documentElement.classList.add("anim");
     const vigie = new IntersectionObserver(entrees => {
@@ -127,7 +127,7 @@
   const telA = $(".telephone-android img"), telI = $(".telephone-iphone img");
   const PJ = window.PROJETS || [];
   const bureau = PJ.filter(p => p.images.length && !p.portrait && !p.vitrine && p.plateformes.some(x => x !== "Android"))
-    .map(p => ({ src: p.images[0], nom: p.nom }));
+    .map(p => ({ src: p.images[0], nom: (window.titreProjet || (n => n))(p.nom) }));
   const android = PJ.filter(p => p.portrait && p.plateformes.includes("Android") && !["MeloDyx", "Monivie"].includes(p.nom)).map(p => ({ src: p.images[0] }));
   const iphone = PJ.filter(p => ["MeloDyx", "Monivie"].includes(p.nom)).flatMap(p => p.images.map(src => ({ src })));
   if (!calme && capture && telA && telI) {
