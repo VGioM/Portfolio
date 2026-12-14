@@ -12,6 +12,7 @@ Site statique d'une seule page (HTML, CSS, JavaScript, sans compilation) : toute
   tirées des README et de `docs/`, sinon celle de la vitrine TmzVQS.github.io, points forts tirés de la section « Fonctions » du README).
   Le bouton « Télécharger » de chaque fiche lit les releases GitHub en direct : il propose toujours le fichier le plus
   récent de chaque plateforme, sans régénérer le site. Pour cacher un dépôt : `EXCLURE` dans le script. Nécessite `gh` et Pillow.
+- `images/iphone/` : captures des applis iPhone (MéloDyx, Moni-vie) faites au simulateur, affichées dans le téléphone iPhone de l’accueil (leurs dépôts sont privés, le générateur ne les voit pas).
 
 ## Présenter un projet
 `presentation.js` est écrit à la main (le script n'y touche pas) : pour chaque dépôt, un nom lisible, un thème,
