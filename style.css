@@ -489,5 +489,51 @@ p { text-wrap: pretty; }
 .navigateur-capture, .telephone img { transition: opacity .45s ease, transform .45s ease; }
 .navigateur-capture.en-fondu, .telephone img.en-fondu { opacity: 0; transform: scale(1.02); }
 
+/* Deux téléphones : un Android (poinçon), un iPhone (Dynamic Island) */
+.telephone-iphone {
+  right: auto; left: 1%; bottom: -26px; width: 146px; height: 300px; border-radius: 32px;
+  box-shadow: 0 0 0 6px #3b3b45, 0 0 0 7px #6b6b78, 0 30px 60px -10px rgb(0 0 0 / .7);
+  transform: rotate(-6deg); z-index: 2;
+}
+.telephone-android { border-radius: 22px; z-index: 1; }
+.telephone::before { content: ""; position: absolute; z-index: 1; left: 50%; translate: -50% 0; background: #000; }
+.telephone-android::before { top: 8px; width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 2px rgb(255 255 255 / .06); }
+.telephone-iphone::before { top: 7px; width: 44px; height: 13px; border-radius: 10px; }
+.telephone { animation: flotter 6s ease-in-out infinite; }
+.telephone-iphone { animation-delay: -3s; }
+@keyframes flotter { 50% { translate: 0 -8px; } }
+.telephone::before { animation: none; }
+#competences { scroll-margin-top: 70px; }
+
+/* Projet loisir : en-tête qui respire, schéma avec données qui circulent */
+.entete-page::before { animation: hero-teinte 18s ease-in-out infinite alternate; background-size: 140% 140%; }
+.schema-liens i { position: relative; overflow: visible; animation: flux 1s linear infinite; background-size: 14px 2px; }
+.schema-liens i::after {
+  content: ""; position: absolute; top: 50%; left: 0; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
+  background: #a5b4fc; box-shadow: 0 0 10px 3px rgb(99 102 241 / .8); animation: paquet 2.2s cubic-bezier(.5, 0, .5, 1) infinite;
+}
+.schema-liens i:nth-child(2)::after { animation-delay: -.7s; }
+.schema-liens i:nth-child(3)::after { animation-delay: -1.4s; }
+@keyframes flux { to { background-position: 14px 0; } }
+@keyframes paquet { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+.schema-boite.grande { animation: pouls 3.5s ease-in-out infinite; }
+@keyframes pouls { 50% { box-shadow: 0 0 0 8px rgb(99 102 241 / .12), 0 24px 48px -16px rgb(79 70 229 / .55); } }
+.schema-boite, .bloc { transition: transform .25s, box-shadow .25s; }
+.schema-boite:hover, .bloc:hover { transform: translateY(-4px); box-shadow: var(--ombre-forte); }
+.bloc-icone { transition: transform .4s cubic-bezier(.2, .7, .2, 1.4); }
+.bloc:hover .bloc-icone { transform: rotate(-8deg) scale(1.1); }
+.puces-tech li { transition: transform .2s; }
+.puces-tech li:hover { transform: translateY(-3px) rotate(-2deg); }
+@media (max-width: 860px) {
+  .schema-liens i { animation-name: flux-v; background-size: 2px 14px; }
+  .schema-liens i::after { top: 0; left: 50%; margin: 0 0 0 -4px; animation-name: paquet-v; }
+}
+@keyframes flux-v { to { background-position: 0 14px; } }
+@keyframes paquet-v { 0% { top: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .telephone, .entete-page::before, .schema-liens i, .schema-liens i::after, .schema-boite.grande { animation: none; }
+}
+
+
 /* 7. Boutons magnétiques */
 .hero .actions .bouton, .bandeau-phare .bouton { translate: var(--ax, 0) var(--ay, 0); transition: translate .25s cubic-bezier(.2, .7, .2, 1), transform .15s, box-shadow .15s, background-position .3s; }

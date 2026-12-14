@@ -1,5 +1,5 @@
 // Site d'une seule page : toutes les vues sont déjà dans index.html, on affiche
-// celle qui correspond à l'adresse (#/projets, #/projets/Nom, #/projet-phare…), sans rechargement.
+// celle qui correspond à l'adresse (#/projets, #/projets/Nom, #/loisir…), sans rechargement.
 (function () {
   "use strict";
 
@@ -246,6 +246,7 @@
     if (h && !h.startsWith("#/")) return; // ancre interne (ex. lien d'évitement) : pas un changement de page
     const [, page = "", detail] = decodeURIComponent(h).match(/^#\/([^/]*)\/?(.*)$/) || [];
     let cle = page || "accueil";
+    if (cle === "projet-phare") cle = "loisir"; // ancienne adresse
     let titre;
     if (cle === "projets" && detail) { cle = "projet"; titre = ficheProjet(detail); }
     if (!vues.some(v => v.dataset.vue === cle)) cle = "accueil";
@@ -304,6 +305,7 @@
   }
 
   function dessiner() {
+    if (!l || !h) return; // accueil masqué : rien à dessiner
     ctx.clearRect(0, 0, l, h);
     // la position suivie rattrape la souris en douceur
     souris.cx += (souris.x - souris.cx) * .08;

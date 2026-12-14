@@ -8,7 +8,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // ---------- 1. Apparition au défilement ----------
-  const CIBLES = ".service, .projet, .bloc, .schema-boite, .chiffres > div, .bandeau-phare, .titre-ligne, .section h2, .surtitre, .fonctions li, .galerie-image, .filtres";
+  const CIBLES = ".service, .projet, .bloc, .schema-boite, .chiffres > div, .bandeau-phare, .titre-ligne, .section h2, .surtitre, .fonctions li, .galerie-image, .filtres, .puces-tech li, .bloc li";
   if (!calme) {
     document.documentElement.classList.add("anim");
     const vigie = new IntersectionObserver(entrees => {
@@ -29,20 +29,27 @@
       .observe($("main"), { childList: true, subtree: true });
   }
 
-  // ---------- 2. Chiffres qui comptent ----------
-  const chiffres = $$("#stats-hero strong");
-  if (!calme && chiffres.length) {
-    const compter = () => {
-      const debut = performance.now(), duree = 1400;
-      const cibles = chiffres.map(n => +n.textContent);
-      const pas = t => {
-        const k = Math.min(1, (t - debut) / duree), e = 1 - Math.pow(1 - k, 3);
-        chiffres.forEach((n, i) => { n.textContent = String(Math.round(cibles[i] * e)); });
-        if (k < 1) requestAnimationFrame(pas);
-      };
-      requestAnimationFrame(pas);
+  // ---------- 2. Chiffres qui comptent (accueil et projet loisir) ----------
+  const compter = noeuds => {
+    const cibles = noeuds.map(n => {
+      const m = n.textContent.match(/^(\D*)([\d\s\u202f]+)(\D*)$/);
+      return m ? { n, avant: m[1], val: +m[2].replace(/\D/g, ""), apres: m[3] } : null;
+    }).filter(Boolean);
+    const debut = performance.now(), duree = 1500;
+    const pas = t => {
+      const k = Math.min(1, (t - debut) / duree), e = 1 - Math.pow(1 - k, 3);
+      for (const c of cibles) c.n.textContent = c.avant + Math.round(c.val * e).toLocaleString("fr-FR") + c.apres;
+      if (k < 1) requestAnimationFrame(pas);
     };
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); compter(); } }).observe($("#stats-hero"));
+    requestAnimationFrame(pas);
+  };
+  if (!calme) {
+    for (const groupe of ["#stats-hero", ".chiffres"]) {
+      const g = $(groupe);
+      if (!g) continue;
+      // relance à chaque fois que le groupe réapparaît (changement de page)
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) compter($$("strong", g)); }).observe(g);
+    }
   }
 
   // ---------- 3. Cartes qui suivent la souris ----------
@@ -114,36 +121,41 @@
   new MutationObserver(() => marquerCartes(document)).observe($("main"), { childList: true, subtree: true });
 
   // ---------- 6. Captures du hero qui défilent ----------
-  const capture = $(".navigateur-capture"), nomFenetre = $(".navigateur-barre span"), tel = $(".telephone img");
+  // Fenêtre : applis de bureau et web. Téléphone Android : une capture par appli
+  // Android. iPhone : MéloDyx et Moni-vie, les applis qui ont une version iPhone.
+  const capture = $(".navigateur-capture"), nomFenetre = $(".navigateur-barre span");
+  const telA = $(".telephone-android img"), telI = $(".telephone-iphone img");
   const PJ = window.PROJETS || [];
-  const paysages = PJ.filter(p => p.images.length && !p.portrait);
-  const portraits = PJ.filter(p => p.images.length && p.portrait);
-  if (!calme && capture && tel && paysages.length > 1) {
-    let a = Math.max(0, paysages.findIndex(p => p.images[0] === capture.getAttribute("src")));
-    let b = Math.max(0, portraits.findIndex(p => p.images[0] === tel.getAttribute("src")));
-    const changer = (img, src, apres) => {
-      const pre = new Image();
+  const bureau = PJ.filter(p => p.images.length && !p.portrait && p.plateformes.some(x => x !== "Android"))
+    .map(p => ({ src: p.images[0], nom: p.nom }));
+  const android = PJ.filter(p => p.portrait && p.plateformes.includes("Android") && !["MeloDyx", "Monivie"].includes(p.nom)).map(p => ({ src: p.images[0] }));
+  const iphone = PJ.filter(p => ["MeloDyx", "Monivie"].includes(p.nom)).flatMap(p => p.images.map(src => ({ src })));
+  if (!calme && capture && telA && telI) {
+    const files = [
+      { img: capture, liste: bureau, apres: e => { nomFenetre.textContent = e.nom; } },
+      { img: telA, liste: android },
+      { img: telI, liste: iphone },
+    ].filter(f => f.liste.length > 1);
+    for (const f of files) f.i = Math.max(0, f.liste.findIndex(e => e.src === f.img.getAttribute("src")));
+    const changer = f => {
+      f.i = (f.i + 1) % f.liste.length;
+      const e = f.liste[f.i], pre = new Image();
       pre.onload = () => {
-        img.classList.add("en-fondu");
-        setTimeout(() => { img.src = src; apres?.(); img.classList.remove("en-fondu"); }, 450);
+        f.img.classList.add("en-fondu");
+        setTimeout(() => { f.img.src = e.src; f.apres?.(e); f.img.classList.remove("en-fondu"); }, 450);
       };
-      pre.src = src;
+      pre.src = e.src;
     };
     let tour = 0, heroVisible = true;
     new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe($(".hero"));
     setInterval(() => {
-      if (document.hidden || !heroVisible) return;
-      if (tour++ % 2 === 0) {
-        a = (a + 1) % paysages.length;
-        changer(capture, paysages[a].images[0], () => { nomFenetre.textContent = paysages[a].nom; });
-      } else if (portraits.length > 1) {
-        b = (b + 1) % portraits.length;
-        changer(tel, portraits[b].images[0]);
-      }
-    }, 3000);
+      if (document.hidden || !heroVisible || !files.length) return;
+      changer(files[tour++ % files.length]);
+    }, 2200);
   }
 
   // ---------- 7. Boutons magnétiques ----------
+  // Seul le bouton survolé suit un peu la souris : rien entre deux boutons.
   if (!calme && sourisFine) {
     const aimants = $$(".hero .actions .bouton, .bandeau-phare .bouton");
     let attente = false, dernier;
@@ -153,14 +165,18 @@
       attente = true;
       requestAnimationFrame(() => {
         attente = false;
-        for (const b of aimants) {
+        let choisi = null;
+        const mesures = aimants.map(b => {
           const r = b.getBoundingClientRect();
-          const dx = dernier.clientX - (r.left + r.width / 2), dy = dernier.clientY - (r.top + r.height / 2);
-          const portee = Math.max(r.width, r.height) * 0.9;
-          const d = Math.hypot(dx, dy);
-          const k = d < portee ? (1 - d / portee) * 0.35 : 0;
-          b.style.setProperty("--ax", `${dx * k}px`);
-          b.style.setProperty("--ay", `${dy * k}px`);
+          const bx = Math.max(r.left - dernier.clientX, 0, dernier.clientX - r.right);
+          const by = Math.max(r.top - dernier.clientY, 0, dernier.clientY - r.bottom);
+          if (bx === 0 && by === 0) choisi = b;
+          return { b, r };
+        });
+        for (const { b, r } of mesures) {
+          const k = b === choisi ? 0.2 : 0;
+          b.style.setProperty("--ax", `${(dernier.clientX - (r.left + r.width / 2)) * k}px`);
+          b.style.setProperty("--ay", `${(dernier.clientY - (r.top + r.height / 2)) * k}px`);
         }
       });
     }, { passive: true });

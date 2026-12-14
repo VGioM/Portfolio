@@ -1,10 +1,10 @@
 # Portfolio
 
-Portfolio de VGioM (data, produit, développement) : projets GitHub (publiés sur le compte [TmzVQS](https://github.com/TmzVQS)) et projet phare.
+Portfolio de VGioM (data, produit, développement) : projets GitHub (publiés sur le compte [TmzVQS](https://github.com/TmzVQS)) et un projet loisir.
 
 Site statique d'une seule page (HTML, CSS, JavaScript, sans compilation) : toutes les pages sont dans
 `index.html` et `app.js` affiche celle qui correspond à l'adresse (`#/projets`, `#/projets/Nom`,
-`#/projet-phare`, `#/mentions-legales`), sans rechargement. Prévu pour GitHub Pages (`.nojekyll`).
+`#/loisir`, `#/mentions-legales`), sans rechargement. Prévu pour GitHub Pages (`.nojekyll`).
 
 ## Fichiers
 - `index.html` : toutes les pages · `app.js` : navigation, projets, visionneuse, fond animé · `anim.js` : animations (apparition, chiffres, cartes, mots, transitions, captures, boutons) · `style.css` : apparence.
