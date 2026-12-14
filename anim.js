@@ -126,7 +126,7 @@
   const capture = $(".navigateur-capture"), nomFenetre = $(".navigateur-barre span");
   const telA = $(".telephone-android img"), telI = $(".telephone-iphone img");
   const PJ = window.PROJETS || [];
-  const bureau = PJ.filter(p => p.images.length && !p.portrait && p.plateformes.some(x => x !== "Android"))
+  const bureau = PJ.filter(p => p.images.length && !p.portrait && !p.vitrine && p.plateformes.some(x => x !== "Android"))
     .map(p => ({ src: p.images[0], nom: p.nom }));
   const android = PJ.filter(p => p.portrait && p.plateformes.includes("Android") && !["MeloDyx", "Monivie"].includes(p.nom)).map(p => ({ src: p.images[0] }));
   const iphone = PJ.filter(p => ["MeloDyx", "Monivie"].includes(p.nom)).flatMap(p => p.images.map(src => ({ src })));

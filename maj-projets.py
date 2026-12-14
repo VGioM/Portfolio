@@ -24,6 +24,7 @@ PLATEFORMES_FORCEES = {"windows-sync-horloge": ["Windows"], "Nutrifood": ["Andro
                        "Carnet": ["macOS", "Linux", "Windows"], "MesDroits": ["Android"],
                        "Pli": ["Web"], "SansGoogle": ["Web"], "MacWiFiSigner": ["macOS"], "NASBox": ["macOS"]}
 MAX_IMAGES = 6
+VITRINE = "TmzVQS.github.io"  # captures de secours pour les dépôts qui n'en ont pas
 ICI = Path(__file__).resolve().parent
 DOSSIER_IMAGES = ICI / "images" / "projets"
 EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif")
@@ -59,22 +60,45 @@ def nettoyer(md: str) -> str:
     return re.sub(r"\s+", " ", md).strip()
 
 
+def lignes_logiques(bloc: str) -> list[str]:
+    """Recolle les puces et les paragraphes écrits sur plusieurs lignes ; saute les blocs de code."""
+    res, dans_code = [], False
+    debut_element = re.compile(r"\s{0,3}([-*]|\d+[.)])\s+|\s*\||\s*#|\s*---")
+    for ligne in bloc.split("\n"):
+        if ligne.strip().startswith("```"):
+            dans_code = not dans_code
+            continue
+        if dans_code:
+            continue
+        if not ligne.strip():
+            res.append("")
+        elif res and res[-1] and not debut_element.match(ligne) and not res[-1].lstrip().startswith("|"):
+            res[-1] += " " + ligne.strip()  # suite de la puce ou du paragraphe
+        else:
+            res.append(ligne.rstrip())
+    return res
+
+
 def points(bloc: str) -> list[dict]:
     res = []
-    lignes = bloc.split("\n")
+    lignes = lignes_logiques(bloc)
     for i, ligne in enumerate(lignes):
-        m = re.match(r"\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", ligne)
+        # tableau à deux colonnes seulement (fonction | description)
+        m = re.match(r"\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$", ligne)
         # en-tête de tableau (suivi de la ligne |---|---|) : ce n'est pas une fonction
         entete = i + 1 < len(lignes) and re.fullmatch(r"\s*\|[-:\s|]+\|\s*", lignes[i + 1]) is not None
         if m and entete:
             continue
         if m and not re.fullmatch(r"[-:\s|]*", ligne):
             titre, texte = nettoyer(m.group(1)), nettoyer(m.group(2))
-        elif (m := re.match(r"\s{0,1}[-*]\s+\*\*(.+?)\*\*\s*[:—–-]?\s*(.*)$", ligne)):
+        elif (m := re.match(r"\s{0,1}(?:[-*]|\d+[.)])\s+\*\*(.+?)\*\*\s*[:—–-]?\s*(.*)$", ligne)):
             titre, texte = nettoyer(m.group(1)).rstrip(" :."), nettoyer(m.group(2))
-        elif (m := re.match(r"\s{0,1}[-*]\s+(.+)$", ligne)):
+        elif (m := re.match(r"\s{0,1}(?:[-*]|\d+[.)])\s+(.+)$", ligne)):
             t = nettoyer(m.group(1))
             titre, _, texte = t.partition(" : ") if " : " in t else ("", "", t)
+        elif (m := re.match(r"\*\*([^*]{2,40}?)\*\*\s*[:—–-]?\s*(.+)$", ligne)):
+            # paragraphe « **Titre.** texte »
+            titre, texte = nettoyer(m.group(1)).rstrip(" :."), nettoyer(m.group(2))
         else:
             continue
         texte = texte.lstrip(" ,;:—–-")
@@ -86,11 +110,18 @@ def points(bloc: str) -> list[dict]:
 def fonctions_du_readme(readme: str) -> list[dict]:
     """Points forts : section « Fonctions / Ce que ça fait / Features » du README, sinon la liste d'introduction."""
     sections = re.split(r"^##\s+", readme, flags=re.M)
+    corps = lambda sec: sec.split("\n", 1)[1] if "\n" in sec else ""
     for sec in sections[1:]:
         titre = sec.split("\n", 1)[0]
-        if re.search(r"fonction|ce qu|features", titre, re.I) and not re.search(r"fonctionnement", titre, re.I) and (res := points(sec.split("\n", 1)[1] if "\n" in sec else "")):
+        if re.search(r"fonction|ce qu|features", titre, re.I) and not re.search(r"fonctionnement", titre, re.I) and (res := points(corps(sec))):
             return res[:8]
-    return points(sections[0])[:8]
+    if res := points(sections[0]):
+        return res[:8]
+    # à défaut, une section « Fonctionnement » écrite en liste
+    for sec in sections[1:]:
+        if re.search(r"fonctionnement", sec.split("\n", 1)[0], re.I) and (res := points(corps(sec))):
+            return res[:8]
+    return []
 
 
 def images_du_depot(nom: str, branche: str) -> tuple[list[str], str | None, list[dict]]:
@@ -120,6 +151,10 @@ def images_du_depot(nom: str, branche: str) -> tuple[list[str], str | None, list
 
 def telecharger(nom: str, branche: str, chemin: str, sortie: Path, largeur: int) -> bool:
     url = f"https://raw.githubusercontent.com/{COMPTE}/{nom}/{branche}/{urllib.request.quote(chemin)}"
+    return telecharger_url(url, chemin, sortie, largeur)
+
+
+def telecharger_url(url: str, chemin: str, sortie: Path, largeur: int, silencieux: bool = False) -> bool:
     with tempfile.NamedTemporaryFile(suffix=Path(chemin).suffix) as tmp:
         try:
             with urllib.request.urlopen(url, timeout=60) as r:
@@ -133,7 +168,8 @@ def telecharger(nom: str, branche: str, chemin: str, sortie: Path, largeur: int)
                 im.save(sortie, "WEBP", quality=82, method=6)
             return True
         except Exception as e:  # image illisible : on passe
-            print(f"  ! {chemin} : {e}")
+            if not silencieux:
+                print(f"  ! {chemin} : {e}")
             return False
 
 
@@ -160,11 +196,19 @@ def main():
         a_release = gh("api", f"repos/{COMPTE}/{nom}/releases?per_page=1", "--jq", "length").strip() != "0"
         dossier = DOSSIER_IMAGES / nom
         dossier.mkdir(parents=True, exist_ok=True)
-        imgs = []
+        imgs, de_la_vitrine = [], False
         for i, c in enumerate(captures, 1):
             sortie = dossier / f"{i}.webp"
             if telecharger(nom, branche, c, sortie, 1400):
                 imgs.append(sortie.relative_to(ICI).as_posix())
+        if not imgs:
+            # Pas de capture dans le dépôt : celle de la vitrine TmzVQS.github.io, s'il y en a une.
+            url = f"https://raw.githubusercontent.com/{COMPTE}/{VITRINE}/main/images/{urllib.request.quote(nom)}.webp"
+            sortie = dossier / "1.webp"
+            if telecharger_url(url, "vitrine", sortie, 1400, silencieux=True):
+                imgs.append(sortie.relative_to(ICI).as_posix())
+                de_la_vitrine = True
+                print("  capture de la vitrine")
         ico = None
         if icone and telecharger(nom, branche, icone, dossier / "icone.webp", 160):
             ico = (dossier / "icone.webp").relative_to(ICI).as_posix()
@@ -176,6 +220,7 @@ def main():
             "url": r["url"], "etoiles": r["stargazerCount"],
             "images": imgs, "icone": ico, "fonctions": fonctions, "release": a_release,
             "portrait": bool(imgs) and est_portrait(ICI / imgs[0]),
+            "vitrine": de_la_vitrine,  # petite capture de secours : pas dans le hero
         })
 
     (ICI / "projets.js").write_text(

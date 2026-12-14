@@ -17,9 +17,39 @@ window.PROJETS = [
       "images/projets/NASBox/5.webp"
     ],
     "icone": null,
-    "fonctions": [],
+    "fonctions": [
+      {
+        "titre": "Sur le Mac mini (serveur)",
+        "texte": "repéré par ~/NAS/nas.conf : tableau de bord, disques, sauvegardes, services, sécurité ; écoute les Mac appairés sur le port 47800 (annoncé en Bonjour nasbox.tcp)."
+      },
+      {
+        "titre": "Sur un autre Mac (client)",
+        "texte": "même interface, alimentée à distance. Appairage par un code à usage unique (8 caractères, 3 minutes, 5 essais) ; ensuite tout est chiffré en ChaCha20-Poly1305 avec une clé partagée de 256 bits, chaque requête est datée et à usage unique (pas de rejeu). « Retirer tous les appareils » change la clé."
+      },
+      {
+        "titre": "Films et séries",
+        "texte": "médiathèque native sur l'API Jellyfin (affiches, fiches, épisodes, reprise, lecture AVPlayer — directe pour MP4/MOV, HLS convertie par Jellyfin pour le reste)."
+      },
+      {
+        "titre": "Photos",
+        "texte": "l'interface d'Immich intégrée."
+      },
+      {
+        "titre": "Transferts",
+        "texte": "parcourir Médias, Données et Disques (chaque disque externe du Mac mini en entier, jamais son disque interne ; les sauvegardes en lecture seule), envoyer des fichiers ou des dossiers (bouton ou glisser-déposer), télécharger, créer des dossiers. Tout passe par la liaison chiffrée de NASBox (Wi-Fi à la maison, Tailscale ailleurs) : le contenu part en morceaux de 1 Mo, chacun scellé en ChaCha20-Poly1305 et lié à la requête et à sa position (ni échange, ni perte, ni rejeu possible). Le Mac mini refuse tout chemin hors de ces dossiers (.., liens symboliques), n'écrase jamais un fichier (« nom 2.ext ») et écrit dans un fichier temporaire renommé à la fin. Une app (.app) ou un dossier voyage zippé (ditto), dans les deux sens, et arrive dézippé avec ses liens et ses droits."
+      },
+      {
+        "titre": "Mises à jour",
+        "texte": "comme les autres apps, NASBox regarde au lancement (une fois par jour au plus) s'il existe une nouvelle release sur GitHub et la propose (menu NASBox → Rechercher les mises à jour…, réglage dans Appareils). Un client peut aussi prendre la version installée sur le Mac mini, par la liaison chiffrée. Dans les deux cas, la nouvelle version n'est installée que si elle porte la même signature que l'app en place (codesign -R). Publier : ./release.sh X.Y.Z [notes.md]."
+      },
+      {
+        "titre": "Thème Jellyfin",
+        "texte": "~/NAS/jellyfin/theme-nasbox.css, installé par ~/NAS/scripts/theme-jellyfin.sh (ou le bouton de la page Services)."
+      }
+    ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "Nuage",
@@ -74,7 +104,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "Calendrimoi",
@@ -125,7 +156,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "DomoTech",
@@ -182,7 +214,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "Monivie",
@@ -237,7 +270,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "MacWiFiSigner",
@@ -248,7 +282,9 @@ window.PROJETS = [
     ],
     "url": "https://github.com/TmzVQS/MacWiFiSigner",
     "etoiles": 0,
-    "images": [],
+    "images": [
+      "images/projets/MacWiFiSigner/1.webp"
+    ],
     "icone": null,
     "fonctions": [
       {
@@ -285,7 +321,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": true
   },
   {
     "nom": "SansGoogle",
@@ -301,9 +338,39 @@ window.PROJETS = [
       "images/projets/SansGoogle/2.webp"
     ],
     "icone": null,
-    "fonctions": [],
+    "fonctions": [
+      {
+        "titre": "",
+        "texte": "choisir son système (GrapheneOS, /e/OS, LineageOS, ou Android allégé) ;"
+      },
+      {
+        "titre": "",
+        "texte": "installer GrapheneOS ;"
+      },
+      {
+        "titre": "",
+        "texte": "remplacer les applis Google par des applis libres (liste filtrable) ;"
+      },
+      {
+        "titre": "",
+        "texte": "récupérer ses données (Google Takeout) et faire le ménage ;"
+      },
+      {
+        "titre": "",
+        "texte": "régler son téléphone (identifiant publicitaire, autorisations, DNS privé…) ;"
+      },
+      {
+        "titre": "",
+        "texte": "sauvegarder sans cloud ;"
+      },
+      {
+        "titre": "",
+        "texte": "garder les bonnes habitudes."
+      }
+    ],
     "release": false,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "MesDroits",
@@ -339,7 +406,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "Pli",
@@ -355,9 +423,23 @@ window.PROJETS = [
       "images/projets/Pli/2.webp"
     ],
     "icone": null,
-    "fonctions": [],
+    "fonctions": [
+      {
+        "titre": "L'appli du patient (Nutrifood, Médifiche ou Moni-vie) chiffre le document sur le téléphone",
+        "texte": "AES-256-GCM, clé de 32 octets tirée au hasard."
+      },
+      {
+        "titre": "Le fichier .pli part par mail ou messagerie. La clé part à part, dans un lien ou un QR code",
+        "texte": "https://tmzvqs.github.io/Pli/#."
+      },
+      {
+        "titre": "Le soignant ouvre le lien et dépose le fichier",
+        "texte": "https://tmzvqs.github.io/Pli/ le déchiffre dans son navigateur (WebCrypto)."
+      }
+    ],
     "release": false,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "Medifiche",
@@ -408,7 +490,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "Carnet",
@@ -443,7 +526,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "MeloDyx-Desktop",
@@ -457,7 +541,9 @@ window.PROJETS = [
     ],
     "url": "https://github.com/TmzVQS/MeloDyx-Desktop",
     "etoiles": 0,
-    "images": [],
+    "images": [
+      "images/projets/MeloDyx-Desktop/1.webp"
+    ],
     "icone": null,
     "fonctions": [
       {
@@ -482,7 +568,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": true
   },
   {
     "nom": "Recomps",
@@ -528,7 +615,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "HyperOuieCloudIIIBazzite",
@@ -567,7 +655,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "Nutrifood",
@@ -620,7 +709,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "Pellicule",
@@ -675,7 +765,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "BazziteAutoUpdater",
@@ -727,7 +818,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "TestEcran",
@@ -738,7 +830,9 @@ window.PROJETS = [
     ],
     "url": "https://github.com/TmzVQS/TestEcran",
     "etoiles": 0,
-    "images": [],
+    "images": [
+      "images/projets/TestEcran/1.webp"
+    ],
     "icone": null,
     "fonctions": [
       {
@@ -751,7 +845,8 @@ window.PROJETS = [
       }
     ],
     "release": false,
-    "portrait": false
+    "portrait": false,
+    "vitrine": true
   },
   {
     "nom": "MeloDyx",
@@ -806,7 +901,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "Fichiers",
@@ -861,7 +957,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "PowerCap",
@@ -911,7 +1008,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "MinimalSteam",
@@ -966,7 +1064,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "Biblijeu",
@@ -981,9 +1080,27 @@ window.PROJETS = [
       "images/projets/Biblijeu/1.webp"
     ],
     "icone": null,
-    "fonctions": [],
+    "fonctions": [
+      {
+        "titre": "Répertorie",
+        "texte": "Un dossier de ROM (~/Documents/RetroArch/downloads/ROM, par exemple) est parcouru récursivement. Chaque fichier est rattaché à une console et nettoyé de ses parenthèses de dump. En parallèle, /Applications et ~/Applications sont lus pour y trouver les émulateurs installés et les jeux natifs."
+      },
+      {
+        "titre": "Lance",
+        "texte": "Un double-clic sur une vignette démarre l'émulateur adapté avec la ROM en argument. Le réglage « lancement direct » ajoute les options plein écran et sans interface quand l'émulateur les accepte — Dolphin démarre alors directement sur le jeu, DuckStation aussi, et ainsi de suite."
+      },
+      {
+        "titre": "Illustre",
+        "texte": "Les jaquettes rétro viennent de l'archive libretro, qui ne demande ni compte ni clé. Pour la Switch, les jeux Windows et les jeux macOS — que cette archive ne couvre pas — une clé SteamGridDB gratuite prend le relais."
+      },
+      {
+        "titre": "Sauvegarde",
+        "texte": "L'onglet « Sauvegarde » trouve où chaque émulateur range ses sauvegardes et les copie sur le disque de votre choix — à la demande, ou tout seul : toutes les X minutes, au lancement et à la fermeture. C'est toujours la partie la plus récente qui gagne, qu'elle soit sur le Mac ou sur le disque."
+      }
+    ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "SteamJaquettes",
@@ -1035,7 +1152,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "SaveSteam",
@@ -1047,16 +1165,18 @@ window.PROJETS = [
     ],
     "url": "https://github.com/TmzVQS/SaveSteam",
     "etoiles": 0,
-    "images": [],
+    "images": [
+      "images/projets/SaveSteam/1.webp"
+    ],
     "icone": "images/projets/SaveSteam/icone.webp",
     "fonctions": [
       {
         "titre": "",
-        "texte": "Scans every Steam library / drive for Proton prefixes and non-Steam game"
+        "texte": "Scans every Steam library / drive for Proton prefixes and non-Steam game folders, and resolves appids to game names and cover images."
       },
       {
         "titre": "",
-        "texte": "Manual and automatic backups (SaveSteam///), with a"
+        "texte": "Manual and automatic backups (SaveSteam///), with a rolling number of snapshots kept per game."
       },
       {
         "titre": "",
@@ -1064,7 +1184,7 @@ window.PROJETS = [
       },
       {
         "titre": "",
-        "texte": "Custom sources, for games whose saves live outside compatdata (Battle.net,"
+        "texte": "Custom sources, for games whose saves live outside compatdata (Battle.net, Ubisoft Connect, standalone launchers)."
       },
       {
         "titre": "",
@@ -1072,11 +1192,12 @@ window.PROJETS = [
       },
       {
         "titre": "",
-        "texte": "Native app window (GTK4/WebKitGTK 6, falling back to GTK3/WebKit2GTK 4.1,"
+        "texte": "Native app window (GTK4/WebKitGTK 6, falling back to GTK3/WebKit2GTK 4.1, then to a Chromium app window) over the same local server, so auto-backup keeps running in the background whether the window is open or not."
       }
     ],
     "release": false,
-    "portrait": false
+    "portrait": false,
+    "vitrine": true
   },
   {
     "nom": "windows-sync-horloge",
@@ -1087,11 +1208,27 @@ window.PROJETS = [
     ],
     "url": "https://github.com/TmzVQS/windows-sync-horloge",
     "etoiles": 0,
-    "images": [],
+    "images": [
+      "images/projets/windows-sync-horloge/1.webp"
+    ],
     "icone": null,
-    "fonctions": [],
+    "fonctions": [
+      {
+        "titre": "",
+        "texte": "Se relance automatiquement en administrateur si nécessaire (une fenêtre UAC s'affiche)."
+      },
+      {
+        "titre": "",
+        "texte": "Met le service de temps Windows (w32time) en démarrage automatique."
+      },
+      {
+        "titre": "Crée la tâche planifiée ResyncHorloge qui, 1 minute après chaque démarrage (le temps que le réseau soit prêt), lance",
+        "texte": "La tâche tourne sous le compte SYSTEM, sans fenêtre, sans avoir besoin d'être connecté."
+      }
+    ],
     "release": false,
-    "portrait": false
+    "portrait": false,
+    "vitrine": true
   },
   {
     "nom": "AtelierNX",
@@ -1141,7 +1278,8 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "ClairObscur",
@@ -1158,7 +1296,8 @@ window.PROJETS = [
     "icone": null,
     "fonctions": [],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "MacSleep",
@@ -1175,7 +1314,8 @@ window.PROJETS = [
     "icone": null,
     "fonctions": [],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   },
   {
     "nom": "Biblifilm",
@@ -1194,7 +1334,8 @@ window.PROJETS = [
     "icone": null,
     "fonctions": [],
     "release": true,
-    "portrait": false
+    "portrait": false,
+    "vitrine": false
   },
   {
     "nom": "DoomLauncher",
@@ -1222,7 +1363,7 @@ window.PROJETS = [
       },
       {
         "titre": "Choix de l'épisode",
-        "texte": "Ultimate DOOM, DOOM II, TNT, Plutonia, Freedoom, Heretic, Hexen…"
+        "texte": "Ultimate DOOM, DOOM II, TNT, Plutonia, Freedoom, Heretic, Hexen… Les extensions (SIGIL, SIGIL II, Master Levels, ou tout autre PWAD avec des cartes) sont lancées automatiquement avec le bon IWAD"
       },
       {
         "titre": "Mods optionnels",
@@ -1238,6 +1379,7 @@ window.PROJETS = [
       }
     ],
     "release": true,
-    "portrait": true
+    "portrait": true,
+    "vitrine": false
   }
 ];
