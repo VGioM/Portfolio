@@ -1,53 +1,61 @@
 // Généré par maj-projets.py — ne pas modifier à la main.
 window.PROJETS = [
   {
-    "nom": "Moni-sport",
-    "description": "Le sport au GPS pour Android, sans Google et sans compte : l'appli sport de Moni-vie",
-    "langage": "",
+    "nom": "DomoTech",
+    "description": "DomoTech (anciennement Entrepôt MacDroid et Dépôt) : applis Android, sauvegardes et photos chiffrées vers l'ordinateur, statistiques",
+    "langage": "Rust",
     "plateformes": [
-      "Android"
+      "Android",
+      "macOS",
+      "Linux",
+      "Windows"
     ],
-    "url": "https://github.com/TmzVQS/Moni-sport",
+    "url": "https://github.com/TmzVQS/DomoTech",
     "etoiles": 0,
     "images": [
-      "images/projets/Moni-sport/1.webp",
-      "images/projets/Moni-sport/2.webp",
-      "images/projets/Moni-sport/3.webp",
-      "images/projets/Moni-sport/4.webp"
+      "images/projets/DomoTech/1.webp",
+      "images/projets/DomoTech/2.webp",
+      "images/projets/DomoTech/3.webp",
+      "images/projets/DomoTech/4.webp",
+      "images/projets/DomoTech/5.webp"
     ],
     "icone": null,
     "fonctions": [
       {
-        "titre": "Enregistrer une activité au GPS",
-        "texte": "carte en direct, chrono, distance, allure ou vitesse, dénivelé, pause automatique, écran éteint. Ensuite : carte, profil d'altitude, chaque kilomètre, meilleurs efforts et records."
+        "titre": "📲 Téléphone",
+        "texte": "Surveille les dossiers de sauvegarde des trois applis et envoie ce qui est nouveau. Quand ? Au choix dans Réglages : dès qu'une sauvegarde est prête (les applis préviennent Entrepôt, sinon au plus tard dans l'heure), toutes les 1, 3, 6 ou 12 heures, une fois par jour à partir d'une heure choisie, ou seulement à la main. Affiche l'état de chaque ordinateur : en ligne, envoi en cours, injoignable, pas sur le Wi-Fi."
       },
       {
-        "titre": "Capteurs Bluetooth",
-        "texte": "cardio, cadence et vitesse vélo, puissance, foulée (Polar, Garmin, Wahoo, Decathlon…). Zones cardio de chaque sortie."
+        "titre": "🖥️ Plusieurs ordinateurs",
+        "texte": "Deux Mac, un PC sous Windows et Linux… : chaque ordinateur se jumelle avec son QR code (un PC en double démarrage compte pour deux). Chacun peut recevoir les envois automatiques ou seulement ceux faits à la main, et « Envoyer maintenant » demande à qui envoyer."
       },
       {
-        "titre": "Explorer",
-        "texte": "itinéraires balisés (GR, PR, VTT, véloroutes) et lieux de sport (salles, street workout, skateparks, piscines, escalade…) d'OpenStreetMap."
+        "titre": "💻 Ordinateur",
+        "texte": "Reçoit, range par appli et par date dans ~/Entrepôt MacDroid/ (emplacement réglable, par exemple sur un autre disque), garde tout. Icône dans la barre de menus (Mac, Windows), démarrage avec la session."
       },
       {
-        "titre": "Parcours",
-        "texte": "importez les fichiers GPX, KML, KMZ, TCX, FIT ou GeoJSON de Visorando, AllTrails, Komoot, Wikiloc, Strava, Garmin…, suivez-les pendant la sortie, ou laissez Moni-sport proposer trois boucles depuis là où vous êtes."
+        "titre": "📊 Statistiques",
+        "texte": "Sur l'ordinateur et sur le téléphone (onglet « Statistiques », calculées à partir des sauvegardes du téléphone lui-même, même sans ordinateur ni jumelage), par jour, semaine, mois ou année, avec récapitulatif, chiffres clés et comparaison avec la période d'avant. Graphiques en couleur au choix (barres, ligne, courbe, aire, camembert), avec moyenne et objectif ; un clic (ou un toucher) donne la valeur et mène au détail du jour. Le téléphone garde une copie pour les revoir quand l'ordinateur dort. NutriFood : calories, protéines/glucides/lipides, repères, repas, aliments, poids. MeloDyx : temps d'écoute, artistes et titres préférés, heures d'écoute, découvertes, playlists. Moni-vie : toutes les mesures (sommeil, cœur, poids, activité…) et le sport (distance et dénivelé des sorties GPS, une seule fois même si Health Connect les recopie). Moni-sport : le sport en tête (séances, distance, dénivelé, durée, comparés à la période d'avant), puis le détail par activité."
       },
       {
-        "titre": "Cartes hors ligne",
-        "texte": "pour les zones sans réseau."
+        "titre": "🗂️ Rangement",
+        "texte": "Sur l'ordinateur, chaque sauvegarde est rangée par année, mois et semaine : NutriFood/2026/12 - Décembre/Semaine 49 (30 nov. - 6 déc.)/. Moni-vie, MeloDyx (1.4.2) et NutriFood (1.1.4) rangent aussi leurs sauvegardes ainsi sur le téléphone ; Entrepôt les retrouve dans les sous-dossiers, même déplacés, et remet à sa place une sauvegarde égarée (par exemple une sauvegarde Moni-vie posée dans le dossier MeloDyx), sur l'ordinateur comme sur le téléphone."
       },
       {
-        "titre": "Séances",
-        "texte": "celles de votre montre (par Health Connect) et de l'Apple Watch (par l'appli iPhone, tracé GPS compris), avec les calories mesurées ou estimées."
+        "titre": "🔒 Moni-vie et Moni-sport chiffrés",
+        "texte": "Les sauvegardes Moni-vie et Moni-sport restent chiffrées sur l'ordinateur ; le mot de passe de sauvegarde de chaque appli est demandé une fois pour afficher les statistiques (et peut être retenu : dans le trousseau de l'ordinateur, et chiffré par le Keystore d'Android sur le téléphone)."
       },
       {
-        "titre": "Classement",
-        "texte": "facultatif (Podium) : des totaux par jour sous un pseudo, jamais de tracé."
+        "titre": "📅 Calendrier",
+        "texte": "Page « Calendrier » sur l'ordinateur : les rendez-vous de Calendrimoi (mois, jour choisi, à venir, répétitions, jours fériés). On peut aussi en ajouter, modifier ou supprimer : ils partent au téléphone à son prochain passage (même Wi-Fi), chiffrés avec le mot de passe de sauvegarde de Calendrimoi, et Calendrimoi les applique tout seul. Un rendez-vous modifié entre-temps sur le téléphone garde la version du téléphone."
+      },
+      {
+        "titre": "📂 Dossier « À ranger »",
+        "texte": "Une sauvegarde déposée à la main (clé USB, cloud…) est reconnue et rangée toute seule, même sans téléphone."
       }
     ],
-    "release": false,
-    "portrait": true,
+    "release": true,
+    "portrait": false,
     "vitrine": false
   },
   {
@@ -99,6 +107,116 @@ window.PROJETS = [
     ],
     "release": true,
     "portrait": false,
+    "vitrine": false
+  },
+  {
+    "nom": "Monivie",
+    "description": "Moni-vie : centre de santé Android sans Google ni GPS (Health Connect, Withings, iPhone, rapport PDF pour le médecin). Le sport est dans Moni-sport.",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android"
+    ],
+    "url": "https://github.com/TmzVQS/Monivie",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Monivie/1.webp",
+      "images/projets/Monivie/2.webp",
+      "images/projets/Monivie/3.webp",
+      "images/projets/Monivie/4.webp",
+      "images/projets/Monivie/5.webp",
+      "images/projets/Monivie/6.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "L'essentiel",
+        "texte": "en haut de l'écran, les mesures que vous choisissez (poids, pas, sommeil…) avec leur dernière valeur et la courbe des 30 derniers jours ; un appui ouvre le détail."
+      },
+      {
+        "titre": "Aujourd'hui",
+        "texte": "trois scores sur 100 (récupération, sommeil, effort) expliqués, la nuit en détail (profond, paradoxal, léger, éveils), puis chaque mesure comparée à votre moyenne des 30 derniers jours."
+      },
+      {
+        "titre": "Plus de 60 mesures",
+        "texte": "sommeil, fréquence cardiaque, VFC, tension, SpO₂, température, respiration, poids, masse grasse/musculaire/osseuse, hydratation, VO₂ max, pas, distance, calories, étages, exercice, apport calorique et macronutriments, glycémie…"
+      },
+      {
+        "titre": "Tendances et comparaisons",
+        "texte": "jour, semaine, mois, année ; période précédente, même période l'an dernier, 30 derniers jours, 12 derniers mois. Sur le long terme : tout l'historique mois par mois, comparaison avec il y a 1, 2, 3 ans et plus, avec vos débuts et la moyenne depuis le début, records haut et bas datés."
+      },
+      {
+        "titre": "Rapport pour le médecin",
+        "texte": "(PDF) : synthèse par catégorie avec évolution, tension classée selon les seuils de la Société européenne d'hypertension (mesure à domicile 135/85), tableau des mesures, sommeil et index d'apnées, courbes, vos notes. Envoi chiffré au soignant : le PDF part chiffré d'un côté, la clé de l'autre (lien ou QR code), ouvert dans le navigateur avec Pli. Ou envoi à Carnet : le téléphone relié une fois (un QR code), « Envoyer à … » range le rapport et les courbes dans votre dossier sur l'ordinateur du soignant ou de la famille. Export CSV de toutes les données."
+      },
+      {
+        "titre": "Séances",
+        "texte": "vos séances (course, vélo, natation, musculation…) venues de Health Connect (Moni-sport compris), de Withings ou de l'iPhone, sans doublon, avec bilan par semaine, mois ou année. Les calories brûlées sont celles de l'appareil quand il les mesure ; sinon Moni-vie les calcule d'après votre fréquence cardiaque (équation de Keytel), votre vitesse (équations de l'ACSM) ou le type d'activité (tables MET), et dit toujours comment. Une séance peut être ajoutée à la main et enregistrée aussi dans Health Connect."
+      },
+      {
+        "titre": "Saisie manuelle",
+        "texte": "tension, poids, glycémie, température, SpO₂… avec contrôle des valeurs."
+      },
+      {
+        "titre": "Sauvegarde chiffrée",
+        "texte": "tout Moni-vie (données, historique Health Connect, réglages, accès Withings) dans un seul fichier protégé par votre mot de passe. À envoyer vers Proton Drive ou ailleurs en un geste, ou automatique chaque jour vers un dossier et/ou un NAS (WebDAV). Restauration sur un nouveau téléphone."
+      }
+    ],
+    "release": true,
+    "portrait": true,
+    "vitrine": false
+  },
+  {
+    "nom": "Moni-sport",
+    "description": "Le sport au GPS pour Android, sans Google et sans compte : l'appli sport de Moni-vie",
+    "langage": "",
+    "plateformes": [
+      "Android"
+    ],
+    "url": "https://github.com/TmzVQS/Moni-sport",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Moni-sport/1.webp",
+      "images/projets/Moni-sport/2.webp",
+      "images/projets/Moni-sport/3.webp",
+      "images/projets/Moni-sport/4.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "Enregistrer une activité au GPS",
+        "texte": "carte en direct, chrono, distance, allure ou vitesse, dénivelé, pause automatique, écran éteint. Ensuite : carte, profil d'altitude, chaque kilomètre, meilleurs efforts et records."
+      },
+      {
+        "titre": "Capteurs Bluetooth",
+        "texte": "cardio, cadence et vitesse vélo, puissance, foulée (Polar, Garmin, Wahoo, Decathlon…). Zones cardio de chaque sortie."
+      },
+      {
+        "titre": "Explorer",
+        "texte": "itinéraires balisés (GR, PR, VTT, véloroutes) et lieux de sport (salles, street workout, skateparks, piscines, escalade…) d'OpenStreetMap. Les catégories se cochent dans une liste, et Autour de moi cherche dans un rayon de 1 à 100 km, même appli fermée ou écran verrouillé (une notification dit quand c'est fini)."
+      },
+      {
+        "titre": "Débuter",
+        "texte": "se lancer selon son niveau (jamais fait, un peu, régulier) : comment ça se passe, ce qu'il faut prévoir, quatre semaines pour progresser, sécurité, et où pratiquer près de soi."
+      },
+      {
+        "titre": "Sauvegarde",
+        "texte": "chiffrée, envoyée et lue par DomoTech (statistiques sport sur le téléphone et l'ordinateur)."
+      },
+      {
+        "titre": "Parcours",
+        "texte": "importez les fichiers GPX, KML, KMZ, TCX, FIT ou GeoJSON de Visorando, AllTrails, Komoot, Wikiloc, Strava, Garmin…, suivez-les pendant la sortie, ou laissez Moni-sport proposer trois boucles depuis là où vous êtes."
+      },
+      {
+        "titre": "Cartes hors ligne",
+        "texte": "pour les zones sans réseau."
+      },
+      {
+        "titre": "Séances",
+        "texte": "celles de votre montre (par Health Connect) et de l'Apple Watch (par l'appli iPhone, tracé GPS compris), avec les calories mesurées ou estimées."
+      }
+    ],
+    "release": true,
+    "portrait": true,
     "vitrine": false
   },
   {
@@ -173,8 +291,8 @@ window.PROJETS = [
     "icone": null,
     "fonctions": [
       {
-        "titre": "Mois, Agenda, Jour",
-        "texte": "grille du mois avec les évènements, liste des jours à venir, journée heure par heure (touchez un créneau vide pour y ajouter un rendez-vous)."
+        "titre": "Année, Mois, Semaine, Jour, Agenda",
+        "texte": "l'année entière d'un coup d'œil (touchez le titre du mois ; les jours chargés sont marqués), grille du mois avec les évènements, semaine heure par heure sur 7 colonnes, journée heure par heure (touchez un créneau vide pour y ajouter un rendez-vous), liste des jours à venir."
       },
       {
         "titre": "Évènements complets",
@@ -185,142 +303,28 @@ window.PROJETS = [
         "texte": "Modifier ou supprimer seulement une date d'une série, celle-ci et les suivantes, ou toute la série."
       },
       {
-        "titre": "Rappels",
-        "texte": "à l'heure exacte, avec « Rappeler plus tard » dans la notification."
+        "titre": "Temps de trajet",
+        "texte": "donnez un lieu (« Nice ») et un départ (« Hyères », votre position GPS, ou votre départ habituel des Réglages) ; Calendrimoi indique la durée en voiture (hors circulation), à vélo ou à pied, la distance, l'heure à laquelle partir, propose un rappel avant de partir, et « Y aller avec mon GPS » ouvre l'appli de votre choix (Waze, Google Maps, OsmAnd, Organic Maps…). En tapant une adresse, les rues du même nom les plus proches sont proposées avec leur code postal et leur ville. Calcul par OpenStreetMap (Photon, Nominatim et OSRM), sans identifiant."
       },
       {
-        "titre": "Jours fériés",
-        "texte": "français, calculés sans Internet."
+        "titre": "« Il est l'heure de partir »",
+        "texte": "pour les rendez-vous qui ont un lieu, une alerte à l'heure où il faut partir (trajet recalculé dans les heures qui précèdent), avec « Y aller » pour lancer votre GPS. Réglages › Temps de trajet."
       },
       {
-        "titre": "Recherche",
-        "texte": "dans les titres, lieux et notes."
-      },
-      {
-        "titre": "4 widgets",
-        "texte": "prochain rendez-vous (petit, il en montre plus si on l'agrandit), aujourd'hui (une bande), agenda (défile), mois. Ajout en un geste depuis Réglages › Widgets."
+        "titre": "Rappels d'un geste",
+        "texte": "15 min, 30 min, 1 h, 1 jour, 2 jours avant (plusieurs à la fois), et autant de rappels par défaut que vous voulez."
       },
       {
         "titre": "",
-        "texte": "Thème clair ou sombre, numéros de semaine, durée par défaut."
+        "texte": "Dans « Plus d'options », un titre comme « Garage mercredi 8h30 à Toulon » est compris lui aussi."
+      },
+      {
+        "titre": "Rappels",
+        "texte": "à l'heure exacte, avec « Rappeler plus tard » dans la notification."
       }
     ],
     "release": true,
     "portrait": false,
-    "vitrine": false
-  },
-  {
-    "nom": "DomoTech",
-    "description": "DomoTech (anciennement Entrepôt MacDroid et Dépôt) : applis Android, sauvegardes et photos chiffrées vers l'ordinateur, statistiques",
-    "langage": "Kotlin",
-    "plateformes": [
-      "Android",
-      "macOS",
-      "Linux",
-      "Windows"
-    ],
-    "url": "https://github.com/TmzVQS/DomoTech",
-    "etoiles": 0,
-    "images": [
-      "images/projets/DomoTech/1.webp",
-      "images/projets/DomoTech/2.webp",
-      "images/projets/DomoTech/3.webp",
-      "images/projets/DomoTech/4.webp",
-      "images/projets/DomoTech/5.webp"
-    ],
-    "icone": null,
-    "fonctions": [
-      {
-        "titre": "📲 Téléphone",
-        "texte": "Surveille les dossiers de sauvegarde des trois applis et envoie ce qui est nouveau. Quand ? Au choix dans Réglages : dès qu'une sauvegarde est prête (les applis préviennent Entrepôt, sinon au plus tard dans l'heure), toutes les 1, 3, 6 ou 12 heures, une fois par jour à partir d'une heure choisie, ou seulement à la main. Affiche l'état de chaque ordinateur : en ligne, envoi en cours, injoignable, pas sur le Wi-Fi."
-      },
-      {
-        "titre": "🖥️ Plusieurs ordinateurs",
-        "texte": "Deux Mac, un PC sous Windows et Linux… : chaque ordinateur se jumelle avec son QR code (un PC en double démarrage compte pour deux). Chacun peut recevoir les envois automatiques ou seulement ceux faits à la main, et « Envoyer maintenant » demande à qui envoyer."
-      },
-      {
-        "titre": "💻 Ordinateur",
-        "texte": "Reçoit, range par appli et par date dans ~/Entrepôt MacDroid/ (emplacement réglable, par exemple sur un autre disque), garde tout. Icône dans la barre de menus (Mac, Windows), démarrage avec la session."
-      },
-      {
-        "titre": "📊 Statistiques",
-        "texte": "Sur l'ordinateur et sur le téléphone (onglet « Statistiques », calculées à partir des sauvegardes du téléphone lui-même, même sans ordinateur ni jumelage), par jour, semaine, mois ou année, avec récapitulatif, chiffres clés et comparaison avec la période d'avant. Graphiques en couleur au choix (barres, ligne, courbe, aire, camembert), avec moyenne et objectif ; un clic (ou un toucher) donne la valeur et mène au détail du jour. Le téléphone garde une copie pour les revoir quand l'ordinateur dort. NutriFood : calories, protéines/glucides/lipides, repères, repas, aliments, poids. MeloDyx : temps d'écoute, artistes et titres préférés, heures d'écoute, découvertes, playlists. Moni-vie : toutes les mesures (sommeil, cœur, poids, activité…) et le sport (distance et dénivelé des sorties GPS, une seule fois même si Health Connect les recopie)."
-      },
-      {
-        "titre": "🗂️ Rangement",
-        "texte": "Sur l'ordinateur, chaque sauvegarde est rangée par année, mois et semaine : NutriFood/2026/12 - Décembre/Semaine 49 (30 nov. - 6 déc.)/. Moni-vie, MeloDyx (1.4.2) et NutriFood (1.1.4) rangent aussi leurs sauvegardes ainsi sur le téléphone ; Entrepôt les retrouve dans les sous-dossiers, même déplacés, et remet à sa place une sauvegarde égarée (par exemple une sauvegarde Moni-vie posée dans le dossier MeloDyx), sur l'ordinateur comme sur le téléphone."
-      },
-      {
-        "titre": "🔒 Moni-vie chiffré",
-        "texte": "Les sauvegardes Moni-vie restent chiffrées sur l'ordinateur ; le mot de passe de sauvegarde est demandé une fois pour afficher les statistiques (et peut être retenu : dans le trousseau de l'ordinateur, et chiffré par le Keystore d'Android sur le téléphone)."
-      },
-      {
-        "titre": "📂 Dossier « À ranger »",
-        "texte": "Une sauvegarde déposée à la main (clé USB, cloud…) est reconnue et rangée toute seule, même sans téléphone."
-      },
-      {
-        "titre": "🌙 Quand l'ordinateur dort",
-        "texte": "Un ordinateur en veille ne reçoit rien. Sur Mac, l'Entrepôt peut le réveiller chaque nuit à 3 h pour 20 minutes : le téléphone le sait et envoie juste après."
-      }
-    ],
-    "release": true,
-    "portrait": false,
-    "vitrine": false
-  },
-  {
-    "nom": "Monivie",
-    "description": "Moni-vie : centre de santé Android sans Google (Health Connect, Withings, Apple Santé, rapport PDF pour le médecin)",
-    "langage": "Kotlin",
-    "plateformes": [
-      "Android"
-    ],
-    "url": "https://github.com/TmzVQS/Monivie",
-    "etoiles": 0,
-    "images": [
-      "images/projets/Monivie/1.webp",
-      "images/projets/Monivie/2.webp",
-      "images/projets/Monivie/3.webp",
-      "images/projets/Monivie/4.webp",
-      "images/projets/Monivie/5.webp",
-      "images/projets/Monivie/6.webp"
-    ],
-    "icone": null,
-    "fonctions": [
-      {
-        "titre": "L'essentiel",
-        "texte": "en haut de l'écran, les mesures que vous choisissez (poids, pas, sommeil…) avec leur dernière valeur et la courbe des 30 derniers jours ; un appui ouvre le détail."
-      },
-      {
-        "titre": "Aujourd'hui",
-        "texte": "trois scores sur 100 (récupération, sommeil, effort) expliqués, la nuit en détail (profond, paradoxal, léger, éveils), puis chaque mesure comparée à votre moyenne des 30 derniers jours."
-      },
-      {
-        "titre": "Plus de 60 mesures",
-        "texte": "sommeil, fréquence cardiaque, VFC, tension, SpO₂, température, respiration, poids, masse grasse/musculaire/osseuse, hydratation, VO₂ max, pas, distance, calories, étages, exercice, apport calorique et macronutriments, glycémie…"
-      },
-      {
-        "titre": "Tendances et comparaisons",
-        "texte": "jour, semaine, mois, année ; période précédente, même période l'an dernier, 30 derniers jours, 12 derniers mois. Sur le long terme : tout l'historique mois par mois, comparaison avec il y a 1, 2, 3 ans et plus, avec vos débuts et la moyenne depuis le début, records haut et bas datés."
-      },
-      {
-        "titre": "Rapport pour le médecin",
-        "texte": "(PDF) : synthèse par catégorie avec évolution, tension classée selon les seuils de la Société européenne d'hypertension (mesure à domicile 135/85), tableau des mesures, sommeil et index d'apnées, courbes, vos notes. Envoi chiffré au soignant : le PDF part chiffré d'un côté, la clé de l'autre (lien ou QR code), ouvert dans le navigateur avec Pli. Ou envoi à Carnet : le téléphone relié une fois (un QR code), « Envoyer à … » range le rapport et les courbes dans votre dossier sur l'ordinateur du soignant ou de la famille. Export CSV de toutes les données."
-      },
-      {
-        "titre": "Enregistrer une activité au GPS",
-        "texte": "comme Strava mais sans compte : course, trail, marche, rando, vélo, VTT, roller, skate, ski, kayak… Carte en direct, gros chrono, distance, allure ou vitesse, dénivelé (baromètre du téléphone s'il en a un), pause automatique quand vous vous arrêtez, et l'enregistrement continue écran éteint. Ensuite : la carte de la sortie, le profil d'altitude, chaque kilomètre (allure, D+, pouls), vos meilleurs efforts (1 km, 5 km, 10 km, semi…) et vos records."
-      },
-      {
-        "titre": "Explorer autour de soi",
-        "texte": "sur la carte, les itinéraires balisés (GR, PR, circuits VTT, véloroutes, parcours santé) et les lieux de sport : salles, street workout, skateparks, piscines, escalade, terrains, pistes d'athlétisme, parcs, points d'eau, avec adresse, horaires, revêtement, éclairage… (données OpenStreetMap). Un itinéraire se garde en un geste, avec son dénivelé."
-      },
-      {
-        "titre": "Parcours",
-        "texte": "gardez ceux d'OpenStreetMap, de vos sorties, ou importez ceux de Visorando, AllTrails, Komoot, Wikiloc, UtagawaVTT, Strava, Garmin… (fichiers GPX, KML, KMZ, TCX, FIT, GeoJSON : « Ouvrir avec » ou « Partager » → Moni-vie). Puis suivez-les pendant l'enregistrement (distance restante, alerte hors parcours), exportez-les en GPX ou ouvrez-les dans Organic Maps."
-      }
-    ],
-    "release": true,
-    "portrait": true,
     "vitrine": false
   },
   {
@@ -343,7 +347,7 @@ window.PROJETS = [
       },
       {
         "titre": "📦 Fichiers .ipa",
-        "texte": "Re-signe un .ipa avec ton compte (un petit projet « coquille » fait créer le profil par Xcode). Identifiant de bundle modifiable, extensions retirées."
+        "texte": "Re-signe un .ipa avec ton compte (un petit projet « coquille » fait créer le profil par Xcode). L'assistant lui donne un identifiant à toi ; extensions retirées."
       },
       {
         "titre": "📶 Par le Wi-Fi",
@@ -355,7 +359,7 @@ window.PROJETS = [
       },
       {
         "titre": "⏰ Automatique",
-        "texte": "Un agent launchd vérifie toutes les 30 min et à l'ouverture de session. Réglable : re-signer quand il reste moins de 6 h à 6 jours (24 h par défaut)."
+        "texte": "Un agent launchd vérifie toutes les 30 min et à l'ouverture de session. Réglable : re-signer tous les 1 à 6 jours (3 par défaut)."
       },
       {
         "titre": "📱 Plusieurs appareils, plusieurs Mac",
@@ -597,6 +601,18 @@ window.PROJETS = [
     "icone": null,
     "fonctions": [
       {
+        "titre": "🎧 Lecteur complet",
+        "texte": "Volume (molette, sourdine), choix de la sortie audio, égaliseur 10 bandes à glisser avec préréglages, pré-amplification, renfort des basses, balance, mono, égaliseur de volume, fondu enchaîné, vitesse, minuterie de sommeil, paroles synchronisées."
+      },
+      {
+        "titre": "⌨️ Clavier et touches multimédia",
+        "texte": "Espace, flèches, ⌘↑/⌘↓ pour le volume… (? affiche la liste). Les touches lecture/suivant du clavier, le centre de contrôle de macOS, le volet multimédia de Windows et MPRIS sous Linux pilotent MéloDyx."
+      },
+      {
+        "titre": "🎨 Apparence",
+        "texte": "Clair, sombre ou automatique, 8 couleurs d'accent, 4 tailles de texte ; bibliothèque en tableau triable (titre, artiste, album, durée, écoutes), grilles d'albums et d'artistes."
+      },
+      {
         "titre": "🔍 Recherche et téléchargement",
         "texte": "YouTube Music via yt-dlp, en M4A, Opus ou MP3, avec titre, artiste, année et pochette intégrés."
       },
@@ -727,7 +743,7 @@ window.PROJETS = [
     "fonctions": [
       {
         "titre": "🍲 Recettes",
-        "texte": "Près de 7 000 recettes de 103 cuisines du monde (Wikilivres en français, et les livres de cuisine Wikibooks anglais, espagnol, italien et allemand traduits), dont 2 500 avec photo, hors connexion. Recherche par nom ou avec tes ingrédients : celles qui les ont tous d'abord, puis celles qui en ont une partie (« avec banane · sans chantilly »). L'accueil propose d'abord ton objectif et des idées pour aujourd'hui, puis les catégories à parcourir : type de plat, cuisines du monde, végétarien, favoris."
+        "texte": "Près de 7 000 recettes de 103 cuisines du monde (Wikilivres en français, et les livres de cuisine Wikibooks anglais, espagnol, italien et allemand traduits), toutes avec une photo (celle du plat, ou à défaut d'un plat semblable, c'est alors écrit), hors connexion. Recherche par nom ou avec tes ingrédients : celles qui les ont tous d'abord, puis celles qui en ont une partie (« avec banane · sans chantilly »). L'accueil propose d'abord ton objectif et des idées pour aujourd'hui, puis les catégories à parcourir : type de plat, cuisines du monde, végétarien, favoris."
       },
       {
         "titre": "👩‍🍳 Cuisiner",
@@ -743,15 +759,15 @@ window.PROJETS = [
       },
       {
         "titre": "💡 Conseils",
-        "texte": "Ce qu'il reste à manger aujourd'hui, bilan des 7 derniers jours, idées de recettes qui comblent ce qui manque, aliments à privilégier pour ton objectif, conseils sur chaque produit scanné."
+        "texte": "Ce qu'il reste à manger aujourd'hui, bilan des 7 derniers jours, idées de recettes qui comblent ce qui manque (nouvelles chaque jour, différentes pour chacun), aliments à privilégier pour ton objectif, conseils sur chaque produit scanné."
       },
       {
         "titre": "📷 Scanner",
-        "texte": "Code-barres lu sur le téléphone (sans Google) ; fiche Open Food Facts : Nutri-Score, NOVA, Green-Score, huile de palme, végétarien/végétalien, repères pour 100 g, allergènes et traces, additifs, ingrédients, et produits similaires mieux notés. Lampe pour les rayons sombres."
+        "texte": "Code-barres lu sur le téléphone (sans Google) ; fiche Open Food Facts : Nutri-Score, NOVA, Green-Score, huile de palme, végétarien/végétalien, repères pour 100 g, allergènes et traces, additifs, ingrédients, et produits similaires mieux notés. Lampe pour les rayons sombres. Produit inconnu : tableau nutritionnel lu en photo (sur le téléphone), pour le noter tout de suite ou l'ajouter à Open Food Facts."
       },
       {
         "titre": "📒 Journal",
-        "texte": "Repas du jour et calories, protéines, glucides, lipides par rapport à tes objectifs, les 7 derniers jours. Ajout depuis plus de 2 000 aliments (table Ciqual de l'ANSES), un produit scanné, une recette (« J'en ai mangé ») ou une photo du repas : Nutrifood propose les plats qui ressemblent le plus (analyse sur le téléphone), tu choisis et ajustes la portion. Touche une ligne pour la modifier (nom, quantité, repas)."
+        "texte": "Repas du jour et calories, protéines, glucides, lipides par rapport à tes objectifs, les 7 derniers jours. Eau au verre près. Repas habituels et « comme hier » en une touche. Ajout depuis plus de 2 000 aliments (table Ciqual de l'ANSES), un produit scanné, une recette (« J'en ai mangé ») ou une photo du repas : Nutrifood propose les plats qui ressemblent le plus (analyse sur le téléphone), tu choisis et ajustes la portion. Touche une ligne pour la modifier (nom, quantité, repas)."
       },
       {
         "titre": "📊 Statistiques",
