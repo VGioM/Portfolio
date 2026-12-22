@@ -173,6 +173,16 @@ def telecharger_url(url: str, chemin: str, sortie: Path, largeur: int, silencieu
             return False
 
 
+def miniature(image: Path, taille: int = 720) -> None:
+    """Copie réduite pour les cartes (dossier mini/ à côté de l'image) : le site l'affiche dans les listes."""
+    from PIL import Image
+    dossier = image.parent / "mini"
+    dossier.mkdir(exist_ok=True)
+    with Image.open(image) as im:
+        im.thumbnail((taille, taille))
+        im.save(dossier / image.name, "WEBP", quality=80, method=6)
+
+
 def est_portrait(image: Path) -> bool:
     from PIL import Image
     with Image.open(image) as im:
@@ -209,6 +219,8 @@ def main():
                 imgs.append(sortie.relative_to(ICI).as_posix())
                 de_la_vitrine = True
                 print("  capture de la vitrine")
+        for img in imgs:
+            miniature(ICI / img)
         ico = None
         if icone and telecharger(nom, branche, icone, dossier / "icone.webp", 160):
             ico = (dossier / "icone.webp").relative_to(ICI).as_posix()

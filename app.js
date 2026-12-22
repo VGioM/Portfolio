@@ -75,6 +75,9 @@
     );
   }
 
+  // Les cartes affichent la miniature (720 px au plus, dossier mini/) : bien plus légère à afficher que la capture entière.
+  const mini = src => src.replace(/\/(\d+\.webp)$/, "/mini/$1");
+
   function couverture(p) {
     const [c1, c2] = degrade(p.nom);
     const style = `--c1:${c1};--c2:${c2}`;
@@ -84,12 +87,12 @@
     }
     if (p.portrait && p.images.length >= 3) {
       return el("div", { class: "couverture trio", style },
-        p.images.slice(0, 3).map(src => el("img", { src, alt: "", loading: "lazy" })));
+        p.images.slice(0, 3).map(src => el("img", { src: mini(src), alt: "", loading: "lazy" })));
     }
     if (p.portrait) {
-      return el("div", { class: "couverture seule", style }, el("img", { src: p.images[0], alt: "", loading: "lazy" }));
+      return el("div", { class: "couverture seule", style }, el("img", { src: mini(p.images[0]), alt: "", loading: "lazy" }));
     }
-    return el("div", { class: "couverture paysage" + (p.vitrine ? " ajustee" : ""), style }, el("img", { src: p.images[0], alt: "", loading: "lazy" }));
+    return el("div", { class: "couverture paysage" + (p.vitrine ? " ajustee" : ""), style }, el("img", { src: mini(p.images[0]), alt: "", loading: "lazy" }));
   }
 
   function carteProjet(p) {
