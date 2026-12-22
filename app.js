@@ -341,18 +341,31 @@
 })();
 
 // ---------- Fond animé de l'accueil et des en-têtes (Mes projets, Projet loisir) ----------
-// La mer au pied du coucher de soleil : vagues néon qui suivent la souris ; sans souris (téléphone), la bosse se promène toute seule.
+// La mer au pied du coucher de soleil : une bosse de vague se promène toute seule ; elle suit la souris
+// seulement quand celle-ci passe sur l'eau. Un clic ou un toucher lance une onde.
+// Les variables CSS (hauteur de la mer, couleurs de l'ambiance) sont lues une fois, puis à chaque changement
+// de taille ou d'ambiance : jamais à chaque image, pour ne pas ralentir les transitions du ciel.
 document.querySelectorAll(".hero, .entete-page").forEach(zone => {
   const toile = zone.querySelector(".hero-vagues");
   if (!toile) return;
   const ctx = toile.getContext("2d");
+  const lueur = zone.querySelector(".hero-lueur") || zone;   // seule la lueur dépend de la souris : on n'écrit que sur elle
   const calme = matchMedia("(prefers-reduced-motion: reduce)");
   const petite = zone.classList.contains("entete-page");
   const NB = petite ? 7 : 10;             // nombre de lignes de vague
   let l = 0, h = 0, t = 0, enCours = false, visible = true, derMvt = -1e9;
   const souris = { x: -1e4, y: -1e4, cx: -1e4, cy: -1e4, force: 0, cible: 0 };
   const ondes = [];                       // un clic ou un toucher lance une onde qui s'éloigne
-  const coul = {};                        // couleurs actuelles des vagues
+  const coul = {}, cible = {};            // couleurs actuelles des vagues, et celles de l'ambiance en cours
+  let mer = 120, teinteAffichee = null;
+  function lireStyles() {
+    mer = parseFloat(getComputedStyle(zone).getPropertyValue("--mer")) || 120;
+    const cs = getComputedStyle(document.documentElement);
+    for (const n of ["vh1", "vh2", "vs", "vl"]) {
+      const v = parseFloat(cs.getPropertyValue("--" + n));
+      if (!isNaN(v)) { cible[n] = v; if (coul[n] == null) coul[n] = v; }
+    }
+  }
 
   function taille() {
     const r = toile.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
@@ -375,15 +388,9 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
     souris.cx += (souris.x - souris.cx) * .08;
     souris.cy += (souris.y - souris.cy) * .08;
     souris.force += (souris.cible - souris.force) * .05;
-    const mer = parseFloat(getComputedStyle(zone).getPropertyValue("--mer")) || 120;  // hauteur de la mer
-    const haut = h - mer;
+    const haut = h - mer;                                            // ligne d'horizon
     const decal = souris.cx > 0 ? (souris.cx / l - .5) * 30 : 0;      // la souris décale un peu les teintes
-    // couleurs des vagues selon l'ambiance (variables CSS), rejointes en douceur quand on change d'ambiance
-    const cs = getComputedStyle(document.documentElement);
-    for (const n of ["vh1", "vh2", "vs", "vl"]) {
-      const v = parseFloat(cs.getPropertyValue("--" + n));
-      if (!isNaN(v)) coul[n] = coul[n] == null ? v : coul[n] + (v - coul[n]) * .03;
-    }
+    for (const n in cible) coul[n] += (cible[n] - coul[n]) * .03;    // nouvelle ambiance : couleurs rejointes en douceur
     const pas = Math.max(12, l / 90);
     for (const o of ondes) o.t += calme.matches ? 1 / 240 : 1 / 60;
     while (ondes.length && ondes[0].t > 2.2) ondes.shift();
@@ -422,7 +429,8 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
       ctx.lineWidth = 2 + 6 * k; ctx.strokeStyle = `hsl(${coul.vh1 + decal} ${coul.vs}% ${Math.min(coul.vl + 3, 97)}% / ${.32 * k * k})`;
       ctx.beginPath(); ctx.ellipse(o.x, Math.max(haut, o.y), o.t * vit, o.t * vit * .25, 0, 0, Math.PI * 2); ctx.stroke();
     }
-    zone.style.setProperty("--teinte-souris", `${decal}deg`);
+    const td = Math.round(decal / 3) * 3;   // ne touche au style que si la teinte change vraiment
+    if (td !== teinteAffichee) { teinteAffichee = td; lueur.style.setProperty("--teinte-souris", `${td}deg`); }
   }
 
   function boucle() {
@@ -439,10 +447,13 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
 
   zone.addEventListener("pointermove", e => {
     const r = zone.getBoundingClientRect();
-    souris.x = e.clientX - r.left; souris.y = e.clientY - r.top; souris.cible = 1; derMvt = performance.now();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    lueur.style.setProperty("--mx", `${x}px`);
+    lueur.style.setProperty("--my", `${y}px`);
+    // au-dessus de l'eau, la souris ne retient pas la vague : elle continue de se promener
+    if (y < h - mer - 30) { derMvt = -1e9; zone.classList.add("survol"); return; }
+    souris.x = x; souris.y = y; souris.cible = 1; derMvt = performance.now();
     if (souris.cx < -1e3) { souris.cx = souris.x; souris.cy = souris.y; }
-    zone.style.setProperty("--mx", `${souris.x}px`);
-    zone.style.setProperty("--my", `${souris.y}px`);
     zone.classList.add("survol");
   });
   zone.addEventListener("pointerdown", e => {
@@ -452,11 +463,13 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
   }, { passive: true });
   zone.addEventListener("pointerleave", () => { souris.cible = 0; derMvt = -1e9; zone.classList.remove("survol"); });
 
-  new ResizeObserver(() => { taille(); relancer(); if (!enCours) dessiner(); }).observe(toile);
+  new ResizeObserver(() => { taille(); lireStyles(); relancer(); if (!enCours) dessiner(); }).observe(toile);
+  new MutationObserver(lireStyles).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; relancer(); }).observe(zone);
   document.addEventListener("visibilitychange", relancer);
   calme.addEventListener("change", relancer);
   taille();
+  lireStyles();
   relancer();
 });
 

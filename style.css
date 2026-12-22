@@ -871,7 +871,7 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 /* =====================================================================
    Trois ambiances au choix (bouton de l'en-tête) : jour, soir, nuit.
    Le ciel et la mer passent d'une ambiance à l'autre en fondu, le soleil
-   monte ou se couche, la lune et les étoiles se lèvent la nuit.
+   monte ou redescend sur l'horizon, les étoiles s'allument la nuit.
    ===================================================================== */
 :root { --vh1: 330; --vh2: 190; --vs: 95; --vl: 72; }         /* couleurs des vagues (lues par app.js) */
 [data-theme=jour] { --vh1: 192; --vh2: 186; --vs: 85; --vl: 97; }
@@ -909,24 +909,20 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 [data-theme=soir] .ciel-etoiles { opacity: .25; transition-delay: 0s; }
 [data-theme=nuit] .ciel-etoiles { opacity: 1; }
 
-/* Soleil : haut le jour, posé sur l'horizon le soir, couché la nuit */
+/* Soleil : haut le jour, à moitié couché le soir et la nuit (plus rose et lumineux la nuit).
+   Seul transform est animé, sur une couche à part : le déplacement reste fluide même si la page travaille. */
 .soleil {
-  --monte: -170px; --couche: 380px;
-  transition: transform 3s cubic-bezier(.45, 0, .2, 1), filter 3s, opacity 1.2s;
+  --monte: -170px;
+  will-change: transform; backface-visibility: hidden;
+  transition: transform 2.6s cubic-bezier(.4, 0, .2, 1);
 }
-.entete-page .soleil { --monte: -80px; --couche: 220px; }
-[data-theme=jour] .soleil { transform: translateY(var(--monte)); filter: drop-shadow(0 0 40px rgb(255 241 168 / .8)) saturate(.85) brightness(1.08); }
-[data-theme=nuit] .soleil { transform: translateY(var(--couche)); opacity: 0; transition: transform 3s cubic-bezier(.45, 0, .2, 1), filter 3s, opacity 1s 2s; }
-
-/* Lune */
-.lune {
-  position: absolute; right: 30%; top: 70px; width: 70px; height: 70px; border-radius: 50%;
-  box-shadow: inset -18px 7px 0 0 #FFF1C9; filter: drop-shadow(0 0 14px rgb(255 241 201 / .6));
-  opacity: 0; transform: translateY(70px) rotate(-20deg);
-  transition: opacity 1.2s ease, transform 2.5s cubic-bezier(.2, .7, .2, 1);
+.soleil::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity 2.5s ease;
+  background: linear-gradient(#FFD36E 10%, #FF8A5B 50%, #FF3D8B 80%);
 }
-.entete-page .lune { right: 34%; top: 36px; width: 52px; height: 52px; box-shadow: inset -13px 5px 0 0 #FFF1C9; }
-[data-theme=nuit] .lune { opacity: 1; transform: rotate(-20deg); transition: opacity 2s ease 1.2s, transform 3s cubic-bezier(.2, .7, .2, 1) 1.2s; }
+.entete-page .soleil { --monte: -80px; }
+[data-theme=jour] .soleil { transform: translateY(var(--monte)); }
+[data-theme=nuit] .soleil::after { opacity: 1; }
 
 /* Palmiers : silhouettes le jour et le soir, contour néon la nuit */
 .palmier { stroke: transparent; stroke-width: 1.6; filter: drop-shadow(0 0 6px rgb(255 61 139 / 0)); transition: fill 2s, stroke 2s, filter 2s; }
@@ -965,13 +961,11 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 
 /* Pendant un changement d'ambiance, toute la page change de couleur en douceur (le ciel a ses propres transitions) */
 html.changement body, html.changement :not(.hero-fond, .hero-fond *, .ambiance, .ambiance *) {
-  transition: background-color 1.5s ease, color 1.5s ease, border-color 1.5s ease, box-shadow 1.5s ease, text-shadow 1.5s ease !important;
+  transition: background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease !important;
 }
 
-@media (max-width: 900px) { .lune { right: 38%; } }
 @media (max-width: 640px) {
-  .soleil, .entete-page .soleil { --monte: -70px; --couche: 200px; }
-  .lune, .entete-page .lune { right: 46%; top: 24px; width: 46px; height: 46px; box-shadow: inset -12px 5px 0 0 #FFF1C9; }
+  .soleil, .entete-page .soleil { --monte: -70px; }
 }
 
 /* Titres néon des pages (comme « Sans pub » sur la vitrine) */
@@ -979,4 +973,3 @@ html.changement body, html.changement :not(.hero-fond, .hero-fond *, .ambiance, 
 .entete-page .pilule { margin-top: -.3rem; }
 .neon-petit { font-size: clamp(2rem, 4vw, 2.7rem); margin-bottom: .6rem; }
 [data-theme=jour] .chiffres div { background: rgb(255 246 239 / .88); }
-@media (max-width: 640px) { .lune, .entete-page .lune { right: 10%; } }
