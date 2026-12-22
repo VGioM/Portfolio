@@ -13,11 +13,11 @@
   const info = p => INFOS[p.nom] || {};
   const titre = p => info(p).titre || p.nom;
   const COULEURS_PLATEFORME = {
-    Android: "#16a34a", macOS: "#6366f1", Linux: "#d97706", Windows: "#0284c7", Web: "#db2777",
+    Android: "#0E8A91", macOS: "#D6246E", Linux: "#C2620A", Windows: "#3F63D8", Web: "#8A4FE0",
   };
   const DEGRADES = [
-    ["#6366f1", "#8b5cf6"], ["#0ea5e9", "#14b8a6"], ["#f43f5e", "#f97316"],
-    ["#8b5cf6", "#ec4899"], ["#14b8a6", "#22c55e"], ["#f97316", "#eab308"],
+    ["#FF3D8B", "#FFC98A"], ["#34C3C9", "#8EB1FF"], ["#C9A0FF", "#FF3D8B"],
+    ["#2B2340", "#FF3D8B"], ["#34C3C9", "#C9A0FF"], ["#FF8A5B", "#FFC98A"],
   ];
 
   const $ = (sel, racine = document) => racine.querySelector(sel);
@@ -341,14 +341,14 @@
 })();
 
 // ---------- Fond animé de l'accueil et des en-têtes (Mes projets, Projet loisir) ----------
-// Vagues et lueur qui suivent la souris ; sans souris (téléphone), la bosse des vagues se promène toute seule.
+// La mer au pied du coucher de soleil : vagues néon qui suivent la souris ; sans souris (téléphone), la bosse se promène toute seule.
 document.querySelectorAll(".hero, .entete-page").forEach(zone => {
   const toile = zone.querySelector(".hero-vagues");
   if (!toile) return;
   const ctx = toile.getContext("2d");
   const calme = matchMedia("(prefers-reduced-motion: reduce)");
   const petite = zone.classList.contains("entete-page");
-  const NB = petite ? 10 : 14;            // nombre de lignes de vague
+  const NB = petite ? 7 : 10;             // nombre de lignes de vague
   let l = 0, h = 0, t = 0, enCours = false, visible = true, derMvt = -1e9;
   const souris = { x: -1e4, y: -1e4, cx: -1e4, cy: -1e4, force: 0, cible: 0 };
   const ondes = [];                       // un clic ou un toucher lance une onde qui s'éloigne
@@ -374,30 +374,35 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
     souris.cx += (souris.x - souris.cx) * .08;
     souris.cy += (souris.y - souris.cy) * .08;
     souris.force += (souris.cible - souris.force) * .05;
-    const teinte = 250 + (souris.cx > 0 ? (souris.cx / l) * 80 : 0);   // indigo → rose selon x
+    const mer = parseFloat(getComputedStyle(zone).getPropertyValue("--mer")) || 120;  // hauteur de la mer
+    const haut = h - mer;
+    const decal = souris.cx > 0 ? (souris.cx / l - .5) * 30 : 0;      // la souris décale un peu les teintes
     const pas = Math.max(12, l / 90);
     for (const o of ondes) o.t += calme.matches ? 1 / 240 : 1 / 60;
     while (ondes.length && ondes[0].t > 2.2) ondes.shift();
     const vit = Math.max(l, h) * .36;   // vitesse de l'onde : plus lente sur petit écran
     const eclat = ondes.reduce((m, o) => Math.max(m, .18 * (1 - o.t / 2.2)), 0);
     for (let i = 0; i < NB; i++) {
-      const base = h * (0.18 + 0.7 * i / (NB - 1));
-      const amp = 10 + 6 * Math.sin(i * 1.7);
+      const k = i / (NB - 1);                                    // 0 = horizon, 1 = premier plan
+      const base = haut + mer * (.06 + .86 * k * k * .7 + .3 * k);
+      const amp = (2 + 9 * k) * (1 + .3 * Math.sin(i * 1.7));
+      const teinte = 330 - 140 * k + decal;                       // rose à l'horizon, turquoise devant
       const grad = ctx.createLinearGradient(0, 0, l, 0);
-      grad.addColorStop(0, `hsl(${teinte - 40} 90% 70% / 0)`);
-      grad.addColorStop(.5, `hsl(${teinte + i * 4} 90% 72% / ${.26 + .1 * Math.sin(t * .8 + i) + eclat})`);
-      grad.addColorStop(1, `hsl(${teinte + 40} 90% 70% / 0)`);
-      ctx.strokeStyle = grad; ctx.lineWidth = 1.4;
+      const a = .45 + .25 * k + .12 * Math.sin(t * .8 + i) + eclat;
+      grad.addColorStop(0, `hsl(${teinte} 95% 68% / ${a * .35})`);
+      grad.addColorStop(.5, `hsl(${teinte} 95% 72% / ${a})`);
+      grad.addColorStop(1, `hsl(${teinte} 95% 68% / ${a * .35})`);
+      ctx.strokeStyle = grad; ctx.lineWidth = 1 + 1.6 * k;
       ctx.beginPath();
       for (let x = -pas; x <= l + pas; x += pas) {
         let y = base + amp * Math.sin(x * .006 + t * .9 + i * .55) + amp * .5 * Math.sin(x * .013 - t * .6 + i);
         // bosse de vague autour du curseur
-        const dx = x - souris.cx, dy = base - souris.cy;
+        const dx = x - souris.cx, dy = base - Math.max(haut, souris.cy);
         const d2 = dx * dx + dy * dy * 2.2;
-        if (d2 < 160000) y += souris.force * 60 * Math.exp(-d2 / 26000) * Math.sin(dx * .03 - t * 4);
+        if (d2 < 160000) y += souris.force * (8 + 30 * k) * Math.exp(-d2 / 26000) * Math.sin(dx * .03 - t * 4);
         for (const o of ondes) {
           const ox = x - o.x, oy = base - o.y, e = Math.sqrt(ox * ox + oy * oy) - o.t * vit;
-          if (e > -90 && e < 90) { const k = 1 - o.t / 2.2; y += k * k * 34 * Math.exp(-e * e / 1800) * Math.sin(e * .07) * (oy < 0 ? -1 : 1); }
+          if (e > -90 && e < 90) { const f = 1 - o.t / 2.2; y += f * f * (6 + 22 * k) * Math.exp(-e * e / 1800) * Math.sin(e * .07) * (oy < 0 ? -1 : 1); }
         }
         x === -pas ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
@@ -406,10 +411,10 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
     // anneau lumineux qui accompagne chaque onde
     for (const o of ondes) {
       const k = 1 - o.t / 2.2;
-      ctx.lineWidth = 2 + 6 * k; ctx.strokeStyle = `hsl(${teinte + 20} 95% 75% / ${.32 * k * k})`;
-      ctx.beginPath(); ctx.arc(o.x, o.y, o.t * vit, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 2 + 6 * k; ctx.strokeStyle = `hsl(${330 + decal} 95% 75% / ${.32 * k * k})`;
+      ctx.beginPath(); ctx.ellipse(o.x, Math.max(haut, o.y), o.t * vit, o.t * vit * .25, 0, 0, Math.PI * 2); ctx.stroke();
     }
-    zone.style.setProperty("--teinte-souris", `${(teinte - 250) * .8}deg`);
+    zone.style.setProperty("--teinte-souris", `${decal}deg`);
   }
 
   function boucle() {

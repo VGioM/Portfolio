@@ -1,41 +1,52 @@
-/* ===================== Thème ===================== */
+/* ===================== Thème : rétro 1985, côte ensoleillée (comme tmzvqs.github.io) ===================== */
+@font-face { font-family: "Nunito Sans"; src: url(polices/nunito-sans.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Righteous; src: url(polices/righteous.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Yellowtail; src: url(polices/yellowtail.woff2) format("woff2"); font-display: swap; }
 :root {
-  --fond: #ffffff;
-  --teinte: #f5f6fb;
+  --fond: #FFF6EF;
+  --teinte: #FFEBE4;
   --surface: #ffffff;
-  --texte: #0f172a;
-  --doux: #55607a;
-  --bord: #e3e6f0;
-  --nuit: #0f0c29;
-  --indigo: #6366f1;
-  --violet: #8b5cf6;
-  --rose: #ec4899;
-  --degrade: linear-gradient(120deg, #6366f1, #8b5cf6 45%, #ec4899);
-  --ombre: 0 1px 2px rgb(15 23 42 / .05), 0 8px 24px -8px rgb(15 23 42 / .12);
-  --ombre-forte: 0 2px 4px rgb(15 23 42 / .06), 0 24px 48px -16px rgb(79 70 229 / .35);
-  --rayon: 18px;
+  --texte: #2B2340;
+  --doux: #5A5170;
+  --bord: #EADFE3;
+  --nuit: #2A1B3D;
+  --indigo: #0B6E78;          /* liens (turquoise foncé) */
+  --violet: #C2185B;          /* rose foncé */
+  --rose: #FF3D8B;
+  --turquoise: #34C3C9;
+  --peche: #FFC98A;
+  --degrade: linear-gradient(100deg, #FF3D8B, #FF8A5B 55%, #FFC98A);
+  --dur: #2B2340;             /* ombres dures décalées */
+  --ombre: 4px 4px 0 var(--dur);
+  --ombre-forte: 7px 7px 0 var(--dur);
+  --rayon: 6px;
+  --titre: Righteous, "Nunito Sans", system-ui, sans-serif;
+  --script: Yellowtail, cursive;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --fond: #0b0d17;
-    --teinte: #11142250;
-    --surface: #151829;
-    --texte: #eef0f8;
-    --doux: #a1a8c3;
-    --bord: #262a40;
-    --ombre: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px -8px rgb(0 0 0 / .5);
-    --ombre-forte: 0 24px 48px -16px rgb(99 102 241 / .45);
+    --fond: #140F24;
+    --teinte: #1A1430;
+    --surface: #1E1736;
+    --texte: #F3EAFE;
+    --doux: #C9BCE0;
+    --bord: #3A2E5C;
+    --nuit: #0D0919;
+    --indigo: #5EE6EE;
+    --violet: #FF7FB0;
+    --dur: #FF3D8B;
+    --ombre: 0 0 0 1px var(--bord);
+    --ombre-forte: 0 0 0 1px var(--rose), 0 0 28px -6px var(--rose);
     color-scheme: dark;
   }
-  .section-teinte { background: #10132080 !important; }
 }
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 17px;
   line-height: 1.65;
   color: var(--texte);
@@ -44,10 +55,10 @@ body {
 }
 img { max-width: 100%; display: block; }
 a { color: var(--indigo); }
-h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.02em; text-wrap: balance; }
-h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); font-weight: 800; }
-h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 750; }
-h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
+h1, h2, h3 { line-height: 1.12; margin: 0 0 .5em; font-family: var(--titre); font-weight: 400; letter-spacing: .01em; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+h3 { font-size: 1.22rem; }
 p { text-wrap: pretty; }
 
 .conteneur { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
@@ -604,3 +615,262 @@ details.fiche-fonctions > .fonctions { padding: 0 1.4rem 1.4rem; }
   .filtres-choix::-webkit-scrollbar { display: none; }
   .filtres-choix button { flex: none; scroll-snap-align: start; white-space: nowrap; }
 }
+
+/* =====================================================================
+   Ambiance rétro 1985 « côte ensoleillée », reprise de tmzvqs.github.io :
+   coucher de soleil rayé, palmiers, mer néon, titres Righteous,
+   ombres dures décalées. Clair = soir d'été, sombre = nuit néon.
+   ===================================================================== */
+::selection { background: var(--rose); color: #fff; }
+
+/* ---------- En-tête ---------- */
+.entete { background: color-mix(in srgb, var(--fond) 86%, transparent); border-bottom: 2px solid color-mix(in srgb, var(--bord) 80%, transparent); }
+.logo { font-family: var(--titre); font-weight: 400; font-size: 1.3rem; letter-spacing: .08em; text-transform: uppercase; }
+.logo-marque { border-radius: 6px; color: #2B2340; font-family: "Nunito Sans", sans-serif; font-weight: 800; box-shadow: 3px 3px 0 var(--turquoise); }
+.menu a:not(.bouton) { border-radius: 4px; font-weight: 800; }
+.menu a[aria-current] { color: var(--violet); background: color-mix(in srgb, var(--rose) 12%, transparent); }
+
+/* ---------- Boutons : à plat, ombre dure qui se décale ---------- */
+.bouton {
+  border-radius: 4px; background: #D6246E; color: #fff; font-weight: 800;
+  box-shadow: 4px 4px 0 var(--dur); transition: transform .15s, box-shadow .15s, background-color .15s;
+}
+.bouton:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--dur); background-position: 0 0; }
+.bouton:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--dur); }
+.bouton-contour { background: transparent; color: var(--texte); box-shadow: inset 0 0 0 2px var(--texte), 4px 4px 0 var(--rose); }
+.bouton-contour:hover { box-shadow: inset 0 0 0 2px var(--texte), 6px 6px 0 var(--rose); }
+.bouton-lumineux, .bouton-blanc { background: #FFF1A8; color: #2B2340; box-shadow: 4px 4px 0 var(--rose); }
+.bouton-lumineux:hover, .bouton-blanc:hover { box-shadow: 6px 6px 0 var(--rose); }
+.bouton-verre { background: rgb(255 255 255 / .08); color: #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .85), 4px 4px 0 var(--turquoise); backdrop-filter: blur(4px); }
+.bouton-verre:hover { background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 2px #fff, 6px 6px 0 var(--turquoise); }
+@media (prefers-color-scheme: dark) {
+  .bouton { background: var(--rose); box-shadow: 4px 4px 0 var(--turquoise); }
+  .bouton:hover { box-shadow: 6px 6px 0 var(--turquoise), 0 0 24px -4px var(--rose); }
+  .bouton:active { box-shadow: 1px 1px 0 var(--turquoise); }
+  .bouton-lumineux, .bouton-blanc { background: #FFF1A8; box-shadow: 4px 4px 0 var(--rose); }
+  .bouton-lumineux:hover, .bouton-blanc:hover { box-shadow: 6px 6px 0 var(--rose), 0 0 24px -4px var(--rose); }
+  .bouton-verre { background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .85), 4px 4px 0 var(--turquoise); }
+  .bouton-verre:hover { box-shadow: inset 0 0 0 2px #fff, 6px 6px 0 var(--turquoise), 0 0 24px -4px var(--turquoise); }
+}
+
+/* ---------- Ciel, soleil, palmiers, mer (accueil et en-têtes de page) ---------- */
+.hero, .entete-page { --mer: 130px; background: #2A1B3D; }
+.entete-page { --mer: 84px; padding-bottom: calc(var(--mer) + clamp(2rem, 5vw, 3.5rem)); }
+.hero-fond {
+  animation: none; filter: none; overflow: hidden; background-size: auto;
+  background: linear-gradient(#2A1B3D 0%, #5B2A6E 36%, #9A3577 calc(100% - var(--mer) - 160px), #E0566E calc(100% - var(--mer) - 20px), #FF8A5B calc(100% - var(--mer)));
+}
+.hero-fond::after { content: none; }
+.hero-interne { padding-bottom: calc(var(--mer) + clamp(2rem, 5vw, 3.5rem)); }
+
+.ciel-etoiles {
+  position: absolute; inset: 0 0 var(--mer); opacity: .3; animation: scintille 4s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 14%, #fff, transparent), radial-gradient(1px 1px at 18% 38%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 29% 8%, #fff, transparent), radial-gradient(1px 1px at 41% 26%, #fff, transparent),
+    radial-gradient(2px 2px at 52% 12%, #FFF1C9, transparent), radial-gradient(1px 1px at 63% 33%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 74% 7%, #fff, transparent), radial-gradient(1px 1px at 86% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 94% 40%, #fff, transparent), radial-gradient(1px 1px at 12% 58%, #fff, transparent),
+    radial-gradient(1px 1px at 36% 50%, #fff, transparent), radial-gradient(1.5px 1.5px at 58% 47%, #fff, transparent);
+}
+@keyframes scintille { to { opacity: .12; } }
+
+.soleil {
+  position: absolute; width: 460px; aspect-ratio: 1; right: 7%; bottom: calc(var(--mer) - 110px); border-radius: 50%;
+  background: linear-gradient(#FFF1A8 8%, #FFD36E 30%, #FF8A5B 62%, #FF3D8B 90%);
+  -webkit-mask: linear-gradient(#000 40%, transparent 40% 44%, #000 44% 52%, transparent 52% 56.5%, #000 56.5% 63%, transparent 63% 68.5%, #000 68.5%);
+          mask: linear-gradient(#000 40%, transparent 40% 44%, #000 44% 52%, transparent 52% 56.5%, #000 56.5% 63%, transparent 63% 68.5%, #000 68.5%);
+  filter: drop-shadow(0 0 40px rgb(255 138 91 / .55));
+  animation: leve 1.8s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+@keyframes leve { from { translate: 0 90px; opacity: 0; } }
+.entete-page .soleil { width: 280px; right: 9%; bottom: calc(var(--mer) - 90px); }
+
+.palmier { position: absolute; bottom: calc(var(--mer) - 6px); fill: #1F0F33; transform-origin: 50% 100%; pointer-events: none; }
+.palmier g { transform-origin: 50% 100%; animation: palme 5s ease-in-out infinite; }
+.palmier.p1 { right: -40px; width: 200px; height: 400px; }
+.palmier.p2 { left: -40px; width: 130px; height: 260px; }
+.palmier.p2 g { animation-duration: 6s; animation-delay: -2s; }
+.entete-page .palmier.p1 { width: 150px; height: 300px; }
+.entete-page .palmier.p2 { width: 95px; height: 190px; left: auto; right: 110px; }
+@keyframes palme { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+
+.mer-fond {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--mer);
+  background:
+    radial-gradient(260px 34px at 80% 0, rgb(255 201 138 / .55), transparent 70%),
+    linear-gradient(#3B2A72, #1A1240 70%, #120C33);
+  box-shadow: 0 -1px 0 #FFC98A;
+}
+.hero-vagues { z-index: 1; }
+.hero-lueur { background: radial-gradient(26rem 20rem at var(--mx) var(--my), rgb(255 61 139 / .3), rgb(255 201 138 / .12) 45%, transparent 70%); }
+
+@media (prefers-color-scheme: dark) {
+  .hero-fond { background: linear-gradient(#07041A 0%, #1A0B3D 48%, #3D1257 calc(100% - var(--mer) - 70px), #5A1A5E calc(100% - var(--mer))); }
+  .ciel-etoiles { opacity: 1; }
+  @keyframes scintille { to { opacity: .45; } }
+  .soleil { background: linear-gradient(#FFD36E 10%, #FF8A5B 50%, #FF3D8B 80%); filter: drop-shadow(0 0 50px rgb(255 61 139 / .6)); opacity: .9; }
+  .palmier { fill: #0B0624; stroke: #FF3D8B; stroke-width: 1.6; filter: drop-shadow(0 0 6px rgb(255 61 139 / .7)); }
+  .mer-fond { background: radial-gradient(240px 30px at 80% 0, rgb(255 61 139 / .4), transparent 70%), linear-gradient(#1A0B3D, #0B0624); box-shadow: 0 -1px 0 #FF3D8B, 0 -6px 24px -6px rgb(255 61 139 / .6); }
+}
+
+/* ---------- Textes du ciel ---------- */
+.neon {
+  display: inline-block; margin: 0 0 1rem; font-family: var(--script); font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1;
+  color: #fff; transform: rotate(-6deg); transform-origin: left; animation: tube 4s infinite;
+}
+@keyframes tube { 0%, 18%, 22%, 100% { opacity: 1; text-shadow: 0 0 6px #fff, 0 0 16px var(--rose), 0 0 34px var(--rose); } 20% { opacity: .55; text-shadow: none; } }
+.pilule {
+  display: table; border-radius: 4px; background: rgb(255 255 255 / .12); box-shadow: 3px 3px 0 var(--rose);
+  color: #FFF6EF; font-weight: 800; letter-spacing: .02em;
+}
+.hero h1, .entete-page h1 { color: #FFF6EF; text-shadow: 3px 3px 0 #FF3D8B, 6px 6px 0 #5B2A6E; }
+.hero h1 .degrade { text-shadow: none; filter: drop-shadow(3px 3px 0 #FF3D8B) drop-shadow(3px 3px 0 #5B2A6E); }
+.degrade { background: linear-gradient(100deg, #FFF1A8, #FFC98A 45%, #FF8DB8); -webkit-background-clip: text; background-clip: text; }
+.hero .chapo, .entete-page .chapo { color: #FBE3EE; text-shadow: 0 1px 12px rgb(42 27 61 / .6); }
+.entete-page a { color: #FFC98A; }
+.stats-hero li { color: #FBE3EE; }
+.stats-hero strong { font-family: var(--titre); font-weight: 400; color: #FFF1A8; text-shadow: 2px 2px 0 #FF3D8B; }
+@media (prefers-color-scheme: dark) {
+  .hero h1, .entete-page h1 { text-shadow: 0 0 14px rgb(255 61 139 / .7), 3px 3px 0 #FF3D8B, 6px 6px 0 #34C3C9; }
+  .hero h1 .degrade { filter: drop-shadow(0 0 10px rgb(255 61 139 / .6)) drop-shadow(3px 3px 0 #FF3D8B); }
+}
+
+/* Navigateur et téléphones du hero */
+.navigateur { border-radius: 6px; border: 3px solid #2B2340; box-shadow: 8px 8px 0 #FF3D8B, 0 40px 80px -20px rgb(0 0 0 / .6); }
+.navigateur-barre { background: linear-gradient(90deg, #FF8DB8, #FFC98A); }
+.navigateur-barre i { background: #2B2340 !important; opacity: .75; }
+.navigateur-barre span { border-radius: 3px; color: #2B2340; font-weight: 700; }
+.telephone-android { box-shadow: 0 0 0 6px #2B2340, 6px 6px 0 6px #34C3C9, 0 30px 60px -10px rgb(0 0 0 / .7); }
+@media (prefers-color-scheme: dark) { .navigateur { box-shadow: 0 0 0 1px #FF3D8B, 0 0 40px -6px rgb(255 61 139 / .7), 0 40px 80px -20px rgb(0 0 0 / .6); } }
+
+/* ---------- Sections ---------- */
+.surtitre { background: none; color: var(--violet); font-weight: 800; letter-spacing: .16em; }
+.surtitre::after { content: " ///"; color: var(--turquoise); letter-spacing: 0; }
+.surtitre.clair { color: #FFC98A; }
+.section h2, .fiche-entete h1, .texte-legal h1 { text-shadow: 3px 3px 0 color-mix(in srgb, var(--turquoise) 45%, transparent); }
+@media (prefers-color-scheme: dark) {
+  .section h2, .fiche-entete h1, .texte-legal h1 { text-shadow: 0 0 14px rgb(255 61 139 / .55); }
+}
+
+/* ---------- Cartes : bord net, ombre dure de couleur ---------- */
+.service, .projet, .bloc, .etapes li, .recit, .schema-boite, .fonctions li, details.fiche-fonctions, .galerie-image, .puces-tech li {
+  border-radius: var(--rayon); border: 2px solid var(--dur); box-shadow: 5px 5px 0 var(--c1, var(--rose));
+}
+.etapes li:nth-child(2) { --c1: var(--turquoise); } .etapes li:nth-child(3) { --c1: var(--peche); } .etapes li:nth-child(4) { --c1: #C9A0FF; }
+.recit.besoin { --c1: var(--rose); } .recit.solution { --c1: #8EB1FF; } .recit.realise { --c1: var(--turquoise); }
+.schema-boite { --c1: var(--c); }
+.puces-tech li, .galerie-image, .fonctions li, details.fiche-fonctions { box-shadow: 3px 3px 0 var(--c1, var(--turquoise)); }
+.projet:hover, .service:hover, .bloc:hover, .schema-boite:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 9px 9px 0 var(--c1, var(--rose)); }
+.projet.incline, .service.incline { box-shadow: 9px 9px 0 var(--c1, var(--rose)); }
+.galerie-image:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--c1, var(--turquoise)); }
+.projet { border-radius: 8px; }
+.service::before, .recit::before { height: 6px; }
+.service-icone, .bloc-icone { border-radius: 6px; box-shadow: 3px 3px 0 var(--dur); }
+.service-icone svg, .bloc-icone svg { stroke: #2B2340; stroke-width: 2; }
+.puces-mini li, .pastille { border-radius: 4px; font-weight: 750; }
+.puces-mini li { color: var(--texte); background: color-mix(in srgb, var(--c1) 26%, transparent); }
+.projet-lien, .lien-fleche { font-family: var(--titre); font-weight: 400; letter-spacing: .02em; }
+.projet-theme { color: var(--violet) !important; letter-spacing: .14em; }
+.couverture.vide span, .fiche-icone span, .galerie-vide span { font-family: var(--titre); font-weight: 400; }
+.fiche-icone { border-radius: 10px; border: 2px solid var(--dur); box-shadow: 5px 5px 0 var(--c1); }
+.etapes li::before { border-radius: 4px; color: #2B2340; font-family: var(--titre); font-weight: 400; box-shadow: 2px 2px 0 var(--dur); }
+.telecharger, .fiche-technique dl { border-radius: var(--rayon); border: 2px dashed var(--bord); }
+details.fiche-fonctions > summary::after { color: var(--rose); }
+.projet .etoiles { color: #C2185B; }
+@media (prefers-color-scheme: dark) { .projet .etoiles { color: #FFC98A; } }
+@media (prefers-color-scheme: dark) {
+  .service, .projet, .bloc, .etapes li, .recit, .schema-boite, .fonctions li, details.fiche-fonctions, .galerie-image, .puces-tech li, .fiche-icone {
+    border: 1px solid var(--bord); box-shadow: 0 0 0 0 transparent;
+  }
+  .projet:hover, .service:hover, .bloc:hover, .schema-boite:hover, .projet.incline, .service.incline, .galerie-image:hover {
+    border-color: var(--c1, var(--rose)); box-shadow: 0 0 28px -6px var(--c1, var(--rose));
+  }
+  .puces-mini li { color: color-mix(in srgb, var(--c1) 70%, white); background: color-mix(in srgb, var(--c1) 16%, transparent); }
+  .pastille { color: color-mix(in srgb, var(--c) 45%, white); background: color-mix(in srgb, var(--c) 28%, transparent); }
+  .service-icone, .bloc-icone, .etapes li::before { box-shadow: 0 0 16px -4px var(--c1, var(--rose)); }
+}
+
+/* Filtres de la liste des projets */
+.filtres button { border-radius: 4px; font-weight: 750; }
+.filtres button[aria-pressed="true"] { color: #fff; box-shadow: 3px 3px 0 var(--dur); }
+.filtres-libelle { font-family: var(--titre); font-weight: 400; letter-spacing: .08em; }
+@media (prefers-color-scheme: dark) { .filtres button[aria-pressed="true"] { box-shadow: 0 0 16px -4px var(--c); } }
+
+/* ---------- Bandeau du projet loisir : un soleil couchant ---------- */
+.bandeau-phare {
+  border-radius: 8px; border: 2px solid #2B2340; box-shadow: 7px 7px 0 var(--turquoise);
+  background: linear-gradient(115deg, #2A1B3D, #5B2A6E 45%, #B83E7A 80%, #F0646B);
+}
+.bandeau-phare:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--turquoise); }
+.bandeau-phare::after {
+  width: 300px; height: 300px; right: 4%; top: auto; bottom: -150px;
+  background: linear-gradient(#FFF1A8 10%, #FFC98A 45%, #FF8A5B 75%, #FF3D8B);
+  -webkit-mask: linear-gradient(#000 40%, transparent 40% 45%, #000 45% 52%, transparent 52% 58%, #000 58%);
+          mask: linear-gradient(#000 40%, transparent 40% 45%, #000 45% 52%, transparent 52% 58%, #000 58%);
+  opacity: .85;
+}
+@media (prefers-color-scheme: dark) { .bandeau-phare { border-color: #FF3D8B; box-shadow: 0 0 30px -6px #FF3D8B; } .bandeau-phare:hover { box-shadow: 0 0 40px -4px #FF3D8B; } }
+
+/* ---------- Projet loisir ---------- */
+.chiffres div { border-radius: 6px; background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2), 4px 4px 0 var(--rose); }
+.chiffres strong { font-family: var(--titre); font-weight: 400; background: none; color: #FFF1A8; text-shadow: 2px 2px 0 #FF3D8B; }
+.chiffres span { color: #FBE3EE; }
+.schema-boite { border-left-width: 6px; border-left-color: var(--c); }
+.schema-boite.grande { color: #2B2340; background: linear-gradient(135deg, #FFF1A8, #FFC98A 40%, #FF8DB8); border-left-width: 2px; }
+.schema-boite.grande span { color: rgb(43 35 64 / .8); }
+.schema-boite .tag { background: rgb(255 255 255 / .55); border-radius: 4px; }
+.schema-liens i::after { background: #FF8DB8; box-shadow: 0 0 10px 3px rgb(255 61 139 / .7); }
+@keyframes pouls { 50% { box-shadow: 5px 5px 0 var(--rose), 0 0 0 8px rgb(255 61 139 / .14); } }
+@media (prefers-color-scheme: dark) { .schema-boite { border-left: 4px solid var(--c); } @keyframes pouls { 50% { box-shadow: 0 0 36px -4px var(--rose); } } }
+
+/* ---------- Pied de page : la nuit tombe ---------- */
+.pied {
+  background: linear-gradient(90deg, #FF3D8B, #FF8A5B, #FFC98A, #34C3C9) top / 100% 4px no-repeat, linear-gradient(#2A1B3D, #140F24);
+  color: #D9CCF0;
+}
+.pied p { color: #D9CCF0; }
+.pied nav a { color: #FFF6EF; }
+.pied nav a:hover { color: #FF8DB8; }
+.pied-bas { color: #C9A0FF; }
+.pied .logo-marque { box-shadow: 3px 3px 0 var(--rose); }
+
+/* Visionneuse et divers */
+.visionneuse button { border-radius: 4px; }
+.visionneuse img { border-radius: 6px; }
+.lire-suite { color: var(--indigo); }
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 900px) {
+  .soleil { width: 300px; right: -60px; bottom: calc(var(--mer) - 90px); }
+  .palmier.p2 { display: none; }
+  .palmier.p1 { width: 150px; height: 300px; right: -50px; opacity: .9; }
+}
+@media (max-width: 640px) {
+  .hero { --mer: 96px; }
+  .entete-page { --mer: 70px; }
+  .soleil, .entete-page .soleil { width: 200px; right: -50px; bottom: calc(var(--mer) - 60px); opacity: .8; }
+  .palmier.p1, .entete-page .palmier.p1 { width: 110px; height: 220px; right: -40px; }
+  .entete-page .palmier.p2 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon, .palmier g, .ciel-etoiles, .soleil { animation: none; }
+}
+
+/* Retouches : couleurs du récit et des compétences, néon sans animation, chiffres lisibles devant le soleil */
+.recit.besoin { --c: linear-gradient(90deg, #FF3D8B, #FF8A5B); }
+.recit.solution { --c: linear-gradient(90deg, #8EB1FF, #C9A0FF); }
+.recit.realise { --c: linear-gradient(90deg, #34C3C9, #8BE3E6); }
+.puces-tech li:nth-child(5n+1) { color: #C2185B; } .puces-tech li:nth-child(5n+2) { color: #0B6E78; }
+.puces-tech li:nth-child(5n+3) { color: #6A3FC4; } .puces-tech li:nth-child(5n+4) { color: #B4530A; }
+.puces-tech li:nth-child(5n) { color: #2F55C8; }
+@media (prefers-color-scheme: dark) {
+  .puces-tech li:nth-child(5n+1) { color: #FF8DB8; } .puces-tech li:nth-child(5n+2) { color: #5EE6EE; }
+  .puces-tech li:nth-child(5n+3) { color: #C9A0FF; } .puces-tech li:nth-child(5n+4) { color: #FFC98A; }
+  .puces-tech li:nth-child(5n) { color: #8EB1FF; }
+}
+.neon { text-shadow: 0 0 6px #fff, 0 0 16px var(--rose), 0 0 34px var(--rose); }
+.chiffres div { background: rgb(42 27 61 / .62); }
+.pilule { max-width: calc(100% - 4px); }
+.filtres-rangee button { --c: #D6246E; }
+.recit h2, .fiche-competences h2, .fiche-technique h2 { text-shadow: none; }
