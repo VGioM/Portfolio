@@ -680,11 +680,19 @@ details.fiche-fonctions > .fonctions { padding: 0 1.4rem 1.4rem; }
   background: linear-gradient(#FFF1A8 8%, #FFD36E 30%, #FF8A5B 62%, #FF3D8B 90%);
   -webkit-mask: linear-gradient(#000 40%, transparent 40% 44%, #000 44% 52%, transparent 52% 56.5%, #000 56.5% 63%, transparent 63% 68.5%, #000 68.5%);
           mask: linear-gradient(#000 40%, transparent 40% 44%, #000 44% 52%, transparent 52% 56.5%, #000 56.5% 63%, transparent 63% 68.5%, #000 68.5%);
-  filter: drop-shadow(0 0 40px rgb(255 138 91 / .55));
   animation: leve 1.8s cubic-bezier(.2, .7, .2, 1) backwards;
 }
 @keyframes leve { from { translate: 0 90px; opacity: 0; } }
 .entete-page .soleil { width: 280px; right: 9%; bottom: calc(var(--mer) - 90px); }
+/* Halo du soleil : un dégradé posé derrière lui, et non un flou (filter: drop-shadow) que la carte graphique
+   recalculait à chaque image avec les vagues : c'était la saccade au premier défilement. */
+.halo {
+  position: absolute; width: 460px; aspect-ratio: 1; right: 7%; bottom: calc(var(--mer) - 110px); border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 138 91 / .5), rgb(255 138 91 / .22) 72%, transparent);
+  scale: 1.3; pointer-events: none;
+  animation: leve 1.8s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+.entete-page .halo { width: 280px; right: 9%; bottom: calc(var(--mer) - 90px); }
 
 .palmier { position: absolute; bottom: calc(var(--mer) - 6px); fill: #1F0F33; transform-origin: 50% 100%; pointer-events: none; }
 /* Le balancement tourne le palmier entier (une couche à part, que la carte graphique fait pivoter) et non
@@ -840,19 +848,19 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 
 /* ---------- Petits écrans ---------- */
 @media (max-width: 900px) {
-  .soleil { width: 300px; right: -60px; bottom: calc(var(--mer) - 90px); }
+  .soleil, .halo { width: 300px; right: -60px; bottom: calc(var(--mer) - 90px); }
   .palmier.p2 { display: none; }
   .palmier.p1 { width: 150px; height: 300px; right: -50px; opacity: .9; }
 }
 @media (max-width: 640px) {
   .hero { --mer: 96px; }
   .entete-page { --mer: 70px; }
-  .soleil, .entete-page .soleil { width: 200px; right: -50px; bottom: calc(var(--mer) - 60px); opacity: .8; }
+  .soleil, .entete-page .soleil, .halo, .entete-page .halo { width: 200px; right: -50px; bottom: calc(var(--mer) - 60px); opacity: .8; }
   .palmier.p1, .entete-page .palmier.p1 { width: 110px; height: 220px; right: -40px; }
   .entete-page .palmier.p2 { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .neon, .palmier, .ciel-etoiles, .soleil { animation: none; }
+  .neon, .palmier, .ciel-etoiles, .soleil, .halo { animation: none; }
 }
 
 /* Retouches : couleurs du récit et des compétences, néon sans animation, chiffres lisibles devant le soleil */
@@ -916,7 +924,7 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 
 /* Soleil : haut le jour, à moitié couché la nuit (plus rose).
    Seul transform est animé, sur une couche à part : le déplacement reste fluide même si la page travaille. */
-.soleil {
+.soleil, .halo {
   --monte: -170px;
   will-change: transform; backface-visibility: hidden;
   transition: transform 2.6s cubic-bezier(.4, 0, .2, 1);
@@ -925,14 +933,14 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
   content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity 2.5s ease;
   background: linear-gradient(#FFD36E 10%, #FF8A5B 50%, #FF3D8B 80%);
 }
-.entete-page .soleil { --monte: -80px; }
-[data-theme=jour] .soleil { transform: translateY(var(--monte)); }
+.entete-page .soleil, .entete-page .halo { --monte: -80px; }
+[data-theme=jour] :is(.soleil, .halo) { transform: translateY(var(--monte)); }
 [data-theme=nuit] .soleil::after { opacity: 1; }
 
 /* Palmiers : silhouettes le jour, contour néon la nuit */
 .palmier { stroke: transparent; stroke-width: 1.6; transition: fill 2s, stroke 2s; }
 [data-theme=jour] .palmier { fill: #2B2340; }
-[data-theme=nuit] .palmier { fill: #0B0624; stroke: #FF3D8B; filter: drop-shadow(0 0 6px rgb(255 61 139 / .7)); }
+[data-theme=nuit] .palmier { fill: #0B0624; stroke: #FF3D8B; }
 
 /* Mer : turquoise le jour, violet profond la nuit */
 .mer-fond {
@@ -967,7 +975,7 @@ html.vt-ambiance::view-transition-new(root) { animation: .7s ease both ambiance-
 @keyframes ambiance-entre { from { opacity: 0; } }
 
 @media (max-width: 640px) {
-  .soleil, .entete-page .soleil { --monte: -70px; }
+  .soleil, .entete-page .soleil, .halo, .entete-page .halo { --monte: -70px; }
 }
 
 /* Titres néon des pages (comme « Sans pub » sur la vitrine) */
