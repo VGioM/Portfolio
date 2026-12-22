@@ -986,3 +986,8 @@ html.vt-ambiance::view-transition-new(root) { animation: .7s ease both ambiance-
 .entete-page .pilule { margin-top: -.3rem; }
 .neon-petit { font-size: clamp(2rem, 4vw, 2.7rem); margin-bottom: .6rem; }
 [data-theme=jour] .chiffres div { background: rgb(255 246 239 / .88); }
+
+/* Le passage jour/nuit du ciel, de la mer, des étoiles et des palmiers est porté par le fondu de la page (html.vt-ambiance) :
+   leurs propres fondus de 2 s, joués en même temps, obligeaient à redessiner toute la page à chaque image (saccades).
+   Seul le soleil garde son mouvement, qui ne coûte rien. */
+.hero-fond::after, .mer-fond::after, .ciel-etoiles, .palmier, .soleil::after { transition: none; }
