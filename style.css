@@ -464,8 +464,8 @@ p { text-wrap: pretty; }
 .projet { position: relative; }
 .projet::after, .service::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(22rem circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .22), transparent 60%);
-  mix-blend-mode: soft-light;
+  /* Reflet en simple superposition : un mode de fusion (mix-blend-mode) faisait geler l'affichage à l'apparition des cartes */
+  background: radial-gradient(22rem circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .14), transparent 60%);
 }
 .projet.incline::after, .service.incline::after { opacity: 1; }
 .projet.incline, .service.incline {

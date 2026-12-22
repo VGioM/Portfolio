@@ -8,9 +8,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // ---------- 1. Apparition au défilement ----------
-  // Les cartes de projets et les galeries (pleines de captures) n'ont pas d'animation d'apparition : l'animer oblige
-  // le navigateur à préparer d'un coup toutes leurs images au moment où elles entrent à l'écran, d'où des à-coups.
-  const CIBLES = ".service, .bloc, .schema-boite, .chiffres > div, .bandeau-phare, .titre-ligne, .section h2, .surtitre, .fonctions li, .filtres, .puces-tech li, .bloc li, .etapes li, .recit, .fiche-technique, .fiche-competences";
+  const CIBLES = ".service, .projet, .bloc, .schema-boite, .chiffres > div, .bandeau-phare, .titre-ligne, .section h2, .surtitre, .fonctions li, .galerie-image, .filtres, .puces-tech li, .bloc li, .etapes li, .recit, .fiche-technique, .fiche-competences";
 
   // ---------- 0. Captures des cartes décodées à l'avance, quand la page est au repos ----------
   const auRepos = window.requestIdleCallback || (f => setTimeout(f, 200));
