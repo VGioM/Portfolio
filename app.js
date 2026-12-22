@@ -23,6 +23,7 @@
   const $ = (sel, racine = document) => racine.querySelector(sel);
   const el = (balise, attrs = {}, ...enfants) => {
     const n = document.createElement(balise);
+    if (balise === "img") n.decoding = "async";   // décodage des captures hors du fil principal : pas d'à-coup au défilement
     for (const [k, v] of Object.entries(attrs)) {
       if (v == null || v === false) continue;
       if (k === "class") n.className = v;
