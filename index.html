@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VGioM — Data, produit et développement</title>
   <meta name="description" content="Portfolio de VGioM : data analyst, chargé d’études, business analyst, product owner et développeur. Analyse de données, tableaux de bord, gestion de produit et applications open source sans pistage.">
-  <script>(()=>{let m=localStorage.getItem("ambiance");if(!["jour","soir","nuit"].includes(m))m=matchMedia("(prefers-color-scheme: dark)").matches?"nuit":"soir";document.documentElement.dataset.theme=m})()</script>
-  <meta name="theme-color" content="#2A1B3D">
+  <script>(()=>{let m=localStorage.getItem("ambiance");if(m==="soir")m="nuit";if(!["jour","nuit"].includes(m))m=matchMedia("(prefers-color-scheme: dark)").matches?"nuit":"jour";document.documentElement.dataset.theme=m})()</script>
+  <meta name="theme-color" content="#FFB3C9">
   <link rel="preload" href="polices/righteous.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="polices/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232B2340'/%3E%3Cpath d='M5 18a11 11 0 0 1 22 0z' fill='%23FF8DB8'/%3E%3Cpath d='M5.6 21h20.8M7.2 24.5h17.6M10 28h12' stroke='%2334C3C9' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -31,7 +31,6 @@
       </nav>
       <button class="ambiance" type="button" aria-label="Changer d'ambiance">
         <svg class="ambiance-jour" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-        <svg class="ambiance-soir" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 21h12M7 17a5 5 0 0 1 10 0M12 5v3M5 9.5l1.8 1.5M19 9.5L17.2 11"/></svg>
         <svg class="ambiance-nuit" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
       </button>
     </div>
@@ -330,9 +329,9 @@
     <button class="visionneuse-nav suiv" type="button" aria-label="Image suivante">›</button>
   </dialog>
 
-  <script src="projets.js?v=24"></script>
-  <script src="presentation.js?v=24"></script>
-  <script src="app.js?v=24"></script>
-  <script src="anim.js?v=24"></script>
+  <script src="projets.js?v=25"></script>
+  <script src="presentation.js?v=25"></script>
+  <script src="app.js?v=25"></script>
+  <script src="anim.js?v=25"></script>
 </body>
 </html>

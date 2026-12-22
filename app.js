@@ -404,7 +404,7 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
       const k = i / (NB - 1);                                    // 0 = horizon, 1 = premier plan
       const base = haut + mer * (.06 + .86 * k * k * .7 + .3 * k);
       const amp = (2 + 9 * k) * (1 + .3 * Math.sin(i * 1.7));
-      const teinte = coul.vh1 + (coul.vh2 - coul.vh1) * k + decal; // le soir : rose à l'horizon, turquoise devant
+      const teinte = coul.vh1 + (coul.vh2 - coul.vh1) * k + decal; // la nuit : rose à l'horizon, turquoise devant
       const grad = ctx.createLinearGradient(0, 0, l, 0);
       const a = .45 + .25 * k + .12 * Math.sin(t * .8 + i) + eclat;
       const sl = `${coul.vs}% ${coul.vl}%`;
@@ -477,25 +477,24 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
   relancer();
 });
 
-// ---------- Bouton d'ambiance : jour → soir → nuit, choix gardé dans le navigateur ----------
+// ---------- Bouton d'ambiance : jour (clair) ↔ nuit (coucher de soleil), choix gardé dans le navigateur ----------
 (function () {
   const bouton = document.querySelector(".ambiance");
   if (!bouton) return;
-  const ORDRE = ["jour", "soir", "nuit"];
-  const NOMS = { jour: "jour", soir: "soir", nuit: "nuit" };
-  const COULEUR_BARRE = { jour: "#FFB3C9", soir: "#2A1B3D", nuit: "#07041A" };
+  const ORDRE = ["jour", "nuit"];
+  const COULEUR_BARRE = { jour: "#FFB3C9", nuit: "#07041A" };
   const racine = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
   function appliquer(m) {
     racine.dataset.theme = m;
     if (meta) meta.content = COULEUR_BARRE[m];
-    const suivante = ORDRE[(ORDRE.indexOf(m) + 1) % 3];
-    bouton.setAttribute("aria-label", `Ambiance : ${NOMS[m]}. Passer à l'ambiance ${NOMS[suivante]}`);
-    bouton.title = `Passer à l'ambiance ${NOMS[suivante]}`;
+    const texte = m === "jour" ? "Passer en mode nuit" : "Passer en mode jour";
+    bouton.setAttribute("aria-label", texte);
+    bouton.title = texte;
   }
-  appliquer(ORDRE.includes(racine.dataset.theme) ? racine.dataset.theme : "soir");
+  appliquer(ORDRE.includes(racine.dataset.theme) ? racine.dataset.theme : "jour");
   bouton.addEventListener("click", () => {
-    const m = ORDRE[(ORDRE.indexOf(racine.dataset.theme) + 1) % 3];
+    const m = racine.dataset.theme === "nuit" ? "jour" : "nuit";
     // La page passe d'une ambiance à l'autre par un seul fondu (fait par la carte graphique) au lieu de
     // recolorer chaque élément image par image ; le ciel, lui, garde ses propres transitions (soleil, fondus).
     const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;

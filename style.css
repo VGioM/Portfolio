@@ -618,7 +618,7 @@ details.fiche-fonctions > .fonctions { padding: 0 1.4rem 1.4rem; }
 /* =====================================================================
    Ambiance rétro 1985 « côte ensoleillée », reprise de tmzvqs.github.io :
    coucher de soleil rayé, palmiers, mer néon, titres Righteous,
-   ombres dures décalées. Clair = soir d'été, sombre = nuit néon.
+   ombres dures décalées. Deux modes : jour (clair) et nuit (coucher de soleil néon).
    ===================================================================== */
 ::selection { background: var(--rose); color: #fff; }
 
@@ -869,7 +869,7 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 .recit h2, .fiche-competences h2, .fiche-technique h2 { text-shadow: none; }
 
 /* =====================================================================
-   Trois ambiances au choix (bouton de l'en-tête) : jour, soir, nuit.
+   Deux ambiances au choix (bouton de l'en-tête) : jour (clair) et nuit (coucher de soleil).
    Le ciel et la mer passent d'une ambiance à l'autre en fondu, le soleil
    monte ou redescend sur l'horizon, les étoiles s'allument la nuit.
    ===================================================================== */
@@ -887,12 +887,12 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 .ambiance:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--rose); }
 .ambiance:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 2px; }
 .ambiance svg { display: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-[data-theme=jour] .ambiance-jour, [data-theme=soir] .ambiance-soir, [data-theme=nuit] .ambiance-nuit { display: block; animation: icone-entre .5s cubic-bezier(.3, 1.6, .5, 1); }
+[data-theme=jour] .ambiance-jour, [data-theme=nuit] .ambiance-nuit { display: block; animation: icone-entre .5s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes icone-entre { from { transform: rotate(-90deg) scale(.4); opacity: 0; } }
 [data-theme=nuit] .ambiance { box-shadow: 3px 3px 0 var(--rose), 0 0 14px -4px var(--rose); }
 @media (max-width: 820px) { .menu-bouton { order: 2; } .ambiance { margin-left: 0; } }
 
-/* Ciel : le dégradé du jour, puis ceux du soir et de la nuit par-dessus, en fondu */
+/* Ciel : le dégradé du jour, et celui de la nuit par-dessus, en fondu */
 .hero-fond { background: linear-gradient(#FFD3E2 0%, #FFB3C9 42%, #FF9E8A calc(100% - var(--mer) - 50px), #FFC98A calc(100% - var(--mer))); }
 .hero-fond::before, .hero-fond::after {
   content: ""; position: absolute; inset: 0; z-index: 0; opacity: 0; pointer-events: none;
@@ -900,16 +900,16 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 }
 .hero-fond::before { background: linear-gradient(#2A1B3D 0%, #5B2A6E 36%, #9A3577 calc(100% - var(--mer) - 160px), #E0566E calc(100% - var(--mer) - 20px), #FF8A5B calc(100% - var(--mer))); }
 .hero-fond::after { background: linear-gradient(#07041A 0%, #1A0B3D 48%, #3D1257 calc(100% - var(--mer) - 70px), #5A1A5E calc(100% - var(--mer))); }
-[data-theme=soir] .hero-fond::before, [data-theme=nuit] .hero-fond::before, [data-theme=nuit] .hero-fond::after { opacity: 1; }
+[data-theme=nuit] .hero-fond::after { opacity: 1; }
+.hero-fond::before { content: none; }
 .hero-fond > * { z-index: 1; }
 
-/* Étoiles : à peine le soir, pleinement la nuit */
+/* Étoiles : la nuit seulement */
 .ciel-etoiles { opacity: 0; transition: opacity 2s ease 1s; animation: scintille 4s ease-in-out infinite alternate; }
 @keyframes scintille { to { filter: opacity(.45); } }
-[data-theme=soir] .ciel-etoiles { opacity: .25; transition-delay: 0s; }
 [data-theme=nuit] .ciel-etoiles { opacity: 1; }
 
-/* Soleil : haut le jour, à moitié couché le soir et la nuit (plus rose et lumineux la nuit).
+/* Soleil : haut le jour, à moitié couché la nuit (plus rose).
    Seul transform est animé, sur une couche à part : le déplacement reste fluide même si la page travaille. */
 .soleil {
   --monte: -170px;
@@ -924,12 +924,12 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 [data-theme=jour] .soleil { transform: translateY(var(--monte)); }
 [data-theme=nuit] .soleil::after { opacity: 1; }
 
-/* Palmiers : silhouettes le jour et le soir, contour néon la nuit */
+/* Palmiers : silhouettes le jour, contour néon la nuit */
 .palmier { stroke: transparent; stroke-width: 1.6; filter: drop-shadow(0 0 6px rgb(255 61 139 / 0)); transition: fill 2s, stroke 2s; }
 [data-theme=jour] .palmier { fill: #2B2340; }
 [data-theme=nuit] .palmier { fill: #0B0624; stroke: #FF3D8B; filter: drop-shadow(0 0 6px rgb(255 61 139 / .7)); }
 
-/* Mer : turquoise le jour, violette le soir, nuit profonde la nuit */
+/* Mer : turquoise le jour, violet profond la nuit */
 .mer-fond {
   background: radial-gradient(260px 30px at 80% 0, rgb(255 255 255 / .55), transparent 70%), linear-gradient(#5ED0D6, #2A9FB5 70%, #1F7E99);
   box-shadow: 0 -1px 0 #FFF6EF; transition: box-shadow 2s;
@@ -937,8 +937,8 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 .mer-fond::before, .mer-fond::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 2.5s ease; }
 .mer-fond::before { background: radial-gradient(260px 34px at 80% 0, rgb(255 201 138 / .55), transparent 70%), linear-gradient(#3B2A72, #1A1240 70%, #120C33); }
 .mer-fond::after { background: radial-gradient(240px 30px at 80% 0, rgb(255 61 139 / .4), transparent 70%), linear-gradient(#1A0B3D, #0B0624); }
-[data-theme=soir] .mer-fond::before, [data-theme=nuit] .mer-fond::before, [data-theme=nuit] .mer-fond::after { opacity: 1; }
-[data-theme=soir] .mer-fond { box-shadow: 0 -1px 0 #FFC98A; }
+[data-theme=nuit] .mer-fond::after { opacity: 1; }
+.mer-fond::before { content: none; }
 [data-theme=nuit] .mer-fond { box-shadow: 0 -1px 0 #FF3D8B, 0 -6px 24px -6px rgb(255 61 139 / .6); }
 
 /* Textes du ciel le jour : encre sombre sur ciel pastel */
