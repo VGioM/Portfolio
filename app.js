@@ -352,6 +352,7 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
   let l = 0, h = 0, t = 0, enCours = false, visible = true, derMvt = -1e9;
   const souris = { x: -1e4, y: -1e4, cx: -1e4, cy: -1e4, force: 0, cible: 0 };
   const ondes = [];                       // un clic ou un toucher lance une onde qui s'éloigne
+  const coul = {};                        // couleurs actuelles des vagues
 
   function taille() {
     const r = toile.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
@@ -377,6 +378,12 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
     const mer = parseFloat(getComputedStyle(zone).getPropertyValue("--mer")) || 120;  // hauteur de la mer
     const haut = h - mer;
     const decal = souris.cx > 0 ? (souris.cx / l - .5) * 30 : 0;      // la souris décale un peu les teintes
+    // couleurs des vagues selon l'ambiance (variables CSS), rejointes en douceur quand on change d'ambiance
+    const cs = getComputedStyle(document.documentElement);
+    for (const n of ["vh1", "vh2", "vs", "vl"]) {
+      const v = parseFloat(cs.getPropertyValue("--" + n));
+      if (!isNaN(v)) coul[n] = coul[n] == null ? v : coul[n] + (v - coul[n]) * .03;
+    }
     const pas = Math.max(12, l / 90);
     for (const o of ondes) o.t += calme.matches ? 1 / 240 : 1 / 60;
     while (ondes.length && ondes[0].t > 2.2) ondes.shift();
@@ -386,12 +393,13 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
       const k = i / (NB - 1);                                    // 0 = horizon, 1 = premier plan
       const base = haut + mer * (.06 + .86 * k * k * .7 + .3 * k);
       const amp = (2 + 9 * k) * (1 + .3 * Math.sin(i * 1.7));
-      const teinte = 330 - 140 * k + decal;                       // rose à l'horizon, turquoise devant
+      const teinte = coul.vh1 + (coul.vh2 - coul.vh1) * k + decal; // le soir : rose à l'horizon, turquoise devant
       const grad = ctx.createLinearGradient(0, 0, l, 0);
       const a = .45 + .25 * k + .12 * Math.sin(t * .8 + i) + eclat;
-      grad.addColorStop(0, `hsl(${teinte} 95% 68% / ${a * .35})`);
-      grad.addColorStop(.5, `hsl(${teinte} 95% 72% / ${a})`);
-      grad.addColorStop(1, `hsl(${teinte} 95% 68% / ${a * .35})`);
+      const sl = `${coul.vs}% ${coul.vl}%`;
+      grad.addColorStop(0, `hsl(${teinte} ${sl} / ${a * .35})`);
+      grad.addColorStop(.5, `hsl(${teinte} ${sl} / ${a})`);
+      grad.addColorStop(1, `hsl(${teinte} ${sl} / ${a * .35})`);
       ctx.strokeStyle = grad; ctx.lineWidth = 1 + 1.6 * k;
       ctx.beginPath();
       for (let x = -pas; x <= l + pas; x += pas) {
@@ -411,7 +419,7 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
     // anneau lumineux qui accompagne chaque onde
     for (const o of ondes) {
       const k = 1 - o.t / 2.2;
-      ctx.lineWidth = 2 + 6 * k; ctx.strokeStyle = `hsl(${330 + decal} 95% 75% / ${.32 * k * k})`;
+      ctx.lineWidth = 2 + 6 * k; ctx.strokeStyle = `hsl(${coul.vh1 + decal} ${coul.vs}% ${Math.min(coul.vl + 3, 97)}% / ${.32 * k * k})`;
       ctx.beginPath(); ctx.ellipse(o.x, Math.max(haut, o.y), o.t * vit, o.t * vit * .25, 0, 0, Math.PI * 2); ctx.stroke();
     }
     zone.style.setProperty("--teinte-souris", `${decal}deg`);
@@ -451,3 +459,31 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
   taille();
   relancer();
 });
+
+// ---------- Bouton d'ambiance : jour → soir → nuit, choix gardé dans le navigateur ----------
+(function () {
+  const bouton = document.querySelector(".ambiance");
+  if (!bouton) return;
+  const ORDRE = ["jour", "soir", "nuit"];
+  const NOMS = { jour: "jour", soir: "soir", nuit: "nuit" };
+  const COULEUR_BARRE = { jour: "#FFB3C9", soir: "#2A1B3D", nuit: "#07041A" };
+  const racine = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  let minuterie;
+  function appliquer(m) {
+    racine.dataset.theme = m;
+    if (meta) meta.content = COULEUR_BARRE[m];
+    const suivante = ORDRE[(ORDRE.indexOf(m) + 1) % 3];
+    bouton.setAttribute("aria-label", `Ambiance : ${NOMS[m]}. Passer à l'ambiance ${NOMS[suivante]}`);
+    bouton.title = `Passer à l'ambiance ${NOMS[suivante]}`;
+  }
+  appliquer(ORDRE.includes(racine.dataset.theme) ? racine.dataset.theme : "soir");
+  bouton.addEventListener("click", () => {
+    const m = ORDRE[(ORDRE.indexOf(racine.dataset.theme) + 1) % 3];
+    racine.classList.add("changement");
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => racine.classList.remove("changement"), 1700);
+    appliquer(m);
+    try { localStorage.setItem("ambiance", m); } catch (e) { /* navigation privée : tant pis */ }
+  });
+})();

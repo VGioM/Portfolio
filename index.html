@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VGioM — Data, produit et développement</title>
   <meta name="description" content="Portfolio de VGioM : data analyst, chargé d’études, business analyst, product owner et développeur. Analyse de données, tableaux de bord, gestion de produit et applications open source sans pistage.">
+  <script>(()=>{let m=localStorage.getItem("ambiance");if(!["jour","soir","nuit"].includes(m))m=matchMedia("(prefers-color-scheme: dark)").matches?"nuit":"soir";document.documentElement.dataset.theme=m})()</script>
   <meta name="theme-color" content="#2A1B3D">
   <link rel="preload" href="polices/righteous.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="polices/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232B2340'/%3E%3Cpath d='M5 18a11 11 0 0 1 22 0z' fill='%23FF8DB8'/%3E%3Cpath d='M5.6 21h20.8M7.2 24.5h17.6M10 28h12' stroke='%2334C3C9' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -28,6 +29,11 @@
         <a href="#/loisir" data-lien="loisir">Projet loisir</a>
         <a class="bouton bouton-petit" href="https://github.com/TmzVQS" rel="noopener">GitHub</a>
       </nav>
+      <button class="ambiance" type="button" aria-label="Changer d'ambiance">
+        <svg class="ambiance-jour" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="ambiance-soir" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 21h12M7 17a5 5 0 0 1 10 0M12 5v3M5 9.5l1.8 1.5M19 9.5L17.2 11"/></svg>
+        <svg class="ambiance-nuit" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
     </div>
   </header>
 
@@ -36,7 +42,7 @@
     <!-- ============ ACCUEIL ============ -->
     <section class="vue" data-vue="accueil" data-titre="Data, produit et développement">
       <div class="hero">
-        <div class="hero-fond" aria-hidden="true"><i class="ciel-etoiles"></i><i class="soleil"></i><svg class="palmier p1" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><svg class="palmier p2" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><i class="mer-fond"></i><div class="hero-lueur"></div><canvas class="hero-vagues"></canvas></div>
+        <div class="hero-fond" aria-hidden="true"><i class="ciel-etoiles"></i><i class="lune"></i><i class="soleil"></i><svg class="palmier p1" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><svg class="palmier p2" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><i class="mer-fond"></i><div class="hero-lueur"></div><canvas class="hero-vagues"></canvas></div>
         <div class="conteneur hero-interne">
           <div>
             <p class="neon" aria-hidden="true">Portfolio</p>
@@ -140,7 +146,7 @@
         <div class="conteneur">
           <a class="bandeau-phare" href="#/loisir">
             <div>
-              <p class="surtitre clair">Projet loisir · pour le plaisir</p>
+              <p class="neon neon-petit">Pour le plaisir</p>
               <h2>Un serveur de jeu en ligne, monté pour m’amuser</h2>
               <p>Serveur en C++, site web, panneau d'administration et outils maison : un projet complet, de la base de données à l'interface.</p>
             </div>
@@ -153,9 +159,9 @@
     <!-- ============ MES PROJETS ============ -->
     <section class="vue" data-vue="projets" data-titre="Mes projets" hidden>
       <header class="entete-page">
-        <div class="hero-fond" aria-hidden="true"><i class="ciel-etoiles"></i><i class="soleil"></i><svg class="palmier p1" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><svg class="palmier p2" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><i class="mer-fond"></i><div class="hero-lueur"></div><canvas class="hero-vagues"></canvas></div>
+        <div class="hero-fond" aria-hidden="true"><i class="ciel-etoiles"></i><i class="lune"></i><i class="soleil"></i><svg class="palmier p1" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><svg class="palmier p2" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><i class="mer-fond"></i><div class="hero-lueur"></div><canvas class="hero-vagues"></canvas></div>
         <div class="conteneur">
-          <p class="surtitre clair">Mes projets</p>
+          <p class="neon">Mes projets</p>
           <h1>Des applications que j'ai conçues et publiées.</h1>
           <p class="chapo">Chaque projet part d'un besoin concret. Cliquez sur un projet pour lire, en quelques lignes,
             le besoin de départ, ce que fait l'application et ce que j'ai réalisé.</p>
@@ -181,9 +187,10 @@
     <!-- ============ MON PROJET PHARE ============ -->
     <section class="vue" data-vue="loisir" data-titre="Projet loisir : serveur de jeu" hidden>
       <header class="entete-page entete-phare">
-        <div class="hero-fond" aria-hidden="true"><i class="ciel-etoiles"></i><i class="soleil"></i><svg class="palmier p1" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><svg class="palmier p2" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><i class="mer-fond"></i><div class="hero-lueur"></div><canvas class="hero-vagues"></canvas></div>
+        <div class="hero-fond" aria-hidden="true"><i class="ciel-etoiles"></i><i class="lune"></i><i class="soleil"></i><svg class="palmier p1" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><svg class="palmier p2" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><i class="mer-fond"></i><div class="hero-lueur"></div><canvas class="hero-vagues"></canvas></div>
         <div class="conteneur">
-          <p class="surtitre clair">Projet loisir · personnel et non commercial</p>
+          <p class="neon">Projet loisir</p>
+          <p class="pilule">Personnel et non commercial</p>
           <h1>Un serveur de jeu en ligne entièrement personnalisé.</h1>
           <p class="chapo">Partir d'un émulateur open source de jeu en ligne massivement multijoueur
             (<a href="https://www.azerothcore.org/" rel="noopener">AzerothCore</a>, en C++) et en faire une version profondément modifiée,
@@ -323,9 +330,9 @@
     <button class="visionneuse-nav suiv" type="button" aria-label="Image suivante">›</button>
   </dialog>
 
-  <script src="projets.js?v=19"></script>
-  <script src="presentation.js?v=19"></script>
-  <script src="app.js?v=19"></script>
-  <script src="anim.js?v=19"></script>
+  <script src="projets.js?v=20"></script>
+  <script src="presentation.js?v=20"></script>
+  <script src="app.js?v=20"></script>
+  <script src="anim.js?v=20"></script>
 </body>
 </html>
