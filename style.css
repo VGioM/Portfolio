@@ -462,12 +462,14 @@ p { text-wrap: pretty; }
 
 /* 3. Cartes qui s'inclinent sous la souris, avec un reflet */
 .projet { position: relative; }
-.projet::after, .service::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-  /* Reflet en simple superposition : un mode de fusion (mix-blend-mode) faisait geler l'affichage à l'apparition des cartes */
+/* Le reflet n'existe que pendant le survol : un calque de reflet permanent (même invisible) faisait geler
+   l'affichage quand les cartes apparaissaient au défilement. */
+.projet.incline::after, .service.incline::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(22rem circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .14), transparent 60%);
+  animation: reflet-entre .3s ease both;
 }
-.projet.incline::after, .service.incline::after { opacity: 1; }
+@keyframes reflet-entre { from { opacity: 0; } }
 .projet.incline, .service.incline {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
   transition: transform .12s linear, box-shadow .2s; box-shadow: var(--ombre-forte);
