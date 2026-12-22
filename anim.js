@@ -142,6 +142,7 @@
   // Fenêtre : applis de bureau et web. Téléphone Android : une capture par appli
   // Android. iPhone : MéloDyx et Moni-vie, les applis qui ont une version iPhone.
   const capture = $(".navigateur-capture"), nomFenetre = $(".navigateur-barre span");
+  const mini = src => src.replace(/([^/]+\.webp)$/, "mini/$1");
   const telA = $(".telephone-android img"), telI = $(".telephone-iphone img");
   const PJ = window.PROJETS || [];
   const bureau = PJ.filter(p => p.images.length && !p.portrait && !p.vitrine && p.plateformes.some(x => x !== "Android"))
@@ -155,15 +156,20 @@
       { img: telA, liste: android },
       { img: telI, liste: iphone },
     ].filter(f => f.liste.length > 1);
-    for (const f of files) f.i = Math.max(0, f.liste.findIndex(e => e.src === f.img.getAttribute("src")));
+    for (const f of files) f.i = Math.max(0, f.liste.findIndex(e => mini(e.src) === f.img.getAttribute("src")));
+    // Miniatures (dossier mini/) : assez grandes pour ces cadres, et décodées en arrière-plan avant d'être montrées.
+    // Avec les captures entières, l'affichage attendait leur décodage : un gel d'un quart de seconde à chaque changement.
     const changer = f => {
       f.i = (f.i + 1) % f.liste.length;
-      const e = f.liste[f.i], pre = new Image();
-      pre.onload = () => {
+      const e = f.liste[f.i], src = mini(e.src), pre = new Image();
+      pre.src = src;
+      pre.decode().then(() => {
         f.img.classList.add("en-fondu");
-        setTimeout(() => { f.img.src = e.src; f.apres?.(e); f.img.classList.remove("en-fondu"); }, 450);
-      };
-      pre.src = e.src;
+        setTimeout(() => {
+          f.img.src = src; f.apres?.(e);
+          f.img.decode().catch(() => {}).then(() => f.img.classList.remove("en-fondu"));
+        }, 450);
+      }).catch(() => {});
     };
     let tour = 0, heroVisible = true;
     new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe($(".hero"));
