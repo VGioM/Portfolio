@@ -925,7 +925,7 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 [data-theme=nuit] .soleil::after { opacity: 1; }
 
 /* Palmiers : silhouettes le jour et le soir, contour néon la nuit */
-.palmier { stroke: transparent; stroke-width: 1.6; filter: drop-shadow(0 0 6px rgb(255 61 139 / 0)); transition: fill 2s, stroke 2s, filter 2s; }
+.palmier { stroke: transparent; stroke-width: 1.6; filter: drop-shadow(0 0 6px rgb(255 61 139 / 0)); transition: fill 2s, stroke 2s; }
 [data-theme=jour] .palmier { fill: #2B2340; }
 [data-theme=nuit] .palmier { fill: #0B0624; stroke: #FF3D8B; filter: drop-shadow(0 0 6px rgb(255 61 139 / .7)); }
 
@@ -942,9 +942,6 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 [data-theme=nuit] .mer-fond { box-shadow: 0 -1px 0 #FF3D8B, 0 -6px 24px -6px rgb(255 61 139 / .6); }
 
 /* Textes du ciel le jour : encre sombre sur ciel pastel */
-.hero h1, .entete-page h1, .hero .chapo, .entete-page .chapo, .pilule, .stats-hero li, .stats-hero strong, .surtitre.clair, .chiffres strong, .chiffres span {
-  transition: color 1.5s ease, text-shadow 1.5s ease, background-color 1.5s ease;
-}
 [data-theme=jour] :is(.hero, .entete-page) h1 { color: #2B2340; text-shadow: 3px 3px 0 #34C3C9, 6px 6px 0 #FF3D8B; }
 [data-theme=jour] .hero h1 .degrade { background-image: linear-gradient(100deg, #C2185B, #FF3D8B 50%, #D9480F); filter: drop-shadow(3px 3px 0 #FFF6EF); }
 [data-theme=jour] :is(.hero, .entete-page) .chapo { color: #2B2340; text-shadow: none; }
@@ -959,10 +956,10 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 [data-theme=jour] .chiffres strong { color: #2B2340; text-shadow: 2px 2px 0 #FF8DB8; }
 [data-theme=jour] .chiffres span { color: #2B2340; }
 
-/* Pendant un changement d'ambiance, toute la page change de couleur en douceur (le ciel a ses propres transitions) */
-html.changement body, html.changement :not(.hero-fond, .hero-fond *, .ambiance, .ambiance *) {
-  transition: background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease !important;
-}
+/* Changement d'ambiance : la nouvelle page apparaît en fondu par-dessus l'ancienne (View Transitions, app.js) */
+html.vt-ambiance::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html.vt-ambiance::view-transition-new(root) { animation: .7s ease both ambiance-entre; mix-blend-mode: normal; }
+@keyframes ambiance-entre { from { opacity: 0; } }
 
 @media (max-width: 640px) {
   .soleil, .entete-page .soleil { --monte: -70px; }

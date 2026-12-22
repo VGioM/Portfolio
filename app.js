@@ -482,7 +482,6 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
   const COULEUR_BARRE = { jour: "#FFB3C9", soir: "#2A1B3D", nuit: "#07041A" };
   const racine = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
-  let minuterie;
   function appliquer(m) {
     racine.dataset.theme = m;
     if (meta) meta.content = COULEUR_BARRE[m];
@@ -493,10 +492,14 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
   appliquer(ORDRE.includes(racine.dataset.theme) ? racine.dataset.theme : "soir");
   bouton.addEventListener("click", () => {
     const m = ORDRE[(ORDRE.indexOf(racine.dataset.theme) + 1) % 3];
-    racine.classList.add("changement");
-    clearTimeout(minuterie);
-    minuterie = setTimeout(() => racine.classList.remove("changement"), 1700);
-    appliquer(m);
+    // La page passe d'une ambiance à l'autre par un seul fondu (fait par la carte graphique) au lieu de
+    // recolorer chaque élément image par image ; le ciel, lui, garde ses propres transitions (soleil, fondus).
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !calme && !racine.classList.contains("vt-ambiance")) {
+      racine.classList.add("vt-ambiance");
+      const vt = document.startViewTransition(() => appliquer(m));
+      vt.finished.finally(() => racine.classList.remove("vt-ambiance"));
+    } else appliquer(m);
     try { localStorage.setItem("ambiance", m); } catch (e) { /* navigation privée : tant pis */ }
   });
 })();
