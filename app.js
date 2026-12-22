@@ -451,9 +451,11 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
 
   zone.addEventListener("pointermove", e => {
     const r = zone.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    lueur.style.setProperty("--mx", `${x}px`);
-    lueur.style.setProperty("--my", `${y}px`);
+    lueur.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    lueur.style.setProperty("--my", `${e.clientY - r.top}px`);
+    // le canvas ne couvre que le bas de l'en-tête : coordonnées ramenées aux siennes
+    const rt = toile.getBoundingClientRect();
+    const x = e.clientX - rt.left, y = e.clientY - rt.top;
     // au-dessus de l'eau, la souris ne retient pas la vague : elle continue de se promener
     if (y < h - mer - 30) { derMvt = -1e9; zone.classList.add("survol"); return; }
     souris.x = x; souris.y = y; souris.cible = 1; derMvt = performance.now();
@@ -461,7 +463,7 @@ document.querySelectorAll(".hero, .entete-page").forEach(zone => {
     zone.classList.add("survol");
   });
   zone.addEventListener("pointerdown", e => {
-    const r = zone.getBoundingClientRect();
+    const r = toile.getBoundingClientRect();
     ondes.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: 0 });
     if (ondes.length > 4) ondes.shift();
   }, { passive: true });

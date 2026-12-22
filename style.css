@@ -713,6 +713,9 @@ details.fiche-fonctions > .fonctions { padding: 0 1.4rem 1.4rem; }
   box-shadow: 0 -1px 0 #FFC98A;
 }
 .hero-vagues { z-index: 1; }
+/* Les vagues n'occupent que la mer : le canvas se limite à cette bande (et un peu de ciel pour les anneaux des clics)
+   au lieu de couvrir tout l'en-tête, soit bien moins de pixels à renvoyer à la carte graphique à chaque image. */
+.hero-vagues { inset: auto 0 0 0; height: calc(var(--mer) + 200px); }
 .hero-lueur { background: radial-gradient(26rem 20rem at var(--mx) var(--my), rgb(255 61 139 / .3), rgb(255 201 138 / .12) 45%, transparent 70%); }
 
 
