@@ -687,10 +687,12 @@ details.fiche-fonctions > .fonctions { padding: 0 1.4rem 1.4rem; }
 .entete-page .soleil { width: 280px; right: 9%; bottom: calc(var(--mer) - 90px); }
 
 .palmier { position: absolute; bottom: calc(var(--mer) - 6px); fill: #1F0F33; transform-origin: 50% 100%; pointer-events: none; }
-.palmier g { transform-origin: 50% 100%; animation: palme 5s ease-in-out infinite; }
+/* Le balancement tourne le palmier entier (une couche à part, que la carte graphique fait pivoter) et non
+   son dessin intérieur : sinon le navigateur redessinait les palmiers à chaque image, ce qui saccadait le défilement. */
+.palmier { animation: palme 5s ease-in-out infinite; will-change: transform; }
 .palmier.p1 { right: -40px; width: 200px; height: 400px; }
 .palmier.p2 { left: -40px; width: 130px; height: 260px; }
-.palmier.p2 g { animation-duration: 6s; animation-delay: -2s; }
+.palmier.p2 { animation-duration: 6s; animation-delay: -2s; }
 .entete-page .palmier.p1 { width: 150px; height: 300px; }
 .entete-page .palmier.p2 { width: 95px; height: 190px; left: auto; right: 110px; }
 @keyframes palme { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
@@ -850,7 +852,7 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
   .entete-page .palmier.p2 { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .neon, .palmier g, .ciel-etoiles, .soleil { animation: none; }
+  .neon, .palmier, .ciel-etoiles, .soleil { animation: none; }
 }
 
 /* Retouches : couleurs du récit et des compétences, néon sans animation, chiffres lisibles devant le soleil */
@@ -907,7 +909,8 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 .hero-fond > * { z-index: 1; }
 
 /* Étoiles : la nuit seulement */
-.ciel-etoiles { opacity: 0; transition: opacity 2s ease 1s; animation: scintille 4s ease-in-out infinite alternate; }
+.ciel-etoiles { opacity: 0; transition: opacity 2s ease 1s; animation: none; }
+[data-theme=nuit] .ciel-etoiles { animation: scintille 4s ease-in-out infinite alternate; }
 @keyframes scintille { to { filter: opacity(.45); } }
 [data-theme=nuit] .ciel-etoiles { opacity: 1; }
 
@@ -927,7 +930,7 @@ details.fiche-fonctions > summary::after { color: var(--rose); }
 [data-theme=nuit] .soleil::after { opacity: 1; }
 
 /* Palmiers : silhouettes le jour, contour néon la nuit */
-.palmier { stroke: transparent; stroke-width: 1.6; filter: drop-shadow(0 0 6px rgb(255 61 139 / 0)); transition: fill 2s, stroke 2s; }
+.palmier { stroke: transparent; stroke-width: 1.6; transition: fill 2s, stroke 2s; }
 [data-theme=jour] .palmier { fill: #2B2340; }
 [data-theme=nuit] .palmier { fill: #0B0624; stroke: #FF3D8B; filter: drop-shadow(0 0 6px rgb(255 61 139 / .7)); }
 
