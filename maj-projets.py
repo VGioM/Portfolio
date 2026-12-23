@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import tempfile
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 # Les projets sont sur le compte TmzVQS ; ce portfolio (compte VGioM) les présente
@@ -23,6 +24,16 @@ PLATEFORMES_FORCEES = {"windows-sync-horloge": ["Windows"], "Nutrifood": ["Andro
                        "Calendrimoi": ["Android"], "Medifiche": ["Android"],
                        "Carnet": ["macOS", "Linux", "Windows"], "MesDroits": ["Android"],
                        "Pli": ["Web"], "SansGoogle": ["Web"], "MacWiFiSigner": ["macOS"], "NASBox": ["macOS"]}
+# Applis iPhone/iPad : le .ipa non signé est sur une branche à part du dépôt public.
+# captures : chemins sur cette branche, ou « images/… » pour celles déjà rangées ici.
+BRANCHES_IOS = {
+    "Biblifilm": {"appareil": "iPad", "branche": "ipadOS", "fichier": "Biblifilm-iPad.ipa",
+                  "captures": ["docs/1-bibliotheque.png", "docs/2-saison.png"]},
+    "MeloDyx": {"appareil": "iPhone", "branche": "iOS", "fichier": "MeloDyx-iOS.ipa",
+                "captures": ["images/iphone/melodyx-recherche.webp", "images/iphone/melodyx-reglages.webp"]},
+    "Monivie": {"appareil": "iPhone", "branche": "iOS", "fichier": "Monivie-iOS.ipa",
+                "captures": ["images/iphone/monivie.webp"]},
+}
 MAX_IMAGES = 6
 VITRINE = "TmzVQS.github.io"  # captures de secours pour les dépôts qui n'en ont pas
 ICI = Path(__file__).resolve().parent
@@ -189,6 +200,67 @@ def est_portrait(image: Path) -> bool:
         return im.height > im.width
 
 
+def version_ios(nom: str, dossier: Path, imgs: list[str]) -> dict | None:
+    """Version iPhone/iPad : lien du .ipa, et captures ajoutées à la suite de celles du dépôt."""
+    if nom not in BRANCHES_IOS:
+        return None
+    v = BRANCHES_IOS[nom]
+    try:
+        gh("api", f"repos/{COMPTE}/{nom}/contents/{v['fichier']}?ref={v['branche']}", "--jq", ".size")
+    except subprocess.CalledProcessError:
+        print(f"  ! {nom} : pas de {v['fichier']} sur la branche {v['branche']}")
+        return None
+    for c in v["captures"]:
+        if c.startswith("images/"):  # déjà dans ce portfolio
+            imgs.append(c)
+        elif telecharger(nom, v["branche"], c, sortie := dossier / f"{len(imgs) + 1}.webp", 1400):
+            imgs.append(sortie.relative_to(ICI).as_posix())
+    base = f"https://github.com/{COMPTE}/{nom}"
+    return {"appareil": v["appareil"], "fichier": f"{base}/raw/{v['branche']}/{v['fichier']}",
+            "page": f"{base}/tree/{v['branche']}"}
+
+
+def projet(r: dict) -> dict:
+    nom, branche = r["name"], r["defaultBranchRef"]["name"]
+    print(f"{nom}…")
+    captures, icone, fonctions = images_du_depot(nom, branche)
+    # Le site lit la dernière release en direct : ici on note seulement s'il y en a une.
+    a_release = gh("api", f"repos/{COMPTE}/{nom}/releases?per_page=1", "--jq", "length").strip() != "0"
+    dossier = DOSSIER_IMAGES / nom
+    dossier.mkdir(parents=True, exist_ok=True)
+    imgs, de_la_vitrine = [], False
+    for i, c in enumerate(captures, 1):
+        sortie = dossier / f"{i}.webp"
+        if telecharger(nom, branche, c, sortie, 1400):
+            imgs.append(sortie.relative_to(ICI).as_posix())
+    if not imgs:
+        # Pas de capture dans le dépôt : celle de la vitrine TmzVQS.github.io, s'il y en a une.
+        url = f"https://raw.githubusercontent.com/{COMPTE}/{VITRINE}/main/images/{urllib.request.quote(nom)}.webp"
+        sortie = dossier / "1.webp"
+        if telecharger_url(url, "vitrine", sortie, 1400, silencieux=True):
+            imgs.append(sortie.relative_to(ICI).as_posix())
+            de_la_vitrine = True
+            print("  capture de la vitrine")
+    ios = version_ios(nom, dossier, imgs)
+    for img in imgs:
+        if img.startswith("images/projets/"):
+            miniature(ICI / img)
+    ico = None
+    if icone and telecharger(nom, branche, icone, dossier / "icone.webp", 160):
+        ico = (dossier / "icone.webp").relative_to(ICI).as_posix()
+    langage = (r["primaryLanguage"] or {}).get("name", "")
+    description = r["description"] or ""
+    return {
+        "nom": nom, "description": description, "langage": langage,
+        "plateformes": (PLATEFORMES_FORCEES.get(nom) or plateformes(description, langage)) + ([ios["appareil"]] if ios else []),
+        "ios": ios,
+        "url": r["url"], "etoiles": r["stargazerCount"],
+        "images": imgs, "icone": ico, "fonctions": fonctions, "release": a_release,
+        "portrait": bool(imgs) and est_portrait(ICI / imgs[0]),
+        "vitrine": de_la_vitrine,  # petite capture de secours : pas dans le hero
+    }
+
+
 def main():
     repos = json.loads(gh("repo", "list", COMPTE, "--visibility", "public", "--source", "--limit", "100",
                           "--json", "name,description,primaryLanguage,url,updatedAt,stargazerCount,defaultBranchRef"))
@@ -197,43 +269,8 @@ def main():
 
     if DOSSIER_IMAGES.exists():
         shutil.rmtree(DOSSIER_IMAGES)
-    projets = []
-    for r in repos:
-        nom, branche = r["name"], r["defaultBranchRef"]["name"]
-        print(f"{nom}…")
-        captures, icone, fonctions = images_du_depot(nom, branche)
-        # Le site lit la dernière release en direct : ici on note seulement s'il y en a une.
-        a_release = gh("api", f"repos/{COMPTE}/{nom}/releases?per_page=1", "--jq", "length").strip() != "0"
-        dossier = DOSSIER_IMAGES / nom
-        dossier.mkdir(parents=True, exist_ok=True)
-        imgs, de_la_vitrine = [], False
-        for i, c in enumerate(captures, 1):
-            sortie = dossier / f"{i}.webp"
-            if telecharger(nom, branche, c, sortie, 1400):
-                imgs.append(sortie.relative_to(ICI).as_posix())
-        if not imgs:
-            # Pas de capture dans le dépôt : celle de la vitrine TmzVQS.github.io, s'il y en a une.
-            url = f"https://raw.githubusercontent.com/{COMPTE}/{VITRINE}/main/images/{urllib.request.quote(nom)}.webp"
-            sortie = dossier / "1.webp"
-            if telecharger_url(url, "vitrine", sortie, 1400, silencieux=True):
-                imgs.append(sortie.relative_to(ICI).as_posix())
-                de_la_vitrine = True
-                print("  capture de la vitrine")
-        for img in imgs:
-            miniature(ICI / img)
-        ico = None
-        if icone and telecharger(nom, branche, icone, dossier / "icone.webp", 160):
-            ico = (dossier / "icone.webp").relative_to(ICI).as_posix()
-        langage = (r["primaryLanguage"] or {}).get("name", "")
-        description = r["description"] or ""
-        projets.append({
-            "nom": nom, "description": description, "langage": langage,
-            "plateformes": PLATEFORMES_FORCEES.get(nom) or plateformes(description, langage),
-            "url": r["url"], "etoiles": r["stargazerCount"],
-            "images": imgs, "icone": ico, "fonctions": fonctions, "release": a_release,
-            "portrait": bool(imgs) and est_portrait(ICI / imgs[0]),
-            "vitrine": de_la_vitrine,  # petite capture de secours : pas dans le hero
-        })
+    with ThreadPoolExecutor(6) as pool:  # garde l'ordre des dépôts
+        projets = list(pool.map(projet, repos))
 
     (ICI / "projets.js").write_text(
         "// Généré par maj-projets.py — ne pas modifier à la main.\n"

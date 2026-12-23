@@ -1,6 +1,161 @@
 // Généré par maj-projets.py — ne pas modifier à la main.
 window.PROJETS = [
   {
+    "nom": "Monivie",
+    "description": "Moni-vie : centre de santé Android sans Google ni GPS (Health Connect, Withings, iPhone, rapport PDF pour le médecin). Le sport est dans Moni-sport.",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android",
+      "iPhone"
+    ],
+    "ios": {
+      "appareil": "iPhone",
+      "fichier": "https://github.com/TmzVQS/Monivie/raw/iOS/Monivie-iOS.ipa",
+      "page": "https://github.com/TmzVQS/Monivie/tree/iOS"
+    },
+    "url": "https://github.com/TmzVQS/Monivie",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Monivie/1.webp",
+      "images/projets/Monivie/2.webp",
+      "images/projets/Monivie/3.webp",
+      "images/projets/Monivie/4.webp",
+      "images/projets/Monivie/5.webp",
+      "images/projets/Monivie/6.webp",
+      "images/iphone/monivie.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "L'essentiel",
+        "texte": "en haut de l'écran, les mesures que vous choisissez (poids, pas, sommeil…) avec leur dernière valeur et la courbe des 30 derniers jours ; un appui ouvre le détail."
+      },
+      {
+        "titre": "Aujourd'hui",
+        "texte": "trois scores sur 100 (récupération, sommeil, effort) expliqués, la nuit en détail (profond, paradoxal, léger, éveils), puis chaque mesure comparée à votre moyenne des 30 derniers jours."
+      },
+      {
+        "titre": "Plus de 60 mesures",
+        "texte": "sommeil, fréquence cardiaque, VFC, tension, SpO₂, température, respiration, poids, masse grasse/musculaire/osseuse, hydratation, VO₂ max, pas, distance, calories, étages, exercice, apport calorique et macronutriments, glycémie…"
+      },
+      {
+        "titre": "Tendances et comparaisons",
+        "texte": "jour, semaine, mois, année ; période précédente, même période l'an dernier, 30 derniers jours, 12 derniers mois. Sur le long terme : tout l'historique mois par mois, comparaison avec il y a 1, 2, 3 ans et plus, avec vos débuts et la moyenne depuis le début, records haut et bas datés."
+      },
+      {
+        "titre": "Rapport pour le médecin",
+        "texte": "(PDF) : synthèse par catégorie avec évolution, tension classée selon les seuils de la Société européenne d'hypertension (mesure à domicile 135/85), tableau des mesures, sommeil et index d'apnées, courbes, vos notes. Envoi chiffré au soignant : le PDF part chiffré d'un côté, la clé de l'autre (lien ou QR code), ouvert dans le navigateur avec Pli. Ou envoi à Carnet : le téléphone relié une fois (un QR code), « Envoyer à … » range le rapport et les courbes dans votre dossier sur l'ordinateur du soignant ou de la famille. Export CSV de toutes les données."
+      },
+      {
+        "titre": "Séances",
+        "texte": "vos séances (course, vélo, natation, musculation…) venues de Health Connect (Moni-sport compris), de Withings ou de l'iPhone, sans doublon, avec bilan par semaine, mois ou année. Les calories brûlées sont celles de l'appareil quand il les mesure ; sinon Moni-vie les calcule d'après votre fréquence cardiaque (équation de Keytel), votre vitesse (équations de l'ACSM) ou le type d'activité (tables MET), et dit toujours comment. Une séance peut être ajoutée à la main et enregistrée aussi dans Health Connect."
+      },
+      {
+        "titre": "Saisie manuelle",
+        "texte": "tension, poids, glycémie, température, SpO₂… avec contrôle des valeurs."
+      },
+      {
+        "titre": "Sauvegarde chiffrée",
+        "texte": "tout Moni-vie (données, historique Health Connect, réglages, accès Withings) dans un seul fichier protégé par votre mot de passe. À envoyer vers Proton Drive ou ailleurs en un geste, ou automatique chaque jour vers un dossier et/ou un NAS (WebDAV). Restauration sur un nouveau téléphone."
+      }
+    ],
+    "release": true,
+    "portrait": true,
+    "vitrine": false
+  },
+  {
+    "nom": "MeloDyx",
+    "description": "Lecteur de musique Android et iPhone : YouTube / YouTube Music sans pub, téléchargement et écoute hors ligne, synchro par le Wi-Fi",
+    "langage": "Kotlin",
+    "plateformes": [
+      "Android",
+      "iPhone"
+    ],
+    "ios": {
+      "appareil": "iPhone",
+      "fichier": "https://github.com/TmzVQS/MeloDyx/raw/iOS/MeloDyx-iOS.ipa",
+      "page": "https://github.com/TmzVQS/MeloDyx/tree/iOS"
+    },
+    "url": "https://github.com/TmzVQS/MeloDyx",
+    "etoiles": 0,
+    "images": [
+      "images/projets/MeloDyx/1.webp",
+      "images/projets/MeloDyx/2.webp",
+      "images/projets/MeloDyx/3.webp",
+      "images/projets/MeloDyx/4.webp",
+      "images/projets/MeloDyx/5.webp",
+      "images/projets/MeloDyx/6.webp",
+      "images/iphone/melodyx-recherche.webp",
+      "images/iphone/melodyx-reglages.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "🏠 Accueil",
+        "texte": "Écoutés récemment, mix d'après tes artistes préférés, tes titres les plus écoutés, derniers ajouts, éléments épinglés."
+      },
+      {
+        "titre": "🔎 Recherche",
+        "texte": "Musique (YouTube Music) ou vidéos YouTube, suggestions, liens collés ou partagés depuis une autre appli."
+      },
+      {
+        "titre": "▶️ Écoute sans pub",
+        "texte": "Avant de télécharger, en arrière-plan, sur l'écran verrouillé."
+      },
+      {
+        "titre": "⬇️ Téléchargement",
+        "texte": "Opus (par défaut), M4A ou MP3, avec titre, artiste, album et pochette carrée intégrés. Jusqu'à 6 titres à la fois, seulement en Wi-Fi si tu veux, pause et reprise de toute la file."
+      },
+      {
+        "titre": "📴 Hors ligne",
+        "texte": "Bibliothèque dans Musique/MéloDyx, visible des autres lecteurs et conservée si l'appli est désinstallée."
+      },
+      {
+        "titre": "📚 Bibliothèque",
+        "texte": "Morceaux, Albums (année, disques, durée), Artistes, Playlists ; tris, filtre, éléments épinglés ; onglet d'ouverture au choix."
+      },
+      {
+        "titre": "🧭 Parcourir",
+        "texte": "Genres, décennies, humeurs, classements et tendances (playlists YouTube Music à écouter, enregistrer ou télécharger)."
+      },
+      {
+        "titre": "🎶 Playlists",
+        "texte": "Crée-les, renomme-les, réordonne par glisser-déposer, ajoute ou retire des titres. Une playlist importée (YouTube, Apple Music, lien, liste) reste modifiable."
+      }
+    ],
+    "release": true,
+    "portrait": true,
+    "vitrine": false
+  },
+  {
+    "nom": "Biblifilm",
+    "description": "App macOS, Linux, Windows et iPad : bibliothèque de films et séries, identifiés en ligne (titres, synopsis, affiches), lus avec VLC (Mac, Windows, iPad) ou mpv (Linux). Sur iPad, films locaux ou par le Wi-Fi (Jellyfin, NAS)",
+    "langage": "Swift",
+    "plateformes": [
+      "macOS",
+      "Linux",
+      "Windows",
+      "iPad"
+    ],
+    "ios": {
+      "appareil": "iPad",
+      "fichier": "https://github.com/TmzVQS/Biblifilm/raw/ipadOS/Biblifilm-iPad.ipa",
+      "page": "https://github.com/TmzVQS/Biblifilm/tree/ipadOS"
+    },
+    "url": "https://github.com/TmzVQS/Biblifilm",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Biblifilm/1.webp",
+      "images/projets/Biblifilm/2.webp",
+      "images/projets/Biblifilm/3.webp"
+    ],
+    "icone": null,
+    "fonctions": [],
+    "release": true,
+    "portrait": false,
+    "vitrine": false
+  },
+  {
     "nom": "DomoTech",
     "description": "DomoTech (anciennement Entrepôt MacDroid et Dépôt) : applis Android, sauvegardes et photos chiffrées vers l'ordinateur, statistiques",
     "langage": "Rust",
@@ -10,6 +165,7 @@ window.PROJETS = [
       "Linux",
       "Windows"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/DomoTech",
     "etoiles": 0,
     "images": [
@@ -65,6 +221,7 @@ window.PROJETS = [
     "plateformes": [
       "macOS"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/NASBox",
     "etoiles": 0,
     "images": [
@@ -110,68 +267,13 @@ window.PROJETS = [
     "vitrine": false
   },
   {
-    "nom": "Monivie",
-    "description": "Moni-vie : centre de santé Android sans Google ni GPS (Health Connect, Withings, iPhone, rapport PDF pour le médecin). Le sport est dans Moni-sport.",
-    "langage": "Kotlin",
-    "plateformes": [
-      "Android"
-    ],
-    "url": "https://github.com/TmzVQS/Monivie",
-    "etoiles": 0,
-    "images": [
-      "images/projets/Monivie/1.webp",
-      "images/projets/Monivie/2.webp",
-      "images/projets/Monivie/3.webp",
-      "images/projets/Monivie/4.webp",
-      "images/projets/Monivie/5.webp",
-      "images/projets/Monivie/6.webp"
-    ],
-    "icone": null,
-    "fonctions": [
-      {
-        "titre": "L'essentiel",
-        "texte": "en haut de l'écran, les mesures que vous choisissez (poids, pas, sommeil…) avec leur dernière valeur et la courbe des 30 derniers jours ; un appui ouvre le détail."
-      },
-      {
-        "titre": "Aujourd'hui",
-        "texte": "trois scores sur 100 (récupération, sommeil, effort) expliqués, la nuit en détail (profond, paradoxal, léger, éveils), puis chaque mesure comparée à votre moyenne des 30 derniers jours."
-      },
-      {
-        "titre": "Plus de 60 mesures",
-        "texte": "sommeil, fréquence cardiaque, VFC, tension, SpO₂, température, respiration, poids, masse grasse/musculaire/osseuse, hydratation, VO₂ max, pas, distance, calories, étages, exercice, apport calorique et macronutriments, glycémie…"
-      },
-      {
-        "titre": "Tendances et comparaisons",
-        "texte": "jour, semaine, mois, année ; période précédente, même période l'an dernier, 30 derniers jours, 12 derniers mois. Sur le long terme : tout l'historique mois par mois, comparaison avec il y a 1, 2, 3 ans et plus, avec vos débuts et la moyenne depuis le début, records haut et bas datés."
-      },
-      {
-        "titre": "Rapport pour le médecin",
-        "texte": "(PDF) : synthèse par catégorie avec évolution, tension classée selon les seuils de la Société européenne d'hypertension (mesure à domicile 135/85), tableau des mesures, sommeil et index d'apnées, courbes, vos notes. Envoi chiffré au soignant : le PDF part chiffré d'un côté, la clé de l'autre (lien ou QR code), ouvert dans le navigateur avec Pli. Ou envoi à Carnet : le téléphone relié une fois (un QR code), « Envoyer à … » range le rapport et les courbes dans votre dossier sur l'ordinateur du soignant ou de la famille. Export CSV de toutes les données."
-      },
-      {
-        "titre": "Séances",
-        "texte": "vos séances (course, vélo, natation, musculation…) venues de Health Connect (Moni-sport compris), de Withings ou de l'iPhone, sans doublon, avec bilan par semaine, mois ou année. Les calories brûlées sont celles de l'appareil quand il les mesure ; sinon Moni-vie les calcule d'après votre fréquence cardiaque (équation de Keytel), votre vitesse (équations de l'ACSM) ou le type d'activité (tables MET), et dit toujours comment. Une séance peut être ajoutée à la main et enregistrée aussi dans Health Connect."
-      },
-      {
-        "titre": "Saisie manuelle",
-        "texte": "tension, poids, glycémie, température, SpO₂… avec contrôle des valeurs."
-      },
-      {
-        "titre": "Sauvegarde chiffrée",
-        "texte": "tout Moni-vie (données, historique Health Connect, réglages, accès Withings) dans un seul fichier protégé par votre mot de passe. À envoyer vers Proton Drive ou ailleurs en un geste, ou automatique chaque jour vers un dossier et/ou un NAS (WebDAV). Restauration sur un nouveau téléphone."
-      }
-    ],
-    "release": true,
-    "portrait": true,
-    "vitrine": false
-  },
-  {
     "nom": "Moni-sport",
     "description": "Le sport au GPS pour Android, sans Google et sans compte : l'appli sport de Moni-vie",
     "langage": "",
     "plateformes": [
       "Android"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Moni-sport",
     "etoiles": 0,
     "images": [
@@ -226,6 +328,7 @@ window.PROJETS = [
     "plateformes": [
       "Android"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Nuage",
     "etoiles": 0,
     "images": [
@@ -282,6 +385,7 @@ window.PROJETS = [
     "plateformes": [
       "Android"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Calendrimoi",
     "etoiles": 0,
     "images": [
@@ -334,6 +438,7 @@ window.PROJETS = [
     "plateformes": [
       "macOS"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/MacWiFiSigner",
     "etoiles": 0,
     "images": [
@@ -385,6 +490,7 @@ window.PROJETS = [
     "plateformes": [
       "Web"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/SansGoogle",
     "etoiles": 0,
     "images": [
@@ -433,6 +539,7 @@ window.PROJETS = [
     "plateformes": [
       "Android"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/MesDroits",
     "etoiles": 0,
     "images": [
@@ -470,6 +577,7 @@ window.PROJETS = [
     "plateformes": [
       "Web"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Pli",
     "etoiles": 0,
     "images": [
@@ -502,6 +610,7 @@ window.PROJETS = [
     "plateformes": [
       "Android"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Medifiche",
     "etoiles": 0,
     "images": [
@@ -556,6 +665,7 @@ window.PROJETS = [
       "Linux",
       "Windows"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Carnet",
     "etoiles": 0,
     "images": [
@@ -593,6 +703,7 @@ window.PROJETS = [
       "Linux",
       "Windows"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/MeloDyx-Desktop",
     "etoiles": 0,
     "images": [
@@ -644,6 +755,7 @@ window.PROJETS = [
     "plateformes": [
       "macOS"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Recomps",
     "etoiles": 1,
     "images": [
@@ -691,6 +803,7 @@ window.PROJETS = [
     "plateformes": [
       "Linux"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/HyperOuieCloudIIIBazzite",
     "etoiles": 0,
     "images": [
@@ -731,6 +844,7 @@ window.PROJETS = [
     "plateformes": [
       "Android"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Nutrifood",
     "etoiles": 0,
     "images": [
@@ -785,6 +899,7 @@ window.PROJETS = [
     "plateformes": [
       "Android"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Pellicule",
     "etoiles": 0,
     "images": [
@@ -841,6 +956,7 @@ window.PROJETS = [
     "plateformes": [
       "Linux"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/BazziteAutoUpdater",
     "etoiles": 0,
     "images": [
@@ -894,6 +1010,7 @@ window.PROJETS = [
     "plateformes": [
       "Web"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/TestEcran",
     "etoiles": 0,
     "images": [
@@ -918,68 +1035,13 @@ window.PROJETS = [
     "vitrine": false
   },
   {
-    "nom": "MeloDyx",
-    "description": "Lecteur de musique Android : YouTube / YouTube Music sans pub, téléchargement et écoute hors ligne",
-    "langage": "Kotlin",
-    "plateformes": [
-      "Android"
-    ],
-    "url": "https://github.com/TmzVQS/MeloDyx",
-    "etoiles": 0,
-    "images": [
-      "images/projets/MeloDyx/1.webp",
-      "images/projets/MeloDyx/2.webp",
-      "images/projets/MeloDyx/3.webp",
-      "images/projets/MeloDyx/4.webp",
-      "images/projets/MeloDyx/5.webp",
-      "images/projets/MeloDyx/6.webp"
-    ],
-    "icone": null,
-    "fonctions": [
-      {
-        "titre": "🏠 Accueil",
-        "texte": "Écoutés récemment, mix d'après tes artistes préférés, tes titres les plus écoutés, derniers ajouts, éléments épinglés."
-      },
-      {
-        "titre": "🔎 Recherche",
-        "texte": "Musique (YouTube Music) ou vidéos YouTube, suggestions, liens collés ou partagés depuis une autre appli."
-      },
-      {
-        "titre": "▶️ Écoute sans pub",
-        "texte": "Avant de télécharger, en arrière-plan, sur l'écran verrouillé."
-      },
-      {
-        "titre": "⬇️ Téléchargement",
-        "texte": "Opus (par défaut), M4A ou MP3, avec titre, artiste, album et pochette carrée intégrés. Jusqu'à 6 titres à la fois, seulement en Wi-Fi si tu veux, pause et reprise de toute la file."
-      },
-      {
-        "titre": "📴 Hors ligne",
-        "texte": "Bibliothèque dans Musique/MéloDyx, visible des autres lecteurs et conservée si l'appli est désinstallée."
-      },
-      {
-        "titre": "📚 Bibliothèque",
-        "texte": "Morceaux, Albums (année, disques, durée), Artistes, Playlists ; tris, filtre, éléments épinglés ; onglet d'ouverture au choix."
-      },
-      {
-        "titre": "🧭 Parcourir",
-        "texte": "Genres, décennies, humeurs, classements et tendances (playlists YouTube Music à écouter, enregistrer ou télécharger)."
-      },
-      {
-        "titre": "🎶 Playlists",
-        "texte": "Crée-les, renomme-les, réordonne par glisser-déposer, ajoute ou retire des titres. Une playlist importée (YouTube, Apple Music, lien, liste) reste modifiable."
-      }
-    ],
-    "release": true,
-    "portrait": true,
-    "vitrine": false
-  },
-  {
     "nom": "Fichiers",
     "description": "Explorateur de fichiers Android complet et sans pistage : catégories, recherche, nettoyage, archives, corbeille, coffre-fort chiffré. Pensé pour GrapheneOS.",
     "langage": "Kotlin",
     "plateformes": [
       "Android"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Fichiers",
     "etoiles": 0,
     "images": [
@@ -1036,6 +1098,7 @@ window.PROJETS = [
     "plateformes": [
       "Linux"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/PowerCap",
     "etoiles": 0,
     "images": [
@@ -1087,6 +1150,7 @@ window.PROJETS = [
     "plateformes": [
       "Linux"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/MinimalSteam",
     "etoiles": 0,
     "images": [
@@ -1143,6 +1207,7 @@ window.PROJETS = [
     "plateformes": [
       "macOS"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/Biblijeu",
     "etoiles": 0,
     "images": [
@@ -1178,6 +1243,7 @@ window.PROJETS = [
     "plateformes": [
       "Linux"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/SteamJaquettes",
     "etoiles": 0,
     "images": [
@@ -1232,6 +1298,7 @@ window.PROJETS = [
       "Linux",
       "Web"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/SaveSteam",
     "etoiles": 0,
     "images": [
@@ -1275,6 +1342,7 @@ window.PROJETS = [
     "plateformes": [
       "Windows"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/windows-sync-horloge",
     "etoiles": 0,
     "images": [
@@ -1306,6 +1374,7 @@ window.PROJETS = [
     "plateformes": [
       "macOS"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/AtelierNX",
     "etoiles": 1,
     "images": [
@@ -1357,6 +1426,7 @@ window.PROJETS = [
     "plateformes": [
       "macOS"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/ClairObscur",
     "etoiles": 0,
     "images": [
@@ -1375,6 +1445,7 @@ window.PROJETS = [
     "plateformes": [
       "macOS"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/MacSleep",
     "etoiles": 0,
     "images": [
@@ -1387,32 +1458,13 @@ window.PROJETS = [
     "vitrine": false
   },
   {
-    "nom": "Biblifilm",
-    "description": "App macOS, Linux et Windows : bibliothèque de films et séries, identifiés en ligne (titres, synopsis, affiches), lus avec VLC (Mac, Windows) ou mpv (Linux, AppImage)",
-    "langage": "Swift",
-    "plateformes": [
-      "macOS",
-      "Linux",
-      "Windows"
-    ],
-    "url": "https://github.com/TmzVQS/Biblifilm",
-    "etoiles": 0,
-    "images": [
-      "images/projets/Biblifilm/1.webp"
-    ],
-    "icone": null,
-    "fonctions": [],
-    "release": true,
-    "portrait": false,
-    "vitrine": false
-  },
-  {
     "nom": "DoomLauncher",
     "description": "Lanceur graphique GTK4/libadwaita pour UZDoom sous Linux : épisodes, extensions, mods, mises à jour d'UZDoom",
     "langage": "Python",
     "plateformes": [
       "Linux"
     ],
+    "ios": null,
     "url": "https://github.com/TmzVQS/DoomLauncher",
     "etoiles": 0,
     "images": [

@@ -30,9 +30,9 @@ window.PRESENTATION = {
     titre: "Moni-vie", theme: "sante",
     accroche: "Toutes ses données de santé au même endroit, expliquées simplement, avec un rapport prêt à montrer au médecin.",
     besoin: "Les mesures de santé (montre, balance, tensiomètre, sommeil) sont éparpillées entre plusieurs applis, souvent liées à Google, et difficiles à présenter à un médecin.",
-    solution: "Moni-vie réunit plus de 60 mesures (sommeil, cœur, tension, poids, activité…), calcule chaque jour trois scores sur 100 expliqués, montre les tendances sur la semaine, le mois ou l'année, et produit un rapport PDF pour le médecin. Le sport au GPS a désormais sa propre appli, Moni-sport.",
+    solution: "Moni-vie réunit plus de 60 mesures (sommeil, cœur, tension, poids, activité…), calcule chaque jour trois scores sur 100 expliqués, montre les tendances sur la semaine, le mois ou l'année, et produit un rapport PDF pour le médecin. Le sport au GPS a désormais sa propre appli, Moni-sport. Sur iPhone, une appli compagnon envoie les données de Santé et de l'Apple Watch vers le téléphone Android, chiffrées, par le Wi-Fi de la maison.",
     realise: "J'ai relié plusieurs sources de données (Health Connect, Withings, Apple Santé), défini les indicateurs et leurs seuils à partir de références médicales publiques, et conçu des graphiques et des comparaisons lisibles par tous.",
-    competences: ["Analyse de données", "Indicateurs et tableaux de bord", "Rapports PDF", "Android"],
+    competences: ["Analyse de données", "Indicateurs et tableaux de bord", "Rapports PDF", "Android et iPhone"],
   },
   "Moni-sport": {
     titre: "Moni-sport", theme: "sante",
@@ -126,9 +126,9 @@ window.PRESENTATION = {
     titre: "MéloDyx", theme: "medias",
     accroche: "Écouter la musique de YouTube Music sans publicité, et la garder pour l'écouter hors ligne.",
     besoin: "Écouter sa musique sans publicité et sans connexion, avec ses propres playlists.",
-    solution: "MéloDyx cherche et lit la musique, la télécharge avec titre et pochette, et l'organise en albums, artistes et playlists, y compris celles importées depuis d'autres services.",
-    realise: "J'ai conçu un lecteur complet : accueil personnalisé, bibliothèque, playlists, téléchargements en arrière-plan.",
-    competences: ["Conception d'interface", "Gestion d'une bibliothèque", "Android"],
+    solution: "MéloDyx cherche et lit la musique, la télécharge avec titre et pochette, et l'organise en albums, artistes et playlists, y compris celles importées depuis d'autres services. Elle existe sur Android et sur iPhone, et les appareils se synchronisent par le Wi-Fi.",
+    realise: "J'ai conçu un lecteur complet : accueil personnalisé, bibliothèque, playlists, téléchargements en arrière-plan, puis une version iPhone.",
+    competences: ["Conception d'interface", "Gestion d'une bibliothèque", "Android et iPhone"],
   },
   "MeloDyx-Desktop": {
     titre: "MéloDyx pour ordinateur", theme: "medias",
@@ -150,8 +150,8 @@ window.PRESENTATION = {
     titre: "Biblifilm", theme: "medias",
     accroche: "Sa collection de films et séries, présentée comme sur une plateforme de streaming, même sur un NAS.",
     besoin: "Une collection de fichiers vidéo est difficile à parcourir quand ce ne sont que des noms de fichiers.",
-    solution: "Biblifilm reconnaît chaque film ou série, récupère titre, résumé et affiche, et lance la lecture. Elle fonctionne sur Mac, Windows et Linux.",
-    realise: "J'ai mis en place la reconnaissance des fichiers, l'enrichissement automatique des fiches à partir d'une base en ligne et le regroupement des sagas, puis porté l'application sur Windows et Linux.",
+    solution: "Biblifilm reconnaît chaque film ou série, récupère titre, résumé et affiche, et lance la lecture. Elle fonctionne sur Mac, Windows, Linux et iPad.",
+    realise: "J'ai mis en place la reconnaissance des fichiers, l'enrichissement automatique des fiches à partir d'une base en ligne et le regroupement des sagas, puis porté l'application sur Windows, Linux et iPad.",
     competences: ["Enrichissement de données", "Multiplateforme"],
     fonctions: [
       { titre: "Bibliothèque automatique", texte: "Choisir un ou plusieurs dossiers (sur le Mac, un disque externe ou un NAS) : chaque film ou épisode est reconnu, avec son titre complet, son résumé et son affiche." },
@@ -159,6 +159,7 @@ window.PRESENTATION = {
       { titre: "NAS et autres ordinateurs", texte: "Connexion aux partages du réseau, reconnexion automatique au lancement, et bandeau « Réessayer » si un disque ou un NAS est éteint." },
       { titre: "Lecture en Wi-Fi", texte: "Avec un serveur Jellyfin, le film est envoyé à un débit adapté au Wi-Fi, en gardant le choix des pistes audio et des sous-titres." },
       { titre: "Mac, Windows et Linux", texte: "Trois applications avec la même bibliothèque, les mêmes réglages et une mise à jour intégrée." },
+      { titre: "iPad", texte: "Films copiés sur l'iPad ou lus par le Wi-Fi depuis Jellyfin ou un NAS, en plein écran, en Split View, en portrait ou en paysage." },
     ],
   },
   Biblijeu: {

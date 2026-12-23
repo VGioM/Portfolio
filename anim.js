@@ -148,7 +148,7 @@
   const bureau = PJ.filter(p => p.images.length && !p.portrait && !p.vitrine && p.plateformes.some(x => x !== "Android"))
     .map(p => ({ src: p.images[0], nom: (window.titreProjet || (n => n))(p.nom) }));
   const android = PJ.filter(p => p.portrait && p.plateformes.includes("Android") && !["MeloDyx", "Monivie"].includes(p.nom)).map(p => ({ src: p.images[0] }));
-  // Vraies captures iPhone (simulateur) : les dépôts iPhone sont privés, elles sont rangées dans images/iphone/
+  // Vraies captures iPhone (simulateur) : rangées dans images/iphone/
   const iphone = ["monivie", "melodyx-recherche", "melodyx-reglages"].map(n => ({ src: `images/iphone/${n}.webp` }));
   if (!calme && capture && telA && telI) {
     const files = [

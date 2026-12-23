@@ -13,7 +13,7 @@
   const info = p => INFOS[p.nom] || {};
   const titre = p => info(p).titre || p.nom;
   const COULEURS_PLATEFORME = {
-    Android: "#0E8A91", macOS: "#D6246E", Linux: "#C2620A", Windows: "#3F63D8", Web: "#8A4FE0",
+    Android: "#0E8A91", macOS: "#D6246E", Linux: "#C2620A", Windows: "#3F63D8", iPhone: "#1F8A4C", iPad: "#6B7A10", Web: "#8A4FE0",
   };
   const DEGRADES = [
     ["#FF3D8B", "#FFC98A"], ["#34C3C9", "#8EB1FF"], ["#C9A0FF", "#FF3D8B"],
@@ -180,6 +180,15 @@
       el("ul", { class: "puces-tech" }, I.competences.map(c => el("li", {}, c)))) : null;
 
     const telecharger = p.release ? el("div", { class: "telecharger" }) : null;
+    // Version iPhone ou iPad : fichier non signé, sur une branche à part du dépôt
+    const telechargerIos = p.ios ? el("div", { class: "telecharger telecharger-ios" },
+      el("div", { class: "telecharger-entete" },
+        el("strong", {}, "Aussi sur " + p.ios.appareil),
+        el("span", {}, "fichier non signé, à installer avec son propre compte Apple (gratuit)")),
+      el("div", { class: "telecharger-fichiers" },
+        el("a", { class: "bouton bouton-contour", href: p.ios.fichier, rel: "noopener" }, `Télécharger · ${p.ios.appareil} (IPA)`)),
+      el("a", { class: "lien-fleche", href: "#/projets/MacWiFiSigner" }, "L'installer avec Mac Wi-Fi Signer"),
+      el("a", { class: "lien-fleche", href: p.ios.page, rel: "noopener" }, `La version ${p.ios.appareil} sur GitHub`)) : null;
     const listeF = (p.fonctions || []).length ? p.fonctions : (I.fonctions || []);
     const listeFonctions = () => el("ul", { class: "fonctions" }, listeF.map(f => el("li", {}, f.titre && el("strong", {}, f.titre), repliable(f.texte))));
     // Sans présentation écrite, les fonctions du README restent visibles ; sinon on les replie.
@@ -211,6 +220,7 @@
       galerie,
       competences,
       telecharger,
+      telechargerIos,
       fonctions,
       technique,
       autres.length && el("div", { class: "fiche-autres" },
