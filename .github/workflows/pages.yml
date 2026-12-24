@@ -44,5 +44,5 @@ jobs:
         uses: actions/deploy-pages@v4
       # GitHub coupe les tâches planifiées après 60 jours sans commit : on la réactive à chaque passage.
       - name: Garder la planification active
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'push'
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/enable"
