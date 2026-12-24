@@ -34,6 +34,14 @@ BRANCHES_IOS = {
     "Monivie": {"appareil": "iPhone", "branche": "iOS", "fichier": "Monivie-iOS.ipa",
                 "captures": ["images/iphone/monivie.webp"]},
 }
+# Thème deviné pour un dépôt absent de presentation.js : premier mot trouvé dans ses sujets GitHub ou sa description.
+THEMES_AUTO = {
+    "jeux": ["steam", "mod-manager", "gaming", "game", "jeux", "jeu "],
+    "sante": ["health", "santé", "medical", "médic"],
+    "droits": ["rgpd", "gdpr", "vie privée"],
+    "medias": ["music", "musique", "video", "vidéo", "photo", "film"],
+    "ordinateur": ["macos", "linux", "windows"],
+}
 MAX_IMAGES = 6
 VITRINE = "TmzVQS.github.io"  # captures de secours pour les dépôts qui n'en ont pas
 ICI = Path(__file__).resolve().parent
@@ -61,6 +69,11 @@ def plateformes(description: str, langage: str) -> list[str]:
     if not res and langage == "HTML":
         res = ["Web"]
     return res
+
+
+def theme_devine(description: str, sujets: list[str]) -> str:
+    texte = (" ".join(sujets) + " " + description + " ").lower()
+    return next((t for t, mots in THEMES_AUTO.items() if any(m in texte for m in mots)), "quotidien")
 
 
 def nettoyer(md: str) -> str:
@@ -254,6 +267,7 @@ def projet(r: dict) -> dict:
         "nom": nom, "description": description, "langage": langage,
         "plateformes": (PLATEFORMES_FORCEES.get(nom) or plateformes(description, langage)) + ([ios["appareil"]] if ios else []),
         "ios": ios,
+        "theme": theme_devine(description, [t["name"] for t in r["repositoryTopics"] or []]),
         "url": r["url"], "etoiles": r["stargazerCount"],
         "images": imgs, "icone": ico, "fonctions": fonctions, "release": a_release,
         "portrait": bool(imgs) and est_portrait(ICI / imgs[0]),
@@ -263,7 +277,7 @@ def projet(r: dict) -> dict:
 
 def main():
     repos = json.loads(gh("repo", "list", COMPTE, "--visibility", "public", "--source", "--limit", "100",
-                          "--json", "name,description,primaryLanguage,url,updatedAt,stargazerCount,defaultBranchRef"))
+                          "--json", "name,description,primaryLanguage,url,updatedAt,stargazerCount,defaultBranchRef,repositoryTopics"))
     repos = [r for r in repos if r["name"] not in EXCLURE]
     repos.sort(key=lambda r: r["updatedAt"], reverse=True)
 

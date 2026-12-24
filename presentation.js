@@ -210,6 +210,22 @@ window.PRESENTATION = {
     realise: "J'ai rendu un outil technique accessible grâce à une interface graphique.",
     competences: ["Simplifier un outil technique", "Interface graphique", "macOS"],
   },
+  "THAW-Mods": {
+    titre: "THAW Mods", theme: "jeux",
+    accroche: "Parcourir, installer et retirer les mods d'un jeu Tony Hawk sous Linux, sans ranger un seul fichier à la main.",
+    besoin: "Environ 4 000 mods existent pour Tony Hawk's American Wasteland, mais chacun se télécharge et se range à la main, dans un dossier différent selon son type.",
+    solution: "L'appli affiche tout le catalogue avec images, recherche et catégories. On coche ce qui plaît, on clique sur « Tout installer », et chaque fichier va au bon endroit. Retirer un mod remet en place les fichiers d'origine.",
+    realise: "J'ai écrit les règles qui reconnaissent le type de chaque mod d'après son contenu, la gestion des fichiers hébergés ailleurs (Google Drive, MediaFire) et un retrait qui ne laisse pas de traces.",
+    competences: ["Classement automatique", "Automatisation", "Interface graphique", "Linux"],
+  },
+  "Genesis-Linux": {
+    titre: "Genesis pour Linux", theme: "jeux",
+    accroche: "Installer sous Linux une grande collection de mods Star Wars pour Starfield, guidé étape par étape (version bêta).",
+    besoin: "La collection compte 377 fichiers à télécharger sur Nexus Mods, et son installation sous Linux demande de nombreux réglages techniques.",
+    solution: "L'appli vérifie d'abord que le PC et le jeu sont prêts et explique quoi corriger. Elle enchaîne ensuite les téléchargements, que l'on peut arrêter et reprendre, puis l'installation et les réglages de Steam. Elle est encore en version de test.",
+    realise: "J'ai découpé un long processus technique en quatre étapes claires, avec des contrôles avant de commencer, en réunissant des outils libres existants et en respectant les règles de Nexus Mods.",
+    competences: ["Simplifier un processus complexe", "Contrôles et vérifications", "Interface graphique", "Linux"],
+  },
   DoomLauncher: {
     titre: "DOOM Launcher", theme: "jeux",
     accroche: "Choisir son épisode, ses extensions et ses mods de DOOM, puis jouer, sans ligne de commande.",

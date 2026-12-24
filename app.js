@@ -10,7 +10,8 @@
   const rang = p => (ORDRE.includes(p.nom) ? ORDRE.indexOf(p.nom) : ORDRE.length);
   // Projets dans l'ordre choisi dans presentation.js (les nouveaux, pas encore présentés, à la fin).
   const PROJETS = (window.PROJETS || []).slice().sort((a, b) => rang(a) - rang(b));
-  const info = p => INFOS[p.nom] || {};
+  // Sans présentation écrite : thème deviné par maj-projets.py, et description GitHub à la place des textes.
+  const info = p => INFOS[p.nom] || { theme: p.theme };
   const titre = p => info(p).titre || p.nom;
   const COULEURS_PLATEFORME = {
     Android: "#0E8A91", macOS: "#D6246E", Linux: "#C2620A", Windows: "#3F63D8", iPhone: "#1F8A4C", iPad: "#6B7A10", Web: "#8A4FE0",
@@ -349,6 +350,7 @@
   stats();
   apercu();
   listeProjets();
+  document.querySelectorAll("[data-nb-projets]").forEach(n => { n.textContent = PROJETS.length; });
   $("#annee").textContent = new Date().getFullYear();
   window.addEventListener("hashchange", () => (window.transitionPage ? window.transitionPage(router) : router()));
   router();

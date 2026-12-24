@@ -1,6 +1,104 @@
 // Généré par maj-projets.py — ne pas modifier à la main.
 window.PROJETS = [
   {
+    "nom": "Genesis-Linux",
+    "description": "Installer la liste de mods Star Wars Genesis pour Starfield sous Linux : téléchargements Nexus Mods, installation, Steam et Proton (bêta) — AppImage",
+    "langage": "Python",
+    "plateformes": [
+      "Linux"
+    ],
+    "ios": null,
+    "theme": "jeux",
+    "url": "https://github.com/TmzVQS/Genesis-Linux",
+    "etoiles": 0,
+    "images": [
+      "images/projets/Genesis-Linux/1.webp",
+      "images/projets/Genesis-Linux/2.webp",
+      "images/projets/Genesis-Linux/3.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "Vérifications avant de commencer",
+        "texte": "version de Starfield, Shattered Space, langue, place libre, disque… avec l'explication de ce qu'il faut corriger."
+      },
+      {
+        "titre": "Connexion à Nexus Mods dans l'app",
+        "texte": "ton mot de passe n'est vu que par la page de Nexus Mods."
+      },
+      {
+        "titre": "Téléchargements enchaînés",
+        "texte": "l'app ouvre la page de chaque fichier, le range, le vérifie et passe au suivant. Tu peux arrêter et reprendre quand tu veux."
+      },
+      {
+        "titre": "Installation",
+        "texte": "par jackify-engine, un portage Linux de Wabbajack."
+      },
+      {
+        "titre": "Steam et Proton",
+        "texte": "préparés par Jackify, puis réglages du jeu fournis par Genesis."
+      },
+      {
+        "titre": "Mises à jour intégrées",
+        "texte": "(voir plus bas)."
+      }
+    ],
+    "release": true,
+    "portrait": false,
+    "vitrine": false
+  },
+  {
+    "nom": "THAW-Mods",
+    "description": "Parcourir, installer et retirer les mods de thpsgoat.com pour Tony Hawk's American Wasteland (reTHAWed) sous Linux — AppImage",
+    "langage": "Python",
+    "plateformes": [
+      "Linux"
+    ],
+    "ios": null,
+    "theme": "jeux",
+    "url": "https://github.com/TmzVQS/THAW-Mods",
+    "etoiles": 0,
+    "images": [
+      "images/projets/THAW-Mods/1.webp",
+      "images/projets/THAW-Mods/2.webp",
+      "images/projets/THAW-Mods/3.webp"
+    ],
+    "icone": null,
+    "fonctions": [
+      {
+        "titre": "Tout le catalogue du site",
+        "texte": "(environ 4 000 mods) : images, recherche, et catégories dans la colonne de gauche (skaters, cartes, musiques, vêtements, planches, tatouages…)."
+      },
+      {
+        "titre": "Liste de mods",
+        "texte": "coche autant de mods que tu veux, même dans plusieurs catégories. La liste est gardée si tu fermes l'app."
+      },
+      {
+        "titre": "« Tout installer »",
+        "texte": "télécharge et installe la liste sans poser de question. Le PC ne se met pas en veille pendant ce temps. Ce qui a besoin de toi reste dans la liste, avec un bouton « Régler… »."
+      },
+      {
+        "titre": "Rangement automatique",
+        "texte": "dans le bon dossier du jeu, d'après le contenu de l'archive (skater, carte, objet CAS, pack de musique, sauvegarde…)."
+      },
+      {
+        "titre": "Retrait propre",
+        "texte": "seuls les fichiers du mod sont supprimés. Si un mod remplaçait un de tes fichiers, l'original est remis en place."
+      },
+      {
+        "titre": "Le jeu est trouvé tout seul",
+        "texte": "et le bouton « Jouer » le lance par Steam."
+      },
+      {
+        "titre": "Mises à jour intégrées",
+        "texte": "(voir plus bas)."
+      }
+    ],
+    "release": true,
+    "portrait": false,
+    "vitrine": false
+  },
+  {
     "nom": "Monivie",
     "description": "Moni-vie : centre de santé Android sans Google ni GPS (Health Connect, Withings, iPhone, rapport PDF pour le médecin). Le sport est dans Moni-sport.",
     "langage": "Kotlin",
@@ -13,6 +111,7 @@ window.PROJETS = [
       "fichier": "https://github.com/TmzVQS/Monivie/raw/iOS/Monivie-iOS.ipa",
       "page": "https://github.com/TmzVQS/Monivie/tree/iOS"
     },
+    "theme": "sante",
     "url": "https://github.com/TmzVQS/Monivie",
     "etoiles": 0,
     "images": [
@@ -76,6 +175,7 @@ window.PROJETS = [
       "fichier": "https://github.com/TmzVQS/MeloDyx/raw/iOS/MeloDyx-iOS.ipa",
       "page": "https://github.com/TmzVQS/MeloDyx/tree/iOS"
     },
+    "theme": "medias",
     "url": "https://github.com/TmzVQS/MeloDyx",
     "etoiles": 0,
     "images": [
@@ -142,6 +242,7 @@ window.PROJETS = [
       "fichier": "https://github.com/TmzVQS/Biblifilm/raw/ipadOS/Biblifilm-iPad.ipa",
       "page": "https://github.com/TmzVQS/Biblifilm/tree/ipadOS"
     },
+    "theme": "medias",
     "url": "https://github.com/TmzVQS/Biblifilm",
     "etoiles": 0,
     "images": [
@@ -166,6 +267,7 @@ window.PROJETS = [
       "Windows"
     ],
     "ios": null,
+    "theme": "medias",
     "url": "https://github.com/TmzVQS/DomoTech",
     "etoiles": 0,
     "images": [
@@ -222,6 +324,7 @@ window.PROJETS = [
       "macOS"
     ],
     "ios": null,
+    "theme": "ordinateur",
     "url": "https://github.com/TmzVQS/NASBox",
     "etoiles": 0,
     "images": [
@@ -274,6 +377,7 @@ window.PROJETS = [
       "Android"
     ],
     "ios": null,
+    "theme": "sante",
     "url": "https://github.com/TmzVQS/Moni-sport",
     "etoiles": 0,
     "images": [
@@ -329,6 +433,7 @@ window.PROJETS = [
       "Android"
     ],
     "ios": null,
+    "theme": "quotidien",
     "url": "https://github.com/TmzVQS/Nuage",
     "etoiles": 0,
     "images": [
@@ -386,6 +491,7 @@ window.PROJETS = [
       "Android"
     ],
     "ios": null,
+    "theme": "quotidien",
     "url": "https://github.com/TmzVQS/Calendrimoi",
     "etoiles": 0,
     "images": [
@@ -439,6 +545,7 @@ window.PROJETS = [
       "macOS"
     ],
     "ios": null,
+    "theme": "ordinateur",
     "url": "https://github.com/TmzVQS/MacWiFiSigner",
     "etoiles": 0,
     "images": [
@@ -491,6 +598,7 @@ window.PROJETS = [
       "Web"
     ],
     "ios": null,
+    "theme": "quotidien",
     "url": "https://github.com/TmzVQS/SansGoogle",
     "etoiles": 0,
     "images": [
@@ -540,6 +648,7 @@ window.PROJETS = [
       "Android"
     ],
     "ios": null,
+    "theme": "droits",
     "url": "https://github.com/TmzVQS/MesDroits",
     "etoiles": 0,
     "images": [
@@ -578,6 +687,7 @@ window.PROJETS = [
       "Web"
     ],
     "ios": null,
+    "theme": "sante",
     "url": "https://github.com/TmzVQS/Pli",
     "etoiles": 0,
     "images": [
@@ -611,6 +721,7 @@ window.PROJETS = [
       "Android"
     ],
     "ios": null,
+    "theme": "sante",
     "url": "https://github.com/TmzVQS/Medifiche",
     "etoiles": 0,
     "images": [
@@ -666,6 +777,7 @@ window.PROJETS = [
       "Windows"
     ],
     "ios": null,
+    "theme": "sante",
     "url": "https://github.com/TmzVQS/Carnet",
     "etoiles": 0,
     "images": [
@@ -704,6 +816,7 @@ window.PROJETS = [
       "Windows"
     ],
     "ios": null,
+    "theme": "medias",
     "url": "https://github.com/TmzVQS/MeloDyx-Desktop",
     "etoiles": 0,
     "images": [
@@ -756,6 +869,7 @@ window.PROJETS = [
       "macOS"
     ],
     "ios": null,
+    "theme": "jeux",
     "url": "https://github.com/TmzVQS/Recomps",
     "etoiles": 1,
     "images": [
@@ -804,6 +918,7 @@ window.PROJETS = [
       "Linux"
     ],
     "ios": null,
+    "theme": "ordinateur",
     "url": "https://github.com/TmzVQS/HyperOuieCloudIIIBazzite",
     "etoiles": 0,
     "images": [
@@ -845,6 +960,7 @@ window.PROJETS = [
       "Android"
     ],
     "ios": null,
+    "theme": "medias",
     "url": "https://github.com/TmzVQS/Nutrifood",
     "etoiles": 0,
     "images": [
@@ -900,6 +1016,7 @@ window.PROJETS = [
       "Android"
     ],
     "ios": null,
+    "theme": "medias",
     "url": "https://github.com/TmzVQS/Pellicule",
     "etoiles": 0,
     "images": [
@@ -957,6 +1074,7 @@ window.PROJETS = [
       "Linux"
     ],
     "ios": null,
+    "theme": "ordinateur",
     "url": "https://github.com/TmzVQS/BazziteAutoUpdater",
     "etoiles": 0,
     "images": [
@@ -1011,6 +1129,7 @@ window.PROJETS = [
       "Web"
     ],
     "ios": null,
+    "theme": "quotidien",
     "url": "https://github.com/TmzVQS/TestEcran",
     "etoiles": 0,
     "images": [
@@ -1042,6 +1161,7 @@ window.PROJETS = [
       "Android"
     ],
     "ios": null,
+    "theme": "quotidien",
     "url": "https://github.com/TmzVQS/Fichiers",
     "etoiles": 0,
     "images": [
@@ -1099,6 +1219,7 @@ window.PROJETS = [
       "Linux"
     ],
     "ios": null,
+    "theme": "ordinateur",
     "url": "https://github.com/TmzVQS/PowerCap",
     "etoiles": 0,
     "images": [
@@ -1151,6 +1272,7 @@ window.PROJETS = [
       "Linux"
     ],
     "ios": null,
+    "theme": "jeux",
     "url": "https://github.com/TmzVQS/MinimalSteam",
     "etoiles": 0,
     "images": [
@@ -1208,6 +1330,7 @@ window.PROJETS = [
       "macOS"
     ],
     "ios": null,
+    "theme": "jeux",
     "url": "https://github.com/TmzVQS/Biblijeu",
     "etoiles": 0,
     "images": [
@@ -1244,6 +1367,7 @@ window.PROJETS = [
       "Linux"
     ],
     "ios": null,
+    "theme": "jeux",
     "url": "https://github.com/TmzVQS/SteamJaquettes",
     "etoiles": 0,
     "images": [
@@ -1299,6 +1423,7 @@ window.PROJETS = [
       "Web"
     ],
     "ios": null,
+    "theme": "jeux",
     "url": "https://github.com/TmzVQS/SaveSteam",
     "etoiles": 0,
     "images": [
@@ -1343,6 +1468,7 @@ window.PROJETS = [
       "Windows"
     ],
     "ios": null,
+    "theme": "ordinateur",
     "url": "https://github.com/TmzVQS/windows-sync-horloge",
     "etoiles": 0,
     "images": [
@@ -1375,6 +1501,7 @@ window.PROJETS = [
       "macOS"
     ],
     "ios": null,
+    "theme": "jeux",
     "url": "https://github.com/TmzVQS/AtelierNX",
     "etoiles": 1,
     "images": [
@@ -1427,6 +1554,7 @@ window.PROJETS = [
       "macOS"
     ],
     "ios": null,
+    "theme": "ordinateur",
     "url": "https://github.com/TmzVQS/ClairObscur",
     "etoiles": 0,
     "images": [
@@ -1446,6 +1574,7 @@ window.PROJETS = [
       "macOS"
     ],
     "ios": null,
+    "theme": "ordinateur",
     "url": "https://github.com/TmzVQS/MacSleep",
     "etoiles": 0,
     "images": [
@@ -1465,6 +1594,7 @@ window.PROJETS = [
       "Linux"
     ],
     "ios": null,
+    "theme": "ordinateur",
     "url": "https://github.com/TmzVQS/DoomLauncher",
     "etoiles": 0,
     "images": [
