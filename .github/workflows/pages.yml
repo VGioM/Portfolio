@@ -1,0 +1,48 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "47 */6 * * *"   # nouveaux projets, README et captures
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write   # pour l'étape « Garder la planification active »
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Relire les projets sur GitHub
+        run: |
+          pip install -q pillow
+          python3 maj-projets.py
+          # nouvelle adresse à chaque publication : les navigateurs ne gardent pas l'ancienne liste
+          sed -i -E "s/\?v=[0-9]+/?v=${GITHUB_RUN_ID}/g" index.html
+          mkdir _site
+          cp -r index.html .nojekyll LICENSE *.js style.css images polices _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploiement
+        uses: actions/deploy-pages@v4
+      # GitHub coupe les tâches planifiées après 60 jours sans commit : on la réactive à chaque passage.
+      - name: Garder la planification active
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/enable"
