@@ -8,7 +8,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // ---------- 1. Apparition au défilement ----------
-  const CIBLES = ".service, .projet, .bloc, .schema-boite, .chiffres > div, .bandeau-phare, .titre-ligne, .section h2, .surtitre, .fonctions li, .galerie-image, .filtres, .puces-tech li, .bloc li, .etapes li, .recit, .fiche-technique, .fiche-competences";
+  const CIBLES = ".service, .projet, .bloc, .schema-boite, .chiffres > div, .bandeau-phare, .titre-ligne, .section h2, .surtitre, .fonctions li, .galerie-image, .filtres, .puces-tech li, .bloc li, .etapes li, .recit, .consigne, .regles li, .fiche-technique, .fiche-competences";
 
   // ---------- 0. Captures des cartes décodées à l'avance, quand la page est au repos ----------
   const auRepos = window.requestIdleCallback || (f => setTimeout(f, 200));

@@ -991,3 +991,85 @@ html.vt-ambiance::view-transition-new(root) { animation: .7s ease both ambiance-
    leurs propres fondus de 2 s, joués en même temps, obligeaient à redessiner toute la page à chaque image (saccades).
    Seul le soleil garde son mouvement, qui ne coûte rien. */
 .hero-fond::after, .mer-fond::after, .ciel-etoiles, .palmier, .soleil::after { transition: none; }
+
+/* =====================================================================
+   Méthode IA (accueil) : qui fait quoi, exemples réels, consigne, règles
+   ===================================================================== */
+.intro.centre-bloc { margin-inline: auto; text-align: center; }
+.partage { margin: 0; display: grid; gap: .3rem; }
+.partage dt {
+  justify-self: start; padding: .05em .6em; border-radius: 4px; font-size: .78rem; font-weight: 800; color: #2B2340;
+}
+.partage dd { margin: 0 0 .7rem; color: var(--doux); font-size: .95rem; line-height: 1.5; }
+.part-moi { background: #FFC98A; }
+.part-ia { background: #7FDDE1; }
+.etapes-ia b { font-size: 1.12rem; line-height: 1.3; margin-bottom: .8rem; }
+.etapes-ia .partage dd:last-child { margin-bottom: 0; }
+.service .partage { flex: 1; align-content: start; margin-bottom: .6rem; }
+
+.cas-choix { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.6rem; }
+.cas-choix button {
+  padding: .55rem 1.1rem; border: 2px solid var(--dur); border-radius: 4px; background: var(--surface); color: var(--texte);
+  font: inherit; font-weight: 750; cursor: pointer; transition: transform .15s;
+}
+.cas-choix button:hover { transform: translate(-1px, -1px); }
+.cas-choix button[aria-pressed="true"] { background: #C2185B; color: #fff; box-shadow: 3px 3px 0 var(--dur); }
+[data-theme=nuit] .cas-choix button { border-color: var(--bord); }
+[data-theme=nuit] .cas-choix button[aria-pressed="true"] { border-color: var(--rose); box-shadow: 0 0 16px -4px var(--rose); }
+.cas .fiche-recit { margin-bottom: 1.4rem; }
+.recit h3 { font-size: 1.05rem; margin: 0 0 .6rem; }
+
+.consignes { display: grid; grid-template-columns: 2fr 3fr; gap: 1.6rem; align-items: start; }
+.consigne { padding: 1.5rem; border: 2px solid var(--dur); border-radius: var(--rayon); background: var(--surface); box-shadow: 5px 5px 0 var(--c1); }
+.consigne-vague { --c1: #C9BCE0; }
+.consigne-precise { --c1: var(--turquoise); }
+[data-theme=nuit] .consigne { border: 1px solid var(--bord); box-shadow: none; }
+[data-theme=nuit] .consigne-precise { border-color: var(--turquoise); box-shadow: 0 0 28px -10px var(--turquoise); }
+.consigne h3 { margin: 0 0 1rem; }
+.consigne blockquote { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 700; }
+.consigne blockquote::before { content: "« "; } .consigne blockquote::after { content: " »"; }
+.consigne p { margin: 0; color: var(--doux); }
+.consigne dl { display: grid; grid-template-columns: auto 1fr; gap: .8rem 1.2rem; margin: 0; }
+.consigne dt { font-family: var(--titre); color: var(--indigo); }
+.consigne dd { margin: 0; }
+
+.regles-titre { margin: 3rem 0 1.2rem; font-size: 1.4rem; }
+.regles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem 2rem; }
+.regles li { padding-top: .9rem; border-top: 4px solid var(--rose); }
+.regles li:nth-child(2) { border-color: var(--turquoise); } .regles li:nth-child(3) { border-color: var(--peche); } .regles li:nth-child(4) { border-color: #C9A0FF; }
+.regles b { display: block; margin-bottom: .2rem; }
+.regles span { color: var(--doux); font-size: .95rem; }
+
+.fiche-ia { margin: 2.5rem 0; }
+
+/* =====================================================================
+   Mes projets : la liste défile dans son cadre (hauteur calculée par app.js)
+   ===================================================================== */
+.vitrine-projets { border: 3px solid #2B2340; border-radius: 8px; overflow: hidden; background: var(--teinte); box-shadow: 7px 7px 0 var(--turquoise); }
+[data-theme=nuit] .vitrine-projets { border: 1px solid var(--rose); box-shadow: 0 0 30px -8px var(--rose); }
+.vitrine-barre { display: flex; align-items: center; gap: .5rem; padding: .5rem .8rem .5rem 1.2rem; background: linear-gradient(90deg, #FF8DB8, #FFC98A); color: #2B2340; }
+.vitrine-barre span { margin-right: auto; font-family: var(--titre); }
+.vitrine-barre button {
+  width: 40px; height: 40px; border: 2px solid #2B2340; border-radius: 4px; background: #FFF6EF; color: #2B2340;
+  font: 700 1.4rem/1 var(--titre); cursor: pointer;
+}
+.vitrine-barre button:disabled { opacity: .4; cursor: default; }
+.vitrine-barre button:focus-visible, .cas-choix button:focus-visible { outline: 3px solid #0B6E78; outline-offset: 2px; }
+#liste-projets {
+  position: relative; padding: 20px; overflow-y: auto; scroll-snap-type: y proximity; scroll-padding: 20px;
+  scrollbar-width: thin; scrollbar-color: var(--rose) transparent;
+}
+#liste-projets:focus-visible { outline: 3px solid var(--turquoise); outline-offset: -3px; }
+#liste-projets .projet { scroll-snap-align: start; }
+
+@media (max-width: 860px) { .consignes { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  #liste-projets {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(86%, 340px); gap: 1rem;
+    overflow: auto hidden; scroll-snap-type: x mandatory; padding: 16px; scroll-padding: 16px;
+  }
+  #liste-projets .liste-vide { grid-column: auto; }
+  .consigne dl { grid-template-columns: 1fr; gap: .1rem; }
+  .consigne dd { margin-bottom: .8rem; }
+}
+.service .service-exemple { flex: none; }

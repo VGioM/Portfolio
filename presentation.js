@@ -7,6 +7,7 @@
 //   solution    : ce que fait l'appli, sans jargon
 //   realise     : ce que j'ai fait concrètement
 //   competences : ce que le projet montre
+//   ia          : (facultatif) exemple « Quand l'IA se trompe » : onglet, confie, piege, controle (accueil et fiche)
 //   fonctions   : (facultatif) liste écrite à la main quand le README n'en a pas
 window.THEMES = {
   sante: "Santé",
@@ -25,6 +26,12 @@ window.PRESENTATION = {
     solution: "On cherche une recette par ingrédient parmi près de 7 000 recettes de 103 cuisines du monde, on la suit pas à pas, et on scanne un produit en magasin pour voir son Nutri-Score et ses allergènes. Un journal compare chaque jour ce qu'on a mangé à ses objectifs et propose des recettes pour combler ce qui manque.",
     realise: "J'ai rassemblé et mis en forme les recettes à partir de livres de cuisine libres (Wikilivres et Wikibooks), branché la base publique Open Food Facts, puis conçu les écrans, les objectifs nutritionnels et les statistiques.",
     competences: ["Collecte et nettoyage de données", "Conception de l'application", "Statistiques et objectifs", "Android"],
+    ia: {
+      onglet: "Des chiffres faux",
+      confie: "Reconnaître chaque ingrédient des recettes dans une base nutritionnelle, puis calculer les calories et les protéines.",
+      piege: "« Petites pommes de terre » était confondu avec « petite roussette », un poisson. Une recette affichait 91 g de protéines.",
+      controle: "J'ai fait corriger la règle, puis ajouter un test sur toutes les recettes : les protéines ne peuvent jamais apporter plus de calories que le total du plat.",
+    },
   },
   Monivie: {
     titre: "Moni-vie", theme: "sante",
@@ -97,6 +104,12 @@ window.PRESENTATION = {
     solution: "Le téléphone envoie chaque nouvelle sauvegarde à un ou plusieurs ordinateurs de la maison, qui la rangent par appli et par date. Des statistiques sont calculées à partir de ces sauvegardes, et l'appli installe et met à jour mes applis Android.",
     realise: "J'ai fusionné deux projets plus anciens en un seul produit, cohérent, sur Android, Mac, Windows et Linux.",
     competences: ["Pilotage produit", "Synchronisation de données", "Statistiques", "Multiplateforme"],
+    ia: {
+      onglet: "Un projet complexe",
+      confie: "Construire ensemble une application de téléphone et un logiciel pour Mac, Windows et Linux qui se parlent.",
+      piege: "Sur un gros projet, l'IA peut perdre le fil et revenir sur des choix déjà faits.",
+      controle: "Un document de conception a été écrit avant le code : besoin, écrans, sécurité, formats. Les décisions validées y sont notées, et l'IA doit le relire avant chaque tâche.",
+    },
   },
   MesDroits: {
     titre: "Mes droits", theme: "droits",
@@ -105,6 +118,12 @@ window.PRESENTATION = {
     solution: "On choisit l'organisme et la demande (accès, effacement, fin de la prospection…). L'appli rédige la lettre d'après les modèles de la CNIL, suit le délai légal d'un mois, prévient quand il est dépassé et prépare la relance puis la plainte à la CNIL.",
     realise: "J'ai traduit des textes juridiques en parcours simple : chaque étape du règlement devient un écran, une lettre ou un rappel.",
     competences: ["Analyse métier", "Traduction d'une règle en parcours", "Android"],
+    ia: {
+      onglet: "Un texte juridique",
+      confie: "Rédiger des lettres pour demander à une entreprise l'accès à ses données personnelles ou leur effacement.",
+      piege: "L'IA écrit des lettres convaincantes, même quand l'article de loi ou le délai cité est faux.",
+      controle: "Des tests vérifient que chaque lettre cite le bon article du RGPD et que les délais sont justes, même en fin de mois : envoyée le 31 janvier, réponse due le 28 février.",
+    },
   },
   SansGoogle: {
     titre: "Sans Google", theme: "droits",
@@ -121,6 +140,12 @@ window.PRESENTATION = {
     solution: "Pellicule range photos et vidéos par date, propose des souvenirs, regroupe les visages, place les photos sur une carte et permet de chercher par le contenu, en français. Toute l'analyse se fait sur le téléphone.",
     realise: "J'ai intégré des modèles d'intelligence artificielle qui tournent directement sur le téléphone, et réglé leurs seuils pour des résultats fiables.",
     competences: ["Intelligence artificielle", "Réglage et tests", "Android"],
+    ia: {
+      onglet: "Un modèle déréglé",
+      confie: "Installer sur le téléphone un modèle d'IA qui retrouve une photo à partir d'un mot, comme « plage ».",
+      piege: "La version allégée du modèle, choisie pour gagner de la place, donnait des résultats sans aucun sens. Pourtant, rien ne signalait d'erreur.",
+      controle: "Le modèle a été testé seul sur ordinateur pour isoler la cause, puis remplacé. Les seuils ont ensuite été réglés sur 600 photos déjà étiquetées.",
+    },
   },
   MeloDyx: {
     titre: "MéloDyx", theme: "medias",

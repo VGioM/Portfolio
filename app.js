@@ -118,6 +118,23 @@
     verifierRepliables($("#apercu-projets"));
   }
 
+  // ---------- L'IA dans mes projets : les exemples écrits dans presentation.js (champ « ia ») ----------
+  const recitIa = ia => el("div", { class: "fiche-recit" },
+    [["Ce que j'ai confié à l'IA", ia.confie, "solution"], ["Le piège", ia.piege, "besoin"], ["Comment j'ai contrôlé", ia.controle, "realise"]]
+      .map(([t, texte, c]) => el("section", { class: "recit " + c }, el("h3", {}, t), el("p", {}, texte))));
+  function casIa(nom) {
+    const cas = PROJETS.filter(p => info(p).ia);
+    const choisi = cas.find(p => p.nom === nom) || cas[0];
+    if (!choisi) return;
+    const zone = $("#cas-choix");
+    if (!zone.children.length) {
+      zone.append(...cas.map(p => el("button", { type: "button", "data-cas": p.nom, onclick: () => casIa(p.nom) }, info(p).ia.onglet)));
+    }
+    for (const b of zone.children) b.setAttribute("aria-pressed", String(b.dataset.cas === choisi.nom));
+    $("#cas-ia").replaceChildren(recitIa(info(choisi).ia),
+      el("a", { class: "lien-fleche", href: lienProjet(choisi) }, "Voir le projet " + titre(choisi)));
+  }
+
   // ---------- Mes projets : filtres par thème et par plateforme ----------
   let filtreTheme = "Tous", filtrePlateforme = "Toutes";
   const garde = (p, th = filtreTheme, pl = filtrePlateforme) =>
@@ -147,7 +164,48 @@
       : [el("p", { class: "liste-vide" }, "Aucun projet pour ce choix. ",
           el("button", { type: "button", class: "lien-bouton", onclick: () => { filtreTheme = "Tous"; filtrePlateforme = "Toutes"; listeProjets(); } }, "Tout afficher"))]));
     verifierRepliables($("#liste-projets"));
+    defileur.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    cadrerListe();
   }
+
+  // La liste défile dans son cadre : deux rangées visibles sur ordinateur (6 projets), une ligne à balayer sur téléphone.
+  const defileur = $("#liste-projets");
+  const enLigne = matchMedia("(max-width: 700px)");
+  const pageListe = () => (enLigne.matches ? defileur.clientWidth * .9 : defileur.clientHeight - 20);
+  function cadrerListe() {
+    if (!defileur.clientWidth) return; // page masquée
+    const cartes = [...defileur.querySelectorAll(".projet")];
+    const rangees = [...new Set(cartes.map(c => c.offsetTop))];
+    const deux = rangees.length > 2 ? rangees[2] - rangees[0] : 0;
+    defileur.style.maxHeight = deux && !enLigne.matches ? Math.max(360, Math.min(deux + 8, innerHeight - 150)) + "px" : "";
+    positionListe();
+  }
+  function positionListe() {
+    if (!defileur.clientWidth) return;
+    const cadre = defileur.getBoundingClientRect();
+    const cartes = [...defileur.querySelectorAll(".projet")];
+    const vus = cartes.map((c, i) => {
+      const r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      return x > cadre.left && x < cadre.right && y > cadre.top && y < cadre.bottom ? i + 1 : 0;
+    }).filter(Boolean);
+    const n = cartes.length, a = vus[0], b = vus[vus.length - 1];
+    const texte = !n ? "Aucun projet" : !a ? `${n} projets` : a === 1 && b === n ? `${n} projet${n > 1 ? "s" : ""}`
+      : a === b ? `Projet ${a} sur ${n}` : `Projets ${a} à ${b} sur ${n}`;
+    const pos = $("#projets-position");
+    if (pos.textContent !== texte) pos.textContent = texte;
+    const [ici, max] = enLigne.matches ? [defileur.scrollLeft, defileur.scrollWidth - defileur.clientWidth]
+      : [defileur.scrollTop, defileur.scrollHeight - defileur.clientHeight];
+    $("#projets-prec").disabled = ici <= 4;
+    $("#projets-suiv").disabled = ici >= max - 4;
+  }
+  const avancer = sens => defileur.scrollBy({ [enLigne.matches ? "left" : "top"]: sens * pageListe(),
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  $("#projets-prec").addEventListener("click", () => avancer(-1));
+  $("#projets-suiv").addEventListener("click", () => avancer(1));
+  let imageListe = 0;
+  defileur.addEventListener("scroll", () => { imageListe ||= requestAnimationFrame(() => { imageListe = 0; positionListe(); }); }, { passive: true });
+  window.addEventListener("resize", cadrerListe);
+  document.fonts?.ready.then(cadrerListe);
 
   // ---------- Fiche d'un projet ----------
   function ficheProjet(nom) {
@@ -176,6 +234,7 @@
     const recit = I.besoin ? el("div", { class: "fiche-recit" },
       [["Le besoin", I.besoin, "besoin"], ["Ce que fait l'application", I.solution, "solution"], ["Ce que j'ai réalisé", I.realise, "realise"]]
         .map(([t, texte, c]) => el("section", { class: "recit " + c }, el("h2", {}, t), el("p", {}, texte)))) : null;
+    const partIa = I.ia ? el("div", { class: "fiche-ia" }, el("h2", {}, "Le rôle de l'IA dans ce projet"), recitIa(I.ia)) : null;
     const competences = (I.competences || []).length ? el("div", { class: "fiche-competences" },
       el("h2", {}, "Compétences mises en œuvre"),
       el("ul", { class: "puces-tech" }, I.competences.map(c => el("li", {}, c)))) : null;
@@ -219,6 +278,7 @@
           pastilles(p))),
       recit,
       galerie,
+      partIa,
       competences,
       telecharger,
       telechargerIos,
@@ -305,6 +365,7 @@
   // Retour à une page déjà vue (liste des projets après une fiche) : on retrouve l'endroit où on était
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const positions = {};
+  let defilementListe = [0, 0];
   let adresseCourante = location.hash || "#/";
   function router() {
     const h = location.hash;
@@ -312,13 +373,17 @@
     const [, page = "", detail] = decodeURIComponent(h).match(/^#\/([^/]*)\/?(.*)$/) || [];
     let cle = page || "accueil";
     if (cle === "projet-phare") cle = "loisir"; // ancienne adresse
+    const versIa = cle === "ia"; // adresse à partager : l'accueil, ouvert directement sur la méthode
+    if (versIa) cle = "accueil";
     let titre;
     if (cle === "projets" && detail) { cle = "projet"; titre = ficheProjet(detail); }
     if (!vues.some(v => v.dataset.vue === cle)) cle = "accueil";
+    if (defileur.clientWidth) defilementListe = [defileur.scrollLeft, defileur.scrollTop]; // masquer la page remet le cadre au début
     for (const v of vues) v.hidden = v.dataset.vue !== cle;
+    if (cle === "projets") { cadrerListe(); defileur.scrollTo({ left: defilementListe[0], top: defilementListe[1], behavior: "instant" }); }
     titre = titre || $(`.vue[data-vue="${cle}"]`).dataset.titre;
     document.title = `${NOM_SITE} — ${titre}`;
-    const actif = cle === "projet" ? "projets" : cle;
+    const actif = versIa ? "ia" : cle === "projet" ? "projets" : cle;
     for (const a of document.querySelectorAll("[data-lien]")) {
       a.toggleAttribute("aria-current", a.dataset.lien === actif && actif !== "accueil");
     }
@@ -326,8 +391,13 @@
     positions[adresseCourante] = window.scrollY;
     adresseCourante = location.hash || "#/";
     const y = cle === "projet" ? 0 : (positions[adresseCourante] || 0);
-    window.scrollTo({ top: y, behavior: "instant" });
+    if (versIa) $("#ia").scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: y, behavior: "instant" });
   }
+  // Déjà sur #/ia : l'adresse ne change pas, on redescend quand même à la méthode
+  document.addEventListener("click", e => {
+    if (e.target.closest?.('a[href="#/ia"]') && location.hash === "#/ia") { fermerMenu(); $("#ia").scrollIntoView({ behavior: "smooth" }); }
+  });
 
   // ---------- Menu mobile ----------
   const boutonMenu = $(".menu-bouton");
@@ -349,6 +419,7 @@
   // ---------- Démarrage ----------
   stats();
   apercu();
+  casIa();
   listeProjets();
   document.querySelectorAll("[data-nb-projets]").forEach(n => { n.textContent = PROJETS.length; });
   $("#annee").textContent = new Date().getFullYear();

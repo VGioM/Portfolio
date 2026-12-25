@@ -4,7 +4,7 @@ Portfolio de VGioM (data, produit, développement) : projets GitHub (publiés su
 
 Site statique d'une seule page (HTML, CSS, JavaScript, sans compilation) : toutes les pages sont dans
 `index.html` et `app.js` affiche celle qui correspond à l'adresse (`#/projets`, `#/projets/Nom`,
-`#/loisir`, `#/mentions-legales`), sans rechargement. Prévu pour GitHub Pages (`.nojekyll`).
+`#/loisir`, `#/ia` pour ouvrir l’accueil sur la méthode IA, `#/mentions-legales`), sans rechargement. Prévu pour GitHub Pages (`.nojekyll`).
 
 ## Fichiers
 - `index.html` : toutes les pages · `app.js` : navigation, projets, visionneuse, fond animé · `anim.js` : animations (apparition, chiffres, cartes, mots, transitions, captures, boutons) · `style.css` : apparence.
@@ -24,6 +24,10 @@ onglet Actions, « Site », « Run workflow ». En cas d'erreur, le site en lign
 `presentation.js` est écrit à la main (le script n'y touche pas) : pour chaque dépôt, un nom lisible, un thème,
 une accroche, le besoin, la solution, ce qui a été réalisé et les compétences, en langage simple. Son ordre est
 l'ordre d'affichage. Un nouveau dépôt apparaît sans texte (avec sa description GitHub et un thème deviné) tant qu'il n'y est pas ajouté.
+
+## La méthode IA
+L'accueil présente ma façon d'utiliser l'IA (étapes, exemples, consigne, règles, métiers). Les exemples viennent du champ `ia`
+de `presentation.js` et s'affichent aussi dans la fiche du projet : n'y écrire que des faits vérifiables dans le dépôt concerné.
 
 ## Licence
 Tous droits réservés : voir [LICENSE](LICENSE).

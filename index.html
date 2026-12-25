@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VGioM — Data, produit et développement</title>
-  <meta name="description" content="Portfolio de VGioM : data analyst, chargé d’études, business analyst, product owner et développeur. Analyse de données, tableaux de bord, gestion de produit et applications open source sans pistage.">
+  <title>VGioM — L’IA au service de la data et du produit</title>
+  <meta name="description" content="Portfolio de VGioM : comment j’utilise l’IA pour analyser des données, piloter un produit et créer des outils, avec des exemples réels et vérifiés. Data analyst, chargé d’études, business analyst, product owner. Analyse de données, tableaux de bord, gestion de produit et applications open source sans pistage.">
   <script>(()=>{let m=localStorage.getItem("ambiance");if(m==="soir")m="nuit";if(!["jour","nuit"].includes(m))m=matchMedia("(prefers-color-scheme: dark)").matches?"nuit":"jour";document.documentElement.dataset.theme=m})()</script>
   <meta name="theme-color" content="#FFB3C9">
   <link rel="preload" href="polices/righteous.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="polices/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232B2340'/%3E%3Cpath d='M5 18a11 11 0 0 1 22 0z' fill='%23FF8DB8'/%3E%3Cpath d='M5.6 21h20.8M7.2 24.5h17.6M10 28h12' stroke='%2334C3C9' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=35">
+  <link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -25,6 +25,7 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="menu" id="menu">
+        <a href="#/ia" data-lien="ia">Ma méthode IA</a>
         <a href="#/projets" data-lien="projets">Mes projets</a>
         <a href="#/loisir" data-lien="loisir">Projet loisir</a>
         <a class="bouton bouton-petit" href="https://github.com/TmzVQS" rel="noopener">GitHub</a>
@@ -39,7 +40,7 @@
   <main id="contenu">
 
     <!-- ============ ACCUEIL ============ -->
-    <section class="vue" data-vue="accueil" data-titre="Data, produit et développement">
+    <section class="vue" data-vue="accueil" data-titre="L’IA au service de la data et du produit">
       <div class="hero">
         <div class="hero-fond" aria-hidden="true"><i class="ciel-etoiles"></i><i class="halo"></i><i class="soleil"></i><svg class="palmier p1" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><svg class="palmier p2" viewBox="0 0 200 400"><g><path d="M104 400C100 300 110 200 96 120l8-2c16 82 8 182 12 282z"/><path d="M100 120C60 90 20 100 0 130c30-20 70-20 100-4z"/><path d="M100 120c40-34 80-24 100 6-30-18-70-16-100 0z"/><path d="M100 120C80 70 40 50 10 60c40 4 70 30 88 64z"/><path d="M100 120c24-50 66-66 94-54-38 2-70 26-92 58z"/><path d="M100 120c0-40 10-70 30-90-14 30-22 60-28 92z"/></g></svg><i class="mer-fond"></i><div class="hero-lueur"></div><canvas class="hero-vagues"></canvas></div>
         <div class="conteneur hero-interne">
@@ -47,14 +48,14 @@
             <p class="neon" aria-hidden="true">Portfolio</p>
             <p class="pilule">Data analyst · Chargé d’études · Business analyst · Product owner · Développeur</p>
             <h1><span class="visuellement-cache">Comprendre le besoin, faire parler les données, livrer des outils utiles.</span><span aria-hidden="true">Comprendre le besoin,
-              <span class="mots-tournants"><span class="degrade actif">faire parler les données,</span><span class="degrade">mener les études,</span><span class="degrade">piloter le produit,</span><span class="degrade">analyser le métier,</span></span>
+              <span class="mots-tournants"><span class="degrade actif">faire parler les données,</span><span class="degrade">mener les études,</span><span class="degrade">piloter le produit,</span><span class="degrade">analyser le métier,</span><span class="degrade">bien utiliser l’IA,</span></span>
               livrer des outils utiles.</span></h1>
-            <p class="chapo">Je recueille les besoins des équipes, j'analyse les données (SQL, Python, Power BI) et je pilote
-              les produits du backlog jusqu'à la recette. Je sais aussi développer : plus de 30 applications publiées en open source,
-              pour Android, iPhone, iPad, macOS, Linux, Windows et le web.</p>
+            <p class="chapo">L'IA fait gagner beaucoup de temps, à condition de savoir quoi lui demander et de contrôler ce qu'elle rend.
+              C'est ma façon de travailler : je cadre le besoin, je lui confie ce qu'elle fait vite, je vérifie, puis je livre.
+              Plus de 30 applications publiées en open source en sont la preuve.</p>
             <div class="actions">
-              <a class="bouton bouton-lumineux" href="#/projets">Voir mes projets</a>
-              <a class="bouton bouton-verre" href="#competences">Mes compétences</a>
+              <a class="bouton bouton-lumineux" href="#/ia">Comment j'utilise l'IA</a>
+              <a class="bouton bouton-verre" href="#/projets">Voir mes projets</a>
             </div>
             <ul class="stats-hero" id="stats-hero"></ul>
           </div>
@@ -69,17 +70,91 @@
         </div>
       </div>
 
-      <div class="section" id="competences">
+      <div class="section" id="ia">
         <div class="conteneur">
-          <p class="surtitre centre">Compétences</p>
-          <h2 class="centre">Ce que je sais faire</h2>
+          <p class="surtitre centre">Ma méthode</p>
+          <h2 class="centre">Comment je travaille avec l'IA</h2>
+          <p class="intro centre centre-bloc">L'IA propose, je décide. À chaque étape, chacun son rôle.</p>
+          <ol class="etapes etapes-ia">
+            <li><b>Cadrer</b>
+              <dl class="partage">
+                <dt class="part-moi">Moi</dt><dd>Pour qui, pour quoi faire, avec quelles limites, et à quoi on verra que c'est réussi.</dd>
+                <dt class="part-ia">L'IA</dt><dd>Elle pose des questions, signale les oublis et compare plusieurs pistes.</dd>
+              </dl></li>
+            <li><b>Produire par petites étapes</b>
+              <dl class="partage">
+                <dt class="part-moi">Moi</dt><dd>Je choisis la piste et je découpe le travail en morceaux faciles à contrôler.</dd>
+                <dt class="part-ia">L'IA</dt><dd>Elle écrit le premier jet : code, requête, texte ou test.</dd>
+              </dl></li>
+            <li><b>Vérifier</b>
+              <dl class="partage">
+                <dt class="part-moi">Moi</dt><dd>J'essaie sur de vrais appareils et je compare avec des données de référence.</dd>
+                <dt class="part-ia">L'IA</dt><dd>Elle écrit des tests automatiques et cherche la cause des erreurs.</dd>
+              </dl></li>
+            <li><b>Retenir</b>
+              <dl class="partage">
+                <dt class="part-moi">Moi</dt><dd>Je note les règles du projet et les erreurs à ne pas refaire.</dd>
+                <dt class="part-ia">L'IA</dt><dd>Elle relit ces consignes à chaque nouvelle tâche.</dd>
+              </dl></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section section-teinte">
+        <div class="conteneur">
+          <p class="surtitre">Exemples réels</p>
+          <h2>Quand l'IA se trompe, et ce que je fais</h2>
+          <p class="intro">Une réponse bien présentée n'est pas forcément juste. Quatre cas tirés de mes projets.</p>
+          <div class="cas-choix" id="cas-choix" role="group" aria-label="Choisir un exemple"></div>
+          <div class="cas" id="cas-ia" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="conteneur">
+          <p class="surtitre">Savoir demander</p>
+          <h2>Une bonne consigne change tout</h2>
+          <p class="intro">La même demande, formulée de deux façons. Exemple fictif, transposable à n'importe quel service.</p>
+          <div class="consignes">
+            <article class="consigne consigne-vague">
+              <h3>Demande vague</h3>
+              <blockquote>Fais-moi une analyse des ventes.</blockquote>
+              <p>L'IA devine la période, les indicateurs et le public. Le résultat a l'air sérieux, mais personne ne peut s'en servir.</p>
+            </article>
+            <article class="consigne consigne-precise">
+              <h3>Demande cadrée</h3>
+              <dl>
+                <dt>Contexte</dt><dd>Voici l'export des ventes 2026, une ligne par commande. Les retours ont un montant négatif.</dd>
+                <dt>Objectif</dt><dd>La direction doit choisir les trois produits à relancer au printemps.</dd>
+                <dt>Limites</dt><dd>Une page, sans jargon. Si une donnée manque, dis-le au lieu de l'estimer.</dd>
+                <dt>Contrôle</dt><dd>Donne la requête utilisée et vérifie que le total correspond à celui de l'export.</dd>
+              </dl>
+            </article>
+          </div>
+          <h3 class="regles-titre">Mes règles</h3>
+          <ul class="regles">
+            <li><b>Rien sans contrôle</b><span>Je ne livre pas un résultat que je n'ai pas vérifié.</span></li>
+            <li><b>Données protégées</b><span>Pas de donnée personnelle ou confidentielle dans un outil d'IA sans accord.</span></li>
+            <li><b>Local si possible</b><span>Pour des photos privées, par exemple, l'IA tourne sur le téléphone.</span></li>
+            <li><b>Transparence</b><span>Je dis quand l'IA a participé. C'est le cas de ce site et de mes applications.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section section-teinte" id="competences">
+        <div class="conteneur">
+          <p class="surtitre centre">Par métier</p>
+          <h2 class="centre">Ce que l'IA change dans mon travail</h2>
           <div class="grille-services">
             <div class="service" style="--c1:#34C3C9;--c2:#8EB1FF">
               <span class="service-icone" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
               </span>
               <h3>Data et BI</h3>
-              <p>Requêtes SQL, analyses en Python, tableaux de bord Power BI et reporting automatisé : des chiffres fiables, présentés clairement aux équipes et aux directions.</p>
+              <dl class="partage">
+                <dt class="part-ia">L'IA m'aide à</dt><dd>écrire et relire des requêtes SQL et des scripts Python, repérer les valeurs suspectes.</dd>
+                <dt class="part-moi">Je garde</dt><dd>le choix des indicateurs, le contrôle des chiffres et leur interprétation.</dd>
+              </dl>
               <p class="service-exemple">En pratique : <a href="#/projets/Monivie">Moni-vie</a>, <a href="#/projets/Nutrifood">NutriFood</a>, <a href="#/projets/PowerCap">PowerCap</a></p>
               <ul class="puces-mini"><li>SQL</li><li>Python · pandas</li><li>Power BI</li><li>Excel</li></ul>
             </div>
@@ -88,7 +163,10 @@
                 <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 4.5a3 3 0 010 6M18 14.8c2 .7 3 2.5 3 5.2"/></svg>
               </span>
               <h3>Analyse métier</h3>
-              <p>Recueillir les besoins, les formaliser, faire le lien entre les équipes métier et la technique, analyser la concurrence et les retours clients.</p>
+              <dl class="partage">
+                <dt class="part-ia">L'IA m'aide à</dt><dd>résumer des documents longs, reformuler un besoin, trouver les cas oubliés.</dd>
+                <dt class="part-moi">Je garde</dt><dd>l'échange avec les équipes et la validation de ce qui est écrit.</dd>
+              </dl>
               <p class="service-exemple">En pratique : <a href="#/projets/MesDroits">Mes droits</a>, <a href="#/projets/Medifiche">Médifiche</a></p>
               <ul class="puces-mini"><li>Recueil des besoins</li><li>Spécifications</li><li>Veille concurrentielle</li></ul>
             </div>
@@ -97,7 +175,10 @@
                 <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
               </span>
               <h3>Product owner et projet</h3>
-              <p>User stories, backlog priorisé, roadmap, suivi des développements et recette des nouvelles fonctionnalités, en Scrum ou en Kanban.</p>
+              <dl class="partage">
+                <dt class="part-ia">L'IA m'aide à</dt><dd>préparer user stories et critères de recette, tester une idée avec une maquette.</dd>
+                <dt class="part-moi">Je garde</dt><dd>les priorités, les arbitrages et la recette finale.</dd>
+              </dl>
               <p class="service-exemple">En pratique : <a href="#/projets/DomoTech">DomoTech</a>, <a href="#/projets/Carnet">Carnet</a></p>
               <ul class="puces-mini"><li>Scrum · SAFe</li><li>Jira</li><li>Confluence</li><li>Figma</li></ul>
             </div>
@@ -106,24 +187,14 @@
                 <svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>
               </span>
               <h3>Développement</h3>
-              <p>Applications Android, iPhone, iPad, macOS, Linux, Windows et web, pensées pour la vie privée. Un vrai atout pour échanger avec les développeurs sur le fond.</p>
+              <dl class="partage">
+                <dt class="part-ia">L'IA m'aide à</dt><dd>écrire le code des applications avec Claude Code, sur téléphone, ordinateur et web.</dd>
+                <dt class="part-moi">Je garde</dt><dd>la conception, les essais, les corrections à demander et la publication.</dd>
+              </dl>
               <p class="service-exemple">En pratique : <a href="#/projets"><span data-nb-projets>34</span> projets publiés</a></p>
-              <ul class="puces-mini"><li>Kotlin</li><li>Swift</li><li>Rust</li><li>JavaScript</li></ul>
+              <ul class="puces-mini"><li>Claude Code</li><li>Kotlin</li><li>Swift</li><li>Rust</li><li>JavaScript</li></ul>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="section section-teinte">
-        <div class="conteneur">
-          <p class="surtitre centre">Méthode</p>
-          <h2 class="centre">Ma façon de travailler</h2>
-          <ol class="etapes">
-            <li><b>Comprendre le besoin</b><span>Qui va s'en servir, pour quoi faire, et ce qui manque aux solutions existantes.</span></li>
-            <li><b>Concevoir</b><span>Les fonctions prioritaires, les écrans et un parcours simple, avant d'écrire la moindre ligne.</span></li>
-            <li><b>Construire et tester</b><span>Des versions courtes, essayées sur de vrais appareils, corrigées au fil des retours.</span></li>
-            <li><b>Mesurer et améliorer</b><span>Des mises à jour régulières, publiées et documentées, à partir de l'usage réel.</span></li>
-          </ol>
         </div>
       </div>
 
@@ -169,7 +240,14 @@
       <div class="section">
         <div class="conteneur">
           <div class="filtres" id="filtres"></div>
-          <div class="grille-projets" id="liste-projets"></div>
+          <div class="vitrine-projets">
+            <div class="vitrine-barre">
+              <span id="projets-position" aria-live="polite"></span>
+              <button type="button" id="projets-prec" aria-label="Projets précédents">‹</button>
+              <button type="button" id="projets-suiv" aria-label="Projets suivants">›</button>
+            </div>
+            <div class="grille-projets" id="liste-projets" tabindex="0" role="region" aria-label="Liste des projets, à faire défiler"></div>
+          </div>
           <noscript><p>Mes projets sont visibles sur <a href="https://github.com/TmzVQS">github.com/TmzVQS</a>.</p></noscript>
           <p class="note centre"><a class="lien-fleche" href="https://github.com/TmzVQS" rel="noopener">Tous mes dépôts sur GitHub</a></p>
         </div>
@@ -308,9 +386,10 @@
     <div class="conteneur pied-interne">
       <div>
         <a class="logo" href="#/"><span class="logo-marque" aria-hidden="true">&lt;/&gt;</span><span>VGioM</span></a>
-        <p>Data, analyse métier, gestion de produit et développement.</p>
+        <p>L’IA au service de la data, du métier et du produit.</p>
       </div>
       <nav>
+        <a href="#/ia">Ma méthode IA</a>
         <a href="#/projets">Mes projets</a>
         <a href="#/loisir">Projet loisir</a>
       </nav>
@@ -329,9 +408,9 @@
     <button class="visionneuse-nav suiv" type="button" aria-label="Image suivante">›</button>
   </dialog>
 
-  <script src="projets.js?v=35"></script>
-  <script src="presentation.js?v=35"></script>
-  <script src="app.js?v=35"></script>
-  <script src="anim.js?v=35"></script>
+  <script src="projets.js?v=36"></script>
+  <script src="presentation.js?v=36"></script>
+  <script src="app.js?v=36"></script>
+  <script src="anim.js?v=36"></script>
 </body>
 </html>
