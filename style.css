@@ -1084,3 +1084,8 @@ html.vt-ambiance::view-transition-new(root) { animation: .7s ease both ambiance-
 [data-theme=nuit] #liste-projets.defile .projet { box-shadow: none; }
 .entete { background: var(--fond); }
 .entete, .bouton-verre, .chiffres div { backdrop-filter: none; }
+
+/* Apparition des cartes dans le cadre : jamais invisibles, et seulement translate, scale et opacity (gérés par la carte graphique) */
+.anim #liste-projets .a-reveler { opacity: .65; }
+.anim #liste-projets .a-reveler.vu { opacity: 1; animation: carte-entre .42s cubic-bezier(.2, .8, .2, 1) calc(var(--rang, 0) * 30ms) backwards; }
+@keyframes carte-entre { from { opacity: .65; translate: 0 48px; scale: .94; } }

@@ -39,13 +39,20 @@
     .observe($("main"), { childList: true, subtree: true });
   if (!calme) {
     document.documentElement.classList.add("anim");
-    const vigie = new IntersectionObserver(entrees => {
-      for (const e of entrees) if (e.isIntersecting) { e.target.classList.add("vu"); vigie.unobserve(e.target); }
-    }, { rootMargin: "0px 0px -8% 0px" });
+    const montrer = (entrees, obs) => {
+      for (const e of entrees) if (e.isIntersecting) { e.target.classList.add("vu"); obs.unobserve(e.target); }
+    };
+    const vigie = new IntersectionObserver(montrer, { rootMargin: "0px 0px -8% 0px" });
+    const vigieCadre = new IntersectionObserver(montrer);
     const preparer = racine => {
       for (const n of $$(CIBLES, racine)) {
         if (n.classList.contains("a-reveler") || n.closest(".hero")) continue;
-        if (n.closest("#liste-projets")) continue;   // dans le cadre qui défile, les cartes sont là tout de suite
+        if (n.closest("#liste-projets")) {   // cadre qui défile : effet court, lancé dès l'entrée, décalé par colonne seulement
+          n.style.setProperty("--rang", [...n.parentElement.children].indexOf(n) % 3);
+          n.classList.add("a-reveler");
+          vigieCadre.observe(n);
+          continue;
+        }
         // décalage selon la place parmi les frères du même type
         const freres = [...n.parentElement.children].filter(x => x.matches(CIBLES));
         n.style.setProperty("--rang", Math.min(freres.indexOf(n), 4));
