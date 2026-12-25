@@ -11,18 +11,31 @@
   const CIBLES = ".service, .projet, .bloc, .schema-boite, .chiffres > div, .bandeau-phare, .titre-ligne, .section h2, .surtitre, .fonctions li, .galerie-image, .filtres, .puces-tech li, .bloc li, .etapes li, .recit, .consigne, .regles li, .fiche-technique, .fiche-competences";
 
   // ---------- 0. Captures des cartes décodées à l'avance, quand la page est au repos ----------
+  // D'abord la page affichée ; le reste (ordinateur seulement) ensuite, pour que « Mes projets » s'ouvre déjà prêt.
   const auRepos = window.requestIdleCallback || (f => setTimeout(f, 200));
   const dejaVues = new WeakSet();
-  const prechauffer = racine => auRepos(async () => {
-    for (const img of $$(".couverture img, .projet-icone", racine)) {
-      if (dejaVues.has(img)) continue;
-      dejaVues.add(img);
-      img.loading = "eager";
-      try { await img.decode(); } catch (e) { /* image absente : tant pis */ }
-    }
-  });
-  prechauffer(document);
-  new MutationObserver(ms => { for (const m of ms) if (m.addedNodes.length) prechauffer(m.target); })
+  let enCours = false;
+  const prechauffer = async () => {
+    if (enCours) return;
+    enCours = true;
+    const prendre = () => {
+      const libres = $$(".couverture img, .projet-icone").filter(i => !dejaVues.has(i));
+      return libres.find(i => !i.closest("[hidden]")) || (sourisFine && !navigator.connection?.saveData ? libres[0] : null);
+    };
+    const file = async () => {
+      for (let img; (img = prendre());) {
+        dejaVues.add(img);
+        img.loading = "eager";
+        try { await img.decode(); } catch (e) { /* image absente : tant pis */ }
+      }
+    };
+    await Promise.all([file(), file(), file(), file()]);
+    enCours = false;
+  };
+  const relancerPrechauffe = () => auRepos(prechauffer);
+  if (document.readyState === "complete") relancerPrechauffe(); else window.addEventListener("load", relancerPrechauffe);
+  window.addEventListener("hashchange", relancerPrechauffe);
+  new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1))) relancerPrechauffe(); })
     .observe($("main"), { childList: true, subtree: true });
   if (!calme) {
     document.documentElement.classList.add("anim");
@@ -32,9 +45,10 @@
     const preparer = racine => {
       for (const n of $$(CIBLES, racine)) {
         if (n.classList.contains("a-reveler") || n.closest(".hero")) continue;
+        if (n.closest("#liste-projets")) continue;   // dans le cadre qui défile, les cartes sont là tout de suite
         // décalage selon la place parmi les frères du même type
         const freres = [...n.parentElement.children].filter(x => x.matches(CIBLES));
-        n.style.setProperty("--rang", Math.min(freres.indexOf(n), 8));
+        n.style.setProperty("--rang", Math.min(freres.indexOf(n), 4));
         n.classList.add("a-reveler");
         vigie.observe(n);
       }
@@ -69,18 +83,25 @@
 
   // ---------- 3. Cartes qui suivent la souris ----------
   if (!calme && sourisFine) {
-    document.addEventListener("pointermove", e => {
+    let penchee = null, evt = null;
+    const redresser = () => { penchee?.classList.remove("incline"); penchee?.style.removeProperty("--rx"); penchee?.style.removeProperty("--ry"); penchee = null; };
+    const pencher = () => {
+      const e = evt; evt = null;
       const carte = e.target.closest?.(".projet, .service");
-      for (const c of $$(".incline")) if (c !== carte) { c.classList.remove("incline"); c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); }
-      if (!carte) return;
+      if (carte !== penchee) redresser();
+      if (!carte || carte.closest(".defile")) { redresser(); return; }
       const r = carte.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      penchee = carte;
       carte.classList.add("incline");
       carte.style.setProperty("--rx", `${(0.5 - y) * 7}deg`);
       carte.style.setProperty("--ry", `${(x - 0.5) * 9}deg`);
       carte.style.setProperty("--gx", `${x * 100}%`);
       carte.style.setProperty("--gy", `${y * 100}%`);
-    }, { passive: true });
+    };
+    // au plus une fois par image, même avec une souris à 1000 Hz
+    document.addEventListener("pointermove", e => { if (!evt) requestAnimationFrame(pencher); evt = e; }, { passive: true });
+    $("#liste-projets").addEventListener("scroll", () => { if (penchee) redresser(); }, { passive: true });
   }
 
   // ---------- 4. Mots qui changent dans le titre ----------
@@ -129,14 +150,6 @@
   };
   noterFiche();
   window.addEventListener("hashchange", noterFiche);
-  const marquerCartes = racine => {
-    for (const a of $$("a.projet", racine)) {
-      const m = decodeURIComponent(a.getAttribute("href") || "").match(/^#\/projets\/(.+)$/);
-      if (m) a.dataset.nom = m[1];
-    }
-  };
-  marquerCartes(document);
-  new MutationObserver(() => marquerCartes(document)).observe($("main"), { childList: true, subtree: true });
 
   // ---------- 6. Captures du hero qui défilent ----------
   // Fenêtre : applis de bureau et web. Téléphone Android : une capture par appli
@@ -182,28 +195,21 @@
   // ---------- 7. Boutons magnétiques ----------
   // Seul le bouton survolé suit un peu la souris : rien entre deux boutons.
   if (!calme && sourisFine) {
-    const aimants = $$(".hero .actions .bouton, .bandeau-phare .bouton");
-    let attente = false, dernier;
+    let aimant = null, dernier = null;
+    const lacher = () => { aimant?.style.removeProperty("--ax"); aimant?.style.removeProperty("--ay"); aimant = null; };
     document.addEventListener("pointermove", e => {
-      dernier = e;
-      if (attente) return;
-      attente = true;
-      requestAnimationFrame(() => {
-        attente = false;
-        let choisi = null;
-        const mesures = aimants.map(b => {
-          const r = b.getBoundingClientRect();
-          const bx = Math.max(r.left - dernier.clientX, 0, dernier.clientX - r.right);
-          const by = Math.max(r.top - dernier.clientY, 0, dernier.clientY - r.bottom);
-          if (bx === 0 && by === 0) choisi = b;
-          return { b, r };
-        });
-        for (const { b, r } of mesures) {
-          const k = b === choisi ? 0.2 : 0;
-          b.style.setProperty("--ax", `${(dernier.clientX - (r.left + r.width / 2)) * k}px`);
-          b.style.setProperty("--ay", `${(dernier.clientY - (r.top + r.height / 2)) * k}px`);
-        }
+      const b = e.target.closest?.(".hero .actions .bouton, .bandeau-phare .bouton") || null;
+      if (b !== aimant) lacher();
+      if (!b) return;
+      aimant = b;
+      if (!dernier) requestAnimationFrame(() => {
+        const d = dernier; dernier = null;
+        if (!aimant) return;
+        const r = aimant.getBoundingClientRect();
+        aimant.style.setProperty("--ax", `${(d.clientX - (r.left + r.width / 2)) * 0.2}px`);
+        aimant.style.setProperty("--ay", `${(d.clientY - (r.top + r.height / 2)) * 0.2}px`);
       });
+      dernier = e;
     }, { passive: true });
   }
 })();

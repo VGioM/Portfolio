@@ -97,7 +97,7 @@
   }
 
   function carteProjet(p) {
-    return el("a", { class: "projet", href: lienProjet(p) },
+    return el("a", { class: "projet", href: lienProjet(p), "data-nom": p.nom },
       couverture(p),
       el("div", { class: "projet-corps" },
         el("div", { class: "projet-titre" },
@@ -171,40 +171,58 @@
   // La liste défile dans son cadre : deux rangées visibles sur ordinateur (6 projets), une ligne à balayer sur téléphone.
   const defileur = $("#liste-projets");
   const enLigne = matchMedia("(max-width: 700px)");
-  const pageListe = () => (enLigne.matches ? defileur.clientWidth * .9 : defileur.clientHeight - 20);
-  function cadrerListe() {
+  // Places des cartes, mesurées une fois (affichage, filtre, taille de fenêtre) : pendant le défilement on ne mesure plus rien.
+  let places = [], debuts = [], maxListe = 0, vueListe = 0;
+  function cadrerListe(garderHauteur = false) {
     if (!defileur.clientWidth) return; // page masquée
-    const cartes = [...defileur.querySelectorAll(".projet")];
-    const rangees = [...new Set(cartes.map(c => c.offsetTop))];
-    const deux = rangees.length > 2 ? rangees[2] - rangees[0] : 0;
-    defileur.style.maxHeight = deux && !enLigne.matches ? Math.max(360, Math.min(deux + 8, innerHeight - 150)) + "px" : "";
+    const cartes = [...defileur.querySelectorAll(".projet")], ligne = enLigne.matches;
+    const hauts = [...new Set(cartes.map(c => c.offsetTop))];
+    const deux = hauts.length > 2 ? hauts[2] - hauts[0] : 0;
+    if (garderHauteur !== true) defileur.style.maxHeight = deux && !ligne ? Math.max(360, Math.min(deux + 8, innerHeight - 150)) + "px" : "";
+    places = cartes.map(c => (ligne ? c.offsetLeft + c.offsetWidth / 2 : c.offsetTop + c.offsetHeight / 2));
+    debuts = [...new Set(cartes.map(c => (ligne ? c.offsetLeft : c.offsetTop)))].map(v => v - (ligne ? 16 : 20));
+    vueListe = ligne ? defileur.clientWidth : defileur.clientHeight;
+    maxListe = (ligne ? defileur.scrollWidth : defileur.scrollHeight) - vueListe;
     positionListe();
   }
+  const texteListe = document.createTextNode("");
+  $("#projets-position").append(texteListe);
+  const ouListe = () => (enLigne.matches ? defileur.scrollLeft : defileur.scrollTop);
   function positionListe() {
-    if (!defileur.clientWidth) return;
-    const cadre = defileur.getBoundingClientRect();
-    const cartes = [...defileur.querySelectorAll(".projet")];
-    const vus = cartes.map((c, i) => {
-      const r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-      return x > cadre.left && x < cadre.right && y > cadre.top && y < cadre.bottom ? i + 1 : 0;
-    }).filter(Boolean);
-    const n = cartes.length, a = vus[0], b = vus[vus.length - 1];
+    const ici = ouListe(), n = places.length;
+    let a = 0, b = 0;
+    places.forEach((c, i) => { if (c > ici && c < ici + vueListe) { a ||= i + 1; b = i + 1; } });
     const texte = !n ? "Aucun projet" : !a ? `${n} projets` : a === 1 && b === n ? `${n} projet${n > 1 ? "s" : ""}`
       : a === b ? `Projet ${a} sur ${n}` : `Projets ${a} à ${b} sur ${n}`;
-    const pos = $("#projets-position");
-    if (pos.textContent !== texte) pos.textContent = texte;
-    const [ici, max] = enLigne.matches ? [defileur.scrollLeft, defileur.scrollWidth - defileur.clientWidth]
-      : [defileur.scrollTop, defileur.scrollHeight - defileur.clientHeight];
-    $("#projets-prec").disabled = ici <= 4;
-    $("#projets-suiv").disabled = ici >= max - 4;
+    if (texteListe.data !== texte) texteListe.data = texte;
+    const debut = ici <= 4, fin = ici >= maxListe - 4;
+    if (boutonPrec.disabled !== debut) boutonPrec.disabled = debut;
+    if (boutonSuiv.disabled !== fin) boutonSuiv.disabled = fin;
   }
-  const avancer = sens => defileur.scrollBy({ [enLigne.matches ? "left" : "top"]: sens * pageListe(),
-    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  $("#projets-prec").addEventListener("click", () => avancer(-1));
-  $("#projets-suiv").addEventListener("click", () => avancer(1));
-  let imageListe = 0;
-  defileur.addEventListener("scroll", () => { imageListe ||= requestAnimationFrame(() => { imageListe = 0; positionListe(); }); }, { passive: true });
-  window.addEventListener("resize", cadrerListe);
+  const boutonPrec = $("#projets-prec"), boutonSuiv = $("#projets-suiv");
+  // Les flèches s'arrêtent toujours au début d'une rangée (ou d'une carte sur téléphone)
+  function avancer(sens) {
+    const pas = enLigne.matches ? 1 : 2, ici = ouListe();
+    let i = debuts.findLastIndex(d => d <= ici + 4);
+    if (sens < 0 && debuts[i] < ici - 4) i++; // entre deux rangées : on revient d'abord au début de celle-ci
+    const but = debuts[Math.max(0, Math.min(debuts.length - 1, i + sens * pas))];
+    defileur.scrollTo({ [enLigne.matches ? "left" : "top"]: but,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  boutonPrec.addEventListener("click", () => avancer(-1));
+  boutonSuiv.addEventListener("click", () => avancer(1));
+  // Pendant le défilement, les effets de survol sont en pause (classe « defile ») : la souris passe sur chaque carte.
+  let imageListe = 0, finDefile = 0;
+  defileur.addEventListener("scroll", () => {
+    if (!finDefile) defileur.classList.add("defile");
+    clearTimeout(finDefile);
+    finDefile = setTimeout(() => { finDefile = 0; defileur.classList.remove("defile"); }, 140);
+    imageListe ||= requestAnimationFrame(() => { imageListe = 0; positionListe(); });
+  }, { passive: true });
+  // « Lire la suite » agrandit une carte : les places changent
+  defileur.addEventListener("click", e => { if (e.target.closest(".lire-suite")) requestAnimationFrame(() => cadrerListe(true)); });
+  let attenteCadre = 0;
+  window.addEventListener("resize", () => { attenteCadre ||= requestAnimationFrame(() => { attenteCadre = 0; cadrerListe(); }); });
   document.fonts?.ready.then(cadrerListe);
 
   // ---------- Fiche d'un projet ----------

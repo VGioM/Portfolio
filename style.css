@@ -457,7 +457,7 @@ p { text-wrap: pretty; }
 
 /* 1. Apparition au défilement */
 .anim .a-reveler { opacity: 0; }
-.anim .a-reveler.vu { opacity: 1; animation: monter .7s cubic-bezier(.2, .7, .2, 1) calc(var(--rang, 0) * 80ms) backwards; }
+.anim .a-reveler.vu { opacity: 1; animation: monter .5s cubic-bezier(.2, .7, .2, 1) calc(var(--rang, 0) * 50ms) backwards; }
 @keyframes monter { from { opacity: 0; transform: translateY(26px) scale(.98); } to { opacity: 1; transform: none; } }
 
 /* 3. Cartes qui s'inclinent sous la souris, avec un reflet */
@@ -1056,7 +1056,7 @@ html.vt-ambiance::view-transition-new(root) { animation: .7s ease both ambiance-
 .vitrine-barre button:disabled { opacity: .4; cursor: default; }
 .vitrine-barre button:focus-visible, .cas-choix button:focus-visible { outline: 3px solid #0B6E78; outline-offset: 2px; }
 #liste-projets {
-  position: relative; padding: 20px; overflow-y: auto; scroll-snap-type: y proximity; scroll-padding: 20px;
+  position: relative; padding: 20px; overflow-y: auto; background: var(--teinte);
   scrollbar-width: thin; scrollbar-color: var(--rose) transparent;
 }
 #liste-projets:focus-visible { outline: 3px solid var(--turquoise); outline-offset: -3px; }
@@ -1073,3 +1073,14 @@ html.vt-ambiance::view-transition-new(root) { animation: .7s ease both ambiance-
   .consigne dd { margin-bottom: .8rem; }
 }
 .service .service-exemple { flex: none; }
+
+/* =====================================================================
+   Fluidité : cartes isolées les unes des autres, survol en pause pendant le défilement du cadre,
+   et plus de flou d'arrière-plan (la carte graphique le recalculait à chaque image du défilement)
+   ===================================================================== */
+.projet { contain: layout paint style; }
+#liste-projets.defile .projet { transform: none; transition: none; box-shadow: 5px 5px 0 var(--c1, var(--rose)); }
+#liste-projets.defile .projet .couverture img { transform: none; transition: none; }
+[data-theme=nuit] #liste-projets.defile .projet { box-shadow: none; }
+.entete { background: var(--fond); }
+.entete, .bouton-verre, .chiffres div { backdrop-filter: none; }
